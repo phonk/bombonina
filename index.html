@@ -122,7 +122,7 @@ footer a{color:#9aa0d0}
 <li><b>Amici.</b> Ogni cliente ha i suoi cuori e una cosa che adora. Ogni consegna riempie un cuore, due se nell'ordine c'è la sua cosa preferita. A cuori pieni ti fa un regalo: una decorazione che non si compra, oppure monete. Nel negozio, alla voce Amici, li vedi tutti.</li>
 <li><b>Eventi.</b> Ogni tanto succede qualcosa, e in alto compare un'etichetta col tempo che resta. Con la pioggia i campi crescono in metà tempo. Al mercato un prodotto vale il doppio. L'ordine speciale è grosso, paga il triplo e scade.</li>
 <li><b>Giorno e notte.</b> Il sole tramonta ogni pochi minuti: si accendono le finestre e i lampioni, e gli abitanti vanno a dormire. Cambiano anche le stagioni, con i loro colori: d'inverno nevica.</li>
-<li><b>Doppioni.</b> I servizi li puoi costruire più volte: un secondo pozzo o una seconda scuola fanno altro posto, così il paese non resta mai bloccato. Anche le botteghe: fino a tre per tipo. Lavorano insieme e fanno più cose nello stesso tempo. Ogni doppione costa più del precedente.</li>
+<li><b>Doppioni.</b> I servizi li puoi costruire più volte: un secondo pozzo o una seconda scuola fanno altro posto, così il paese non resta mai bloccato. Anche le botteghe: dal livello 15 ne puoi avere due per tipo, dal livello 30 tre. Lavorano insieme e fanno più cose nello stesso tempo. Ogni doppione costa più del precedente.</li>
 <li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e una figurina.</li>
 <li><b>Scavare.</b> Dove vedi la terra smossa con una X rossa, tocca e scava: trovi una figurina o delle monete. Ne spunta di nuova col tempo, e sempre sulla terra appena arrivata.</li>
 <li><b>L'album.</b> In Obiettivi, alla voce Album, ci sono 24 figurine in quattro pagine. Ne arriva una anche a ogni nuovo livello. Ogni pagina completa regala una decorazione che non si trova altrove. I doppioni valgono 10 monete.</li>
@@ -138,7 +138,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.23</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.23.1</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1027,7 +1027,7 @@ function backRows(){const t=now();if(isNew||AWAY<600000)return null;const rows=[
   if(!rows.length)return null;const m=Math.round(AWAY/60000),d=m<60?m+' minuti':m<90?'un\'ora':m<2880?Math.round(m/60)+' ore':Math.round(m/1440)+' giorni';return{d,rows}}
 while(S.orders.length<maxOrders())S.orders.push(gen());
 function canBuild(id){const b=B[id];if(b.gift)return(S.gf||{})[id]?'':b.alb?'Premio dell\'album':'Regalo di un amico';if(b.fin&&!S.fin)return'Premio finale';
-  if(b.once&&has(id))return'Già fatto';if(b.max&&count(id)>=b.max)return'Ne hai già '+b.max;if(S.lv<b.lv)return'Livello '+b.lv;
+  if(b.once&&has(id))return'Già fatto';if(b.max&&has(id)&&count(id)>=(S.lv>=30?3:S.lv>=15?2:1))return S.lv<15?'Il secondo al livello 15':S.lv<30&&count(id)<3?'Il terzo al livello 30':'Ne hai già '+count(id);if(S.lv<b.lv)return'Livello '+b.lv;
   if(b.k==='home'&&pop()+b.pop>cap())return'Paese pieno, servono Servizi';
   if(b.k==='fac'&&pop()<b.need)return'Servono '+b.need+' abitanti';
   if(S.coins<cost(id))return'Mancano '+(cost(id)-S.coins)+' monete';return''}
