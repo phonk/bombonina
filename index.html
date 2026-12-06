@@ -122,7 +122,7 @@ footer a{color:#9aa0d0}
 <li><b>Amici.</b> Ogni cliente ha i suoi cuori e una cosa che adora. Ogni consegna riempie un cuore, due se nell'ordine c'è la sua cosa preferita. A cuori pieni ti fa un regalo: una decorazione che non si compra, oppure monete. Nel negozio, alla voce Amici, li vedi tutti.</li>
 <li><b>Eventi.</b> Ogni tanto succede qualcosa, e in alto compare un'etichetta col tempo che resta. Con la pioggia i campi crescono in metà tempo. Al mercato un prodotto vale il doppio. L'ordine speciale è grosso, paga il triplo e scade.</li>
 <li><b>Giorno e notte.</b> Il sole tramonta ogni pochi minuti: si accendono le finestre e i lampioni, e gli abitanti vanno a dormire. Cambiano anche le stagioni, con i loro colori: d'inverno nevica.</li>
-<li><b>Terra nuova.</b> Ai livelli 4, 7, 10 e 13 il paese si allarga da solo: compare una striscia di prato in più su due lati, e quello che hai costruito resta dov'è.</li>
+<li><b>Terra nuova.</b> Al livello 4, e poi ogni tre livelli senza fine, il paese si allarga da solo: compare una striscia di prato in più su due lati, e quello che hai costruito resta dov'è.</li>
 <li><b>Bentornato.</b> Quando riapri il gioco dopo un po', un biglietto ti dice cosa è successo mentre eri via.</li>
 </ul>
 <h3>Altre cose utili</h3>
@@ -134,7 +134,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.20</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.21</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -761,7 +761,7 @@ const flipV=c=>{const d=flip(c);d.lw=c.lw;d.lh=c.lh;return d};
   face:h=>{const x=h.x;h.E(6,6.6,4.3,4.3,'#f8d4b0');x.beginPath();x.arc(6,6.6,4.3,Math.PI,0);x.closePath();x.fillStyle='#f078a8';x.fill();x.lineWidth=.9;x.strokeStyle=INK;x.stroke();h.E(4.5,7.6,.55,.55,INK,0);h.E(7.5,7.6,.55,.55,INK,0);x.beginPath();x.arc(6,8.4,1.3,.2,Math.PI-.2);x.lineWidth=.6;x.stroke()}};
  for(const k in I)SP.icon[k]=mkI(I[k])}
 
-function isoc(W,Hc,ox,oy,rot,flat){const c=vcan(W,Hc),x=c.getContext('2d'),col=k=>PAL[k]||k,rc=Math.cos(rot[2]),rs=Math.sin(rot[2]),L=[];let lastD=0,seq=0;
+function isoc(W,Hc,ox,oy,rot,flat,pre){const c=pre||vcan(W,Hc),x=c.getContext('2d'),col=k=>PAL[k]||k,rc=Math.cos(rot[2]),rs=Math.sin(rot[2]),L=[];let lastD=0,seq=0;
   const V=(u,v)=>{const du=u-rot[0],dv=v-rot[1];return[du*rc-dv*rs,du*rs+dv*rc]};
   const P=(u,v,z=0)=>{const[a,b]=V(u,v);lastD=a+b+z*.004;return[(a-b)*16+ox,(a+b)*8-z+oy]};
   const emit=(d,fn)=>{if(flat)fn();else L.push({d,i:seq++,fn})};
@@ -925,7 +925,7 @@ const B={
   barn:{n:'Fienile',k:'fixed',w:2,h:2},shop:{n:'Negozio',k:'fixed',w:2,h:2}};
 const WATER=new Set(['14,1','15,1','16,1','14,2','15,2','16,2','15,3']);
 const KEY='borgo-v3',nm=k=>(C[k]||G[k]).n,val=k=>(C[k]||G[k]).v,need=l=>Math.round(10*l**1.75+2);
-const PERK={2:['Scelta di più campi','Tocchi più campi vuoti e li semini tutti insieme.'],3:['Tasto Tutti','Con un tocco scegli tutti i campi vuoti.'],4:['Quarto cliente','Un ordine in più al negozio.'],5:['Botteghe capienti','Quattro lavorazioni in coda invece di tre.'],6:['Raccolti ricchi','Ogni campo dà 3 invece di 2.'],7:['Quinto cliente','Ancora un ordine in più al negozio.'],8:['Affitti generosi','Le case rendono un quarto in più.'],9:['La giostra','Una decorazione speciale per la piazza.'],10:['Il faro','L\'ultima decorazione speciale.'],13:['Terra nuova','Il paese si allarga ancora: è l\'ultimo pezzo di terra.']};
+const PERK={2:['Scelta di più campi','Tocchi più campi vuoti e li semini tutti insieme.'],3:['Tasto Tutti','Con un tocco scegli tutti i campi vuoti.'],4:['Quarto cliente','Un ordine in più al negozio.'],5:['Botteghe capienti','Quattro lavorazioni in coda invece di tre.'],6:['Raccolti ricchi','Ogni campo dà 3 invece di 2.'],7:['Quinto cliente','Ancora un ordine in più al negozio.'],8:['Affitti generosi','Le case rendono un quarto in più.'],9:['La giostra','Una decorazione speciale per la piazza.'],10:['Il faro','L\'ultima decorazione speciale.']};
 const QN=()=>S.lv>=5?4:3,YLD=()=>S.lv>=6?3:2,unlAt=lv=>[...Object.entries(C).filter(([,x])=>x.lv===lv).map(([k,x])=>[ic(k),x.n]),...Object.entries(G).filter(([,x])=>x.lv===lv).map(([k,x])=>[ic(k),x.n]),...Object.entries(B).filter(([,x])=>x.lv===lv&&x.k!=='fixed'&&!x.fin).map(([k,x])=>[thumb(k),x.n])];
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return s<60?s+'s':fl(s/60)+'m '+(s%60)+'s'};
 function fresh(){const objs=[],add=(t,x,y,e)=>objs.push({t,x,y,...e});
@@ -974,9 +974,9 @@ const cup=(tier,size,won=true)=>{const[m,d]=won?TCOL[tier]:[['#f4dcc6','#e6c4a6'
 const starBig=n=>`<svg class="trophy" viewBox="0 0 64 64" width="132" height="132" aria-hidden="true"><path d="M32 4l8.2 17.2 18.8 2.5-13.8 13 3.5 18.7L32 46.3 15.3 55.4l3.5-18.7L5 23.7l18.8-2.5z" fill="#ffc820" stroke="#2b2440" stroke-width="3" stroke-linejoin="round"/><path d="M32 10l6 12.8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><text x="32" y="41" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2440" font-family="Fredoka,system-ui,sans-serif">${n}</text></svg>`;
 function renderCeleb(){const el=$('celeb'),c=celeb[0];if(!c){el.className='celeb';el.innerHTML='';return}
   const unl=c.lv?unlAt(c.lv).slice(0,6):[],pk=c.lv&&PERK[c.lv];
-  el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>${c.lv?starBig(c.lv):c.fr?`<div class="bigh"><img alt="" src="${url(SP.peep[c.who].r[0])}">${ic('heart')}</div>`:cup(c.tier,132)}<h2>${c.lv?'Livello '+c.lv+'!':c.fr?c.fr+' ti vuole bene!':c.title}</h2><p>${c.lv?'Il paese cresce. Ecco il tuo premio:':c.fr?'Cuori pieni. Ecco il suo regalo:':TCOL[c.tier][2]+' · obiettivo raggiunto'}</p>${c.fr&&c.gift?`<div class="prize">${thumb(c.gift)}<b>${B[c.gift].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Arredo, e ne metti quante vuoi.</p>`:`<div class="prize">${ic('coin')}<b>+${c.coins}</b></div>`}${pk?`<div class="perk"><b>Nuovo potere: ${pk[0].toLowerCase()}</b><br>${pk[1]}</div>`:''}${c.lv&&c.lv<13&&LANDLV.includes(c.lv)?`<div class="perk"><b>Terra nuova!</b><br>Il paese si è allargato: c'è più spazio per costruire.</div>`:''}${unl.length?`<p class="unlt">Da adesso puoi avere:</p><div class="unl">${unl.map(([i,n])=>`<span>${i}${n}</span>`).join('')}</div>`:''}<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`}
+  el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>${c.lv?starBig(c.lv):c.fr?`<div class="bigh"><img alt="" src="${url(SP.peep[c.who].r[0])}">${ic('heart')}</div>`:cup(c.tier,132)}<h2>${c.lv?'Livello '+c.lv+'!':c.fr?c.fr+' ti vuole bene!':c.title}</h2><p>${c.lv?'Il paese cresce. Ecco il tuo premio:':c.fr?'Cuori pieni. Ecco il suo regalo:':TCOL[c.tier][2]+' · obiettivo raggiunto'}</p>${c.fr&&c.gift?`<div class="prize">${thumb(c.gift)}<b>${B[c.gift].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Arredo, e ne metti quante vuoi.</p>`:`<div class="prize">${ic('coin')}<b>+${c.coins}</b></div>`}${pk?`<div class="perk"><b>Nuovo potere: ${pk[0].toLowerCase()}</b><br>${pk[1]}</div>`:''}${c.lv&&isLandLv(c.lv)?`<div class="perk"><b>Terra nuova!</b><br>Il paese si è allargato: c'è più spazio per costruire.</div>`:''}${unl.length?`<p class="unlt">Da adesso puoi avere:</p><div class="unl">${unl.map(([i,n])=>`<span>${i}${n}</span>`).join('')}</div>`:''}<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`}
 function cele(c){celeb.push(c);if(celeb.length===1)renderCeleb()}
-function addXp(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;const coins=15*S.lv;S.coins+=coins;cele({lv:S.lv,coins});if(LANDLV.includes(S.lv))growLand();blip(SND.lvl);confetti()}}
+function addXp(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;const coins=15*S.lv;S.coins+=coins;cele({lv:S.lv,coins});if(isLandLv(S.lv))growLand();blip(SND.lvl);confetti()}}
 function pool(){return Object.keys(C).filter(k=>C[k].lv<=S.lv).concat(Object.keys(G).filter(k=>G[k].lv<=S.lv&&has(G[k].f)))}
 const favOf=ni=>FAV[ni%FAV.length],frGet=n=>(S.fr||{})[n]||{h:0,l:0},hcap=f=>Math.min(6,3+f.l);
 function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Math.random()-.5),n=big?Math.min(3,p.length):1+rand(Math.min(3,p.length)),items={};let v=0;
@@ -1010,22 +1010,31 @@ function canBuild(id){const b=B[id];if(b.gift)return(S.gf||{})[id]?'':'Regalo di
 
 /* ================= world ================= */
 let ANG=0;try{const a=localStorage.getItem('bomb-ang');ANG=a!=null?(+a||0):((+localStorage.getItem('bomb-rot')||0)%4)*90}catch(e){}
-const OY=60,LANDLV=[4,7,10,13],landN=()=>LANDLV.filter(l=>S.lv>=l).length;let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
+const OY=60,isLandLv=l=>l>=4&&(l-4)%3===0,landN=()=>S.lv<4?0:fl((S.lv-4)/3)+1;let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
 function applyLand(){const n=landN();MW=18+2*n;MH=16+2*n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+34;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
-function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);applyLand();reindex();resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
+function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);applyLand();clearGround();reindex();resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
 function setTrig(){const r=ANG*Math.PI/180;RC=Math.cos(r);RS=Math.sin(r);TH=r}
 const Vp=(u,v)=>{const du=u-CU,dv=v-CV;return[CC+du*RC-dv*RS,CC+du*RS+dv*RC]},Mp=(a,b)=>{const da=a-CC,db=b-CC;return[CU+da*RC+db*RS,CV-da*RS+db*RC]};
 const TPc=(u,v)=>{const[a,b]=Vp(u,v);return[(a-b)*16+OX,(a+b)*8+OY]};
 const isLeft=d=>{const[du,dv]=d==='r'?[1,0]:d==='l'?[-1,0]:d==='d'?[0,1]:[0,-1];return(du*RC-dv*RS)-(du*RS+dv*RC)<0};
-let OCC={},PATH=new Set(),ground=[];
+let OCC={},PATH=new Set(),paintGround=null,GV=0,GB=[0,0,0,0],gbytes=0;const gcache=new Map(),GCH=192;
+function gchunk(i,j,q){const c=cvs((GCH+2)*q,(GCH+2)*q),x=c.getContext('2d');x.setTransform(q,0,0,q,(1-i*GCH)*q,(1-j*GCH)*q);x.lineJoin='round';x.lineCap='round';paintGround(isoc(WW,WH,OX,OY+CC*16,[CU,CV,ANG*Math.PI/180],true,c));return c}
+function drawGround(f,cx,cy){const q=Math.min(4,Math.max(1,Math.ceil(RR-.01))),t=performance.now();let fresh=0;
+  ctx.lineWidth=.7;ctx.strokeStyle='#c8ecff';for(let i=0,n=76*WW*WH/219600;i<n;i++){const X=hsh(i,1,9)*WW+(f%2)*2.5-cx,Y=hsh(i,2,9)*WH-cy;if(X<-8||Y<-4||X>VW+8||Y>VH+4)continue;ctx.beginPath();ctx.arc(X,Y,2.2,Math.PI*1.15,Math.PI*1.85);ctx.arc(X+3.9,Y,2.2,Math.PI*1.15,Math.PI*1.85);ctx.stroke()}
+  for(let j=Math.max(0,fl(Math.max(cy,GB[1])/GCH));j*GCH<Math.min(cy+VH,GB[3]);j++)for(let i=Math.max(0,fl(Math.max(cx,GB[0])/GCH));i*GCH<Math.min(cx+VW,GB[2]);i++){const k=i+','+j;let e=gcache.get(k);
+    if(!e||e.q!==q||(e.v!==GV&&fresh<2)){if(e)gbytes-=e.b;fresh++;e={c:gchunk(i,j,q),q,v:GV,b:((GCH+2)*q)**2*4};gbytes+=e.b}else gcache.delete(k);e.t=t;gcache.set(k,e);
+    ctx.drawImage(e.c,i*GCH-1-cx,j*GCH-1-cy,GCH+2,GCH+2)}
+  if(gbytes>44e6)for(const[k,e]of gcache){if(gbytes<=44e6)break;if(e.t!==t){gbytes-=e.b;gcache.delete(k)}}
+  ctx.strokeStyle='#c8ecff';ctx.lineWidth=.7;for(const k of WATER){const[tx,ty]=k.split(',').map(Number),p=TPc(tx+.5,ty+.5);ctx.beginPath();ctx.moveTo(p[0]-3+(f%2)*2-cx,p[1]-cy);ctx.lineTo(p[0]+1+(f%2)*2-cx,p[1]-cy);ctx.stroke()}}
+const clearGround=()=>{gcache.clear();gbytes=0};
 const inb=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH,free=(x,y)=>inb(x,y)&&!OCC[x+','+y]&&!WATER.has(x+','+y);
 function fits(id,x,y,ig,igp){const b=B[id];for(let i=0;i<(b.w||1);i++)for(let j=0;j<(b.h||1);j++){const X=x+i,Y=y+j,k=X+','+Y;if(!inb(X,Y)||WATER.has(k)||(OCC[k]&&OCC[k]!==ig)||(PATH.has(k)&&k!==igp))return false}return true}
 const fitsP=()=>fits(placing.id,placing.x,placing.y,placing.mv,placing.mp);
 const vOf=o=>o.v!=null?o.v:o.t==='tree'?(o.x*7+o.y*3)%3:o.t==='cottage'?(o.x*3+o.y*5)%4:(o.x+o.y*2)%3;
 function reindex(){OCC={};for(const o of S.objs){const b=B[o.t];for(let i=0;i<(b.w||1);i++)for(let j=0;j<(b.h||1);j++)OCC[(o.x+i)+','+(o.y+j)]=o}
   PATH=new Set(S.paths);const SIDES=[[0,-1,0,0,1,0],[0,1,0,1,1,1],[-1,0,0,0,0,1],[1,0,1,0,1,1]];
-  ground=[0,1].map(f=>{const g=isoc(WW,WH,OX,OY+CC*16,[CU,CV,ANG*Math.PI/180],true),x=g.x;g.r(0,0,WW,WH,'#48b4f4');
-    for(let i=0;i<76;i++){const X=hsh(i,1,9)*WW+f*2.5,Y=hsh(i,2,9)*WH;x.beginPath();x.arc(X,Y,2.2,Math.PI*1.15,Math.PI*1.85);x.arc(X+3.9,Y,2.2,Math.PI*1.15,Math.PI*1.85);x.lineWidth=.7;x.strokeStyle='#c8ecff';x.stroke()}
+  GV++;{const e=.45,P=[[-e,-e],[MW+e,-e],[MW+e,MH+e],[-e,MH+e]].map(p=>TPc(p[0],p[1]));GB=[Math.min(...P.map(p=>p[0]))-3,Math.min(...P.map(p=>p[1]))-3,Math.max(...P.map(p=>p[0]))+3,Math.max(...P.map(p=>p[1]))+10]}
+  paintGround=g=>{const x=g.x;
     {const e=.45,C=[[-e,-e],[MW+e,-e],[MW+e,MH+e],[-e,MH+e]].map(p=>g.P(p[0],p[1])),mid=g.P(CU,CV);
       for(let i=0;i<4;i++){const a=C[i],b=C[(i+1)%4];if((a[1]+b[1])/2>mid[1]+.5)g.poly([a,b,[b[0],b[1]+6],[a[0],a[1]+6]],(a[0]+b[0])/2<mid[0]?'#e4bc74':'#c49852')}
       g.poly(C,'#fbe8ac',1.1)}
@@ -1036,9 +1045,9 @@ function reindex(){OCC={};for(const o of S.objs){const b=B[o.t];for(let i=0;i<(b
     for(const[set,c]of[[PATH,'#98a0b0'],[WATER,'#48b4f4']])for(const k of set){const[tx,ty]=k.split(',').map(Number);g.top(tx-.03,ty-.03,tx+1.03,ty+1.03,0,c,0)}
     x.restore();
     for(const k of PATH){const[tx,ty]=k.split(',').map(Number);for(const[dx,dy]of SIDES)if(PATH.has((tx+dx)+','+(ty+dy)))g.line(g.P(tx+.5+dx*.14,ty+.5+dy*.14),g.P(tx+.5+dx*.36,ty+.5+dy*.36),'#f8f4e0',.8)}
-    for(const k of WATER){const[tx,ty]=k.split(',').map(Number),p=g.P(tx+.5,ty+.5);g.line([p[0]-3+f*2,p[1]],[p[0]+1+f*2,p[1]],'#c8ecff',.7)}
     for(const set of[PATH,WATER])for(const k of set){const[tx,ty]=k.split(',').map(Number);for(const[dx,dy,a,b,c,d]of SIDES)if(!set.has((tx+dx)+','+(ty+dy)))g.line(g.P(tx+a,ty+b),g.P(tx+c,ty+d),INK,.9)}
-    return g.c})}
+    }}
+
 const busy=t=>S.fac[t]&&S.fac[t].length>0;
 function sprite(o,f){switch(o.t){case'field':return SP.soil;case'tree':return SP.tree[vOf(o)%3];case'cottage':return SP.cottage[vOf(o)%4];case'house':return SP.house[vOf(o)%3];
   case'mill':return SP.mill[busy('mill')?1:0];case'park':return SP.park[f%2];case'cinema':return SP.cinema[f%2];default:return SP[o.t]}}
@@ -1076,7 +1085,7 @@ function layout(){VW=cssW/scale;VH=cssH/scale;RR=scale*DPR;clampCam()}
 function resize(){const avail=Math.min($('game').parentElement.clientWidth-24,1180),ph=avail<520;if(avail<50)return;cssW=avail;cssH=Math.round(ph?Math.min(avail*1.4,540):avail*.6);DPR=Math.min(window.devicePixelRatio||1,3);
   minS=Math.max(.5,Math.min(cssW/WW,cssH/WH));if(autoZ)scale=ph?1.7:minS;scale=Math.max(minS,Math.min(4,scale));
   const cw=Math.round(cssW*DPR),ch=Math.round(cssH*DPR);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}cv.style.width=cssW+'px';cv.style.height=cssH+'px';$('game').style.fontSize=(ph?18:cssW<800?20:24)+'px';layout()}
-function setAngle(a){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);ANG=((Math.round(a/15)*15)%360+360)%360;try{localStorage.setItem('bomb-ang',ANG)}catch(e){}setTrig();buildSprites();reindex();const[X,Y]=TPc(u,v);camT=null;camX=X-VW/2;camY=Y-VH/2;clampCam();if(sheet)renderSheet()}
+function setAngle(a){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);ANG=((Math.round(a/15)*15)%360+360)%360;try{localStorage.setItem('bomb-ang',ANG)}catch(e){}setTrig();buildSprites();clearGround();reindex();const[X,Y]=TPc(u,v);camT=null;camX=X-VW/2;camY=Y-VH/2;clampCam();if(sheet)renderSheet()}
 function setZoom(ns,px,py){ns=Math.max(minS,Math.min(4,ns));if(px==null){px=cssW/2;py=cssH/2}const wx=camX+px/scale,wy=camY+py/scale;scale=ns;autoZ=false;camT=null;VW=cssW/scale;VH=cssH/scale;camX=wx-px/scale;camY=wy-py/scale;layout()}
 function bubble(x,y,icon,t,prog){const bob=fl(t/300)%2;D(SP.bub,x,y+bob);D(icon,x+2,y+1+bob);
   if(prog!=null){ctx.fillStyle=PAL.O;ctx.fillRect(x+1,y+17+bob,14,4);ctx.fillStyle='#fff';ctx.fillRect(x+2,y+18+bob,12,2);ctx.fillStyle='#f8a030';ctx.fillRect(x+2,y+18+bob,Math.round(12*prog),2)}}
@@ -1094,7 +1103,7 @@ function drawObj(r,o,cx,cy,t){const b0=born.get(o),b1=bump.get(o);let sx=1,sy=1,
   if(sx===1&&sy===1){D(r.s,r.px-cx,r.py-cy);return}
   const bx=r.px-cx+r.s.ax,by=r.py-cy+r.s.ay;ctx.save();ctx.translate(bx,by+dy);ctx.scale(sx,sy);ctx.imageSmoothingEnabled=true;ctx.drawImage(r.s,-r.s.ax,-r.s.ay,r.w,r.h);ctx.restore()}
 function draw(t){const NK=nightK(),f=fl(t/450),cx=Math.round(camX*scale)/scale,cy=Math.round(camY*scale)/scale,N=now();
-  ctx.setTransform(RR,0,0,RR,0,0);ctx.imageSmoothingQuality='high';ctx.fillStyle='#48b4f4';ctx.fillRect(0,0,VW+1,VH+1);ctx.imageSmoothingEnabled=true;ctx.drawImage(ground[f%2],-cx,-cy,WW,WH);
+  ctx.setTransform(RR,0,0,RR,0,0);ctx.imageSmoothingQuality='high';ctx.fillStyle='#48b4f4';ctx.fillRect(0,0,VW+1,VH+1);ctx.imageSmoothingEnabled=true;drawGround(f,cx,cy);
   D(SP.boat,((t/1000*5)%(WW+70))-40-cx,WH-27+Math.sin(t/800)*1.2-cy);const list=[];
   for(const o of S.objs){if(placing&&placing.mv===o)continue;const r=rect(o,f);list.push({k:r.k,o,r})}
   for(const w of walkers){const c=Vp(w.x+.5,w.y+.5);list.push({k:c[0]+c[1]+.4,w,c})}
@@ -1176,8 +1185,8 @@ const SH={
     <h3>Da capo</h3><p>Cancella tutto e riparte dal primo campo.</p><button class="tog" data-a="reset">Ricomincia</button>`,
   hello:()=>`<h2>Ecco Bombonina</h2><p>Un paesino tutto tuo, dove non c'è niente da comprare con soldi veri.</p><p>Semini, raccogli, sforni, vendi al negozio e con le monete fai crescere il paese. In basso c'è sempre un suggerimento con la prossima mossa, e la freccia rossa ti indica dove toccare.</p><p>Con due dita, o con i tasti + e −, ingrandisci e rimpicciolisci la mappa. Le frecce tonde la girano.</p><button class="tog go" data-a="close">Si comincia</button>`,
   goals:()=>{const d=S.done||[],tabs=`<div class="tabs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="${gtab==='lv'?'on':''}" data-a="gtab" data-x="lv">Livelli e premi</button><button class="${gtab==='cup'?'on':''}" data-a="gtab" data-x="cup">Coppe ${d.length}/${GOALS.length}</button></div>`;
-    if(gtab==='lv')return head('Il percorso','Sei al livello '+S.lv+'. Ti mancano '+(need(S.lv)-S.xp)+' stelle per il prossimo.')+tabs+`<p>Le stelle le guadagni raccogliendo, producendo, consegnando e costruendo. Ogni livello porta monete, un potere nuovo e cose nuove da avere.</p><div class="goals">`+[2,3,4,5,6,7,8,9,10,13].map(l=>{const ok=S.lv>=l,nx=S.lv+1===l,pk=PERK[l],u=unlAt(l);
-      return`<div class="lvrow ${ok?'ok':nx?'nx':''}"><div class="lvn">${l}</div><div><b>${pk[0]}</b>${ok?' <em>ottenuto</em>':nx?' <em>il prossimo</em>':''}<br><small>${pk[1]}${l<13&&LANDLV.includes(l)?' <b>In più, terra nuova:</b> il paese si allarga.':''}</small>${u.length?`<div class="lvu">${u.map(([i,n])=>`<span title="${n}">${i}</span>`).join('')}</div>`:''}${nx?`<i class="gb"><i style="width:${S.xp/need(S.lv)*100}%"></i></i>`:''}</div><small class="lvc">${ic('coin')}${15*l}</small></div>`}).join('')+`</div><p style="margin-top:10px">Dal livello 11 in poi ogni livello porta monete, e al 13 arriva l'ultima terra.</p>`;
+    if(gtab==='lv')return head('Il percorso','Sei al livello '+S.lv+'. Ti mancano '+(need(S.lv)-S.xp)+' stelle per il prossimo.')+tabs+`<p>Le stelle le guadagni raccogliendo, producendo, consegnando e costruendo. Ogni livello porta monete, un potere nuovo e cose nuove da avere.</p><div class="goals">`+[2,3,4,5,6,7,8,9,10].map(l=>{const ok=S.lv>=l,nx=S.lv+1===l,pk=PERK[l],u=unlAt(l);
+      return`<div class="lvrow ${ok?'ok':nx?'nx':''}"><div class="lvn">${l}</div><div><b>${pk[0]}</b>${ok?' <em>ottenuto</em>':nx?' <em>il prossimo</em>':''}<br><small>${pk[1]}${isLandLv(l)?' <b>In più, terra nuova:</b> il paese si allarga.':''}</small>${u.length?`<div class="lvu">${u.map(([i,n])=>`<span title="${n}">${i}</span>`).join('')}</div>`:''}${nx?`<i class="gb"><i style="width:${S.xp/need(S.lv)*100}%"></i></i>`:''}</div><small class="lvc">${ic('coin')}${15*l}</small></div>`}).join('')+`</div><p style="margin-top:10px">Dal livello 11 in poi ogni livello porta monete, e ogni tre livelli (13, 16, 19 e così via) altra terra nuova, senza fine.</p>`;
     return head('Le coppe',d.length+' di '+GOALS.length+' vinte. Ogni obiettivo regala una coppa e delle monete.')+tabs+`<div class="shelf">`+GOALS.map((g,i)=>cup(TIER(i),30,d.includes(i))).join('')+`</div><div class="goals">`+GOALS.map((g,i)=>{const ok=d.includes(i),v=Math.min(g[1],g[2]());
     return`<div class="goal ${ok?'ok':''}"><span>${cup(TIER(i),30,ok)}</span><div><b>${g[0]}</b><i class="gb"><i style="width:${ok?100:v/g[1]*100}%"></i></i></div><em>${ok?'fatto':v+'/'+g[1]}</em><small>${ic('coin')}${g[3]}</small></div>`}).join('')+`</div>`},
   fin:()=>head('Bombonina è completa!','Hai raggiunto tutti e venti gli obiettivi.')+`<p>Il paese è cresciuto dal primo campo di grano fino all'osservatorio. In premio c'è la <b>Statua d'oro</b>: la trovi in Costruisci, in fondo alle decorazioni, ed è gratis.</p><p>Da qui in poi il paese è tuo: sposta, arreda, rifallo come ti piace.</p><button class="tog go" data-a="open" data-x="build">Vai a Costruisci</button>`};
@@ -1212,6 +1221,7 @@ function hint(){const t=now(),F=S.objs.filter(o=>o.t==='field'),ripe=F.find(o=>o
   const ng=GOALS.find((g,i)=>!(S.done||[]).includes(i)),w=isFinite(next)?'Prossima cosa pronta tra '+fmt(next-t)+'. ':'';
   if(nc)return{m:w+'Il paese è pieno: per far arrivare altra gente serve '+ARC[nc]+(B[nc].lv>S.lv?', che arriva al livello '+B[nc].lv+'.':(S.coins<cost(nc)?': ti mancano '+(cost(nc)-S.coins)+' monete.':' ('+cost(nc)+' monete).')),go:'build',tab:'comm'};
   if(PERK[S.lv+1]&&(!ng||fl(t/7000)%2))return{m:w+'Al livello '+(S.lv+1)+' ('+(need(S.lv)-S.xp)+' stelle): '+PERK[S.lv+1][0].toLowerCase()+'.',go:'goals',gt:'lv'};
+  if(!PERK[S.lv+1]&&(!ng||fl(t/7000)%2)){const nl=S.lv+1+((4-(S.lv+1))%3+3)%3;return{m:w+'Al livello '+nl+' arriva altra terra nuova.',go:'goals',gt:'lv'}}
   return ng?{m:w+'Obiettivo: '+ng[0].toLowerCase()+'.',go:'goals',gt:'cup'}:{m:w||'Il paese è completo. Arredalo come ti piace.',go:'build'}}
 let gtxt='';
 function renderGuide(){if(sel){for(const o of[...sel])if(o.c||!S.objs.includes(o))sel.delete(o);if(!sel.size){sel=null;renderHud()}}H=S.help!==false&&!placing&&!edit&&!sel?hint():null;const h=H?`<button class="guide" data-a="goto"><img alt="" src="${url(SP.icon.face)}"><span>${H.m}</span></button>`:'';
