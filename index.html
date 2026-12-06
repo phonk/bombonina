@@ -122,6 +122,7 @@ footer a{color:#9aa0d0}
 <li><b>Amici.</b> Ogni cliente ha i suoi cuori e una cosa che adora. Ogni consegna riempie un cuore, due se nell'ordine c'è la sua cosa preferita. A cuori pieni ti fa un regalo: una decorazione che non si compra, oppure monete. Nel negozio, alla voce Amici, li vedi tutti.</li>
 <li><b>Eventi.</b> Ogni tanto succede qualcosa, e in alto compare un'etichetta col tempo che resta. Con la pioggia i campi crescono in metà tempo. Al mercato un prodotto vale il doppio. L'ordine speciale è grosso, paga il triplo e scade.</li>
 <li><b>Giorno e notte.</b> Il sole tramonta ogni pochi minuti: si accendono le finestre e i lampioni, e gli abitanti vanno a dormire. Cambiano anche le stagioni, con i loro colori: d'inverno nevica.</li>
+<li><b>Doppioni.</b> I servizi li puoi costruire più volte: un secondo pozzo o una seconda scuola fanno altro posto, così il paese non resta mai bloccato. Anche le botteghe: fino a tre per tipo. Lavorano insieme e fanno più cose nello stesso tempo. Ogni doppione costa più del precedente.</li>
 <li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e una figurina.</li>
 <li><b>Scavare.</b> Dove vedi la terra smossa con una X rossa, tocca e scava: trovi una figurina o delle monete. Ne spunta di nuova col tempo, e sempre sulla terra appena arrivata.</li>
 <li><b>L'album.</b> In Obiettivi, alla voce Album, ci sono 24 figurine in quattro pagine. Ne arriva una anche a ogni nuovo livello. Ogni pagina completa regala una decorazione che non si trova altrove. I doppioni valgono 10 monete.</li>
@@ -137,7 +138,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.22</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.23</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -931,11 +932,11 @@ const G={
 const B={
   field:{n:'Campo',k:'land',lv:1},
   cottage:{n:'Casetta',k:'home',lv:1,c:30,pop:6,rent:15},house:{n:'Casa',k:'home',lv:3,c:140,pop:16,rent:40,w:2,h:2},flats:{n:'Palazzina',k:'home',lv:6,c:450,pop:40,rent:110,w:2,h:2},
-  well:{n:'Pozzo',k:'comm',lv:1,c:40,cap:20,once:1},park:{n:'Fontana',k:'comm',lv:2,c:120,cap:30,once:1,w:2,h:2},school:{n:'Scuola',k:'comm',lv:4,c:320,cap:60,once:1,w:2,h:2},
-  cinema:{n:'Cinema',k:'comm',lv:6,c:700,cap:100,once:1,w:2,h:2},observatory:{n:'Osservatorio',k:'comm',lv:8,c:1400,cap:200,once:1,w:2,h:2},
-  bakery:{n:'Forno',k:'fac',lv:1,c:0,need:0,once:1,w:2,h:2},mill:{n:'Mulino',k:'fac',lv:2,c:60,need:10,once:1,w:2,h:2},cows:{n:'Stalla',k:'fac',lv:2,c:90,need:15,once:1,w:2,h:2},
-  coop:{n:'Pollaio',k:'fac',lv:3,c:130,need:20,once:1,w:2,h:2},dairy:{n:'Caseificio',k:'fac',lv:4,c:260,need:35,once:1,w:2,h:2},sugar:{n:'Zuccherificio',k:'fac',lv:5,c:420,need:50,once:1,w:2,h:2},
-  sweets:{n:'Confetteria',k:'fac',lv:6,c:620,need:70,once:1,w:2,h:2},textile:{n:'Sartoria',k:'fac',lv:7,c:820,need:90,once:1,w:2,h:2},
+  well:{n:'Pozzo',k:'comm',lv:1,c:40,cap:20},park:{n:'Fontana',k:'comm',lv:2,c:120,cap:30,w:2,h:2},school:{n:'Scuola',k:'comm',lv:4,c:320,cap:60,w:2,h:2},
+  cinema:{n:'Cinema',k:'comm',lv:6,c:700,cap:100,w:2,h:2},observatory:{n:'Osservatorio',k:'comm',lv:8,c:1400,cap:200,w:2,h:2},
+  bakery:{n:'Forno',k:'fac',lv:1,c:0,need:0,max:3,w:2,h:2},mill:{n:'Mulino',k:'fac',lv:2,c:60,need:10,max:3,w:2,h:2},cows:{n:'Stalla',k:'fac',lv:2,c:90,need:15,max:3,w:2,h:2},
+  coop:{n:'Pollaio',k:'fac',lv:3,c:130,need:20,max:3,w:2,h:2},dairy:{n:'Caseificio',k:'fac',lv:4,c:260,need:35,max:3,w:2,h:2},sugar:{n:'Zuccherificio',k:'fac',lv:5,c:420,need:50,max:3,w:2,h:2},
+  sweets:{n:'Confetteria',k:'fac',lv:6,c:620,need:70,max:3,w:2,h:2},textile:{n:'Sartoria',k:'fac',lv:7,c:820,need:90,max:3,w:2,h:2},
   tree:{n:'Albero',k:'decor',lv:1,c:10,xp:2},pine:{n:'Pino',k:'decor',lv:1,c:10,xp:2},apple:{n:'Melo',k:'decor',lv:1,c:12,xp:2},bush:{n:'Cespuglio',k:'decor',lv:1,c:6,xp:1},rock:{n:'Masso',k:'decor',lv:1,c:5,xp:1},flowers:{n:'Aiuola',k:'decor',lv:1,c:8,xp:2},path:{n:'Strada',k:'decor',lv:1,c:2,xp:0},bench:{n:'Panchina',k:'decor',lv:2,c:15,xp:2},lamp:{n:'Lampione',k:'decor',lv:2,c:20,xp:3},hedge:{n:'Siepe',k:'decor',lv:2,c:6,xp:1},sunflowers:{n:'Girasoli',k:'decor',lv:2,c:12,xp:2},pond:{n:'Laghetto',k:'decor',lv:3,c:30,xp:4},picnic:{n:'Tavolo da picnic',k:'decor',lv:3,c:25,xp:3},swing:{n:'Altalena',k:'decor',lv:4,c:40,xp:5},gazebo:{n:'Gazebo',k:'decor',lv:5,c:60,xp:6},carousel:{n:'Giostra',k:'decor',lv:9,c:150,xp:10},pot:{n:'Vaso di fiori',k:'decor',lv:99,c:0,xp:0,gift:1},birdhouse:{n:'Casetta degli uccelli',k:'decor',lv:99,c:0,xp:0,gift:1},gnome:{n:'Nano da giardino',k:'decor',lv:99,c:0,xp:0,gift:1},balloons:{n:'Palloncini',k:'decor',lv:99,c:0,xp:0,gift:1},snowman:{n:'Pupazzo di neve',k:'decor',lv:99,c:0,xp:0,gift:1},doghouse:{n:'Cuccia',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},arch:{n:'Arco di fiori',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},chest:{n:'Forziere',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},rainbow:{n:'Arcobaleno',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},dig:{n:'Terra smossa',k:'dig',lv:1},lighthouse:{n:'Faro',k:'decor',lv:10,c:250,xp:15},statue:{n:"Statua d'oro",k:'decor',lv:1,c:0,xp:20,once:1,fin:1},
   barn:{n:'Fienile',k:'fixed',w:2,h:2},shop:{n:'Negozio',k:'fixed',w:2,h:2}};
 const WATER=new Set(['14,1','15,1','16,1','14,2','15,2','16,2','15,3']);
@@ -958,7 +959,7 @@ const save=()=>{S.seen=now();try{localStorage.setItem(KEY,JSON.stringify(S))}cat
 const count=id=>S.objs.filter(o=>o.t===id).length,has=id=>count(id)>0;
 const sum=k=>S.objs.reduce((a,o)=>a+(B[o.t][k]||0),0),pop=()=>sum('pop'),cap=()=>20+sum('cap'),rate=()=>sum('rent');
 const RENT_MS=300000,rcyc=()=>Math.min(12,fl((now()-S.rentAt)*S.speed/RENT_MS)),pending=()=>Math.round(rate()*(S.lv>=8?1.25:1))*rcyc(),rentLeft=()=>(RENT_MS-((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;
-const cost=id=>id==='field'?25*Math.max(1,count('field')-5):B[id].c;
+const cost=id=>{const b=B[id];return id==='field'?25*Math.max(1,count('field')-5):(b.k==='comm'||b.k==='fac')&&has(id)?Math.round((b.c||80)*1.8**count(id)/10)*10:b.c},facN=f=>Math.max(1,count(f));
 const maxOrders=()=>S.lv>=7?5:S.lv>=4?4:3,inv=k=>S.inv[k]||0;
 const stage=o=>!o.c?0:o.e<=now()?4:1+Math.min(2,fl((1-(o.e-now())/o.d)*3));
 const canDeliver=o=>o.items&&Object.entries(o.items).every(([k,n])=>inv(k)>=n);
@@ -1026,7 +1027,7 @@ function backRows(){const t=now();if(isNew||AWAY<600000)return null;const rows=[
   if(!rows.length)return null;const m=Math.round(AWAY/60000),d=m<60?m+' minuti':m<90?'un\'ora':m<2880?Math.round(m/60)+' ore':Math.round(m/1440)+' giorni';return{d,rows}}
 while(S.orders.length<maxOrders())S.orders.push(gen());
 function canBuild(id){const b=B[id];if(b.gift)return(S.gf||{})[id]?'':b.alb?'Premio dell\'album':'Regalo di un amico';if(b.fin&&!S.fin)return'Premio finale';
-  if(b.once&&has(id))return'Già fatto';if(S.lv<b.lv)return'Livello '+b.lv;
+  if(b.once&&has(id))return'Già fatto';if(b.max&&count(id)>=b.max)return'Ne hai già '+b.max;if(S.lv<b.lv)return'Livello '+b.lv;
   if(b.k==='home'&&pop()+b.pop>cap())return'Paese pieno, servono Servizi';
   if(b.k==='fac'&&pop()<b.need)return'Servono '+b.need+' abitanti';
   if(S.coins<cost(id))return'Mancano '+(cost(id)-S.coins)+' monete';return''}
@@ -1187,9 +1188,9 @@ const THUMB={},thumb=id=>`<img class="th" alt="" src="${THUMB[id]}">`;
 const SH={
   seed:i=>head('Semina','Cosa piantiamo qui?')+`<div class="seeds">`+Object.entries(C).map(([k,c])=>`<button data-a="sow" data-x="${i}|${k}" ${c.lv>S.lv?'disabled':''}>${ic(k)}<b>${c.n}</b><small>${c.lv>S.lv?'livello '+c.lv:fmt(c.t*1000/S.speed)}</small></button>`).join('')+
     `</div><button class="tog" data-a="sowall">Semina tutti i campi vuoti: ${S.sowAll?'sì':'no'}</button>`,
-  fac:f=>{const q=S.fac[f],t=now();return head(B[f].n,'Fino a '+(QN()>3?'quattro':'tre')+' alla volta. Le cose pronte vanno da sole nel fienile.')+`<div class="q" style="grid-template-columns:repeat(${QN()},minmax(0,1fr))">`+[...Array(QN()).keys()].map(j=>{const it=q[j];if(!it)return'<div>libero</div>';
-      return j===0?`<div class="busy">${ic(it.g)}<span data-e="${it.e}"></span><i class="pb" data-e="${it.e}" data-d="${it.d}"></i></div>`:`<div class="busy">${ic(it.g)}in coda</div>`}).join('')+
-    `</div><div class="list">`+Object.entries(G).filter(([,g])=>g.f===f).map(([k,g])=>{const lock=g.lv>S.lv,can=!lock&&q.length<QN()&&Object.entries(g.in).every(([a,n])=>inv(a)>=n);
+  fac:f=>{const q=S.fac[f],t=now();const nf=facN(f);return head(B[f].n,(nf>1?'Ne hai '+nf+': lavorano insieme, '+QN()*nf+' posti in tutto.':'Fino a '+(QN()>3?'quattro':'tre')+' alla volta.')+' Le cose pronte vanno da sole nel fienile.')+`<div class="q" style="grid-template-columns:repeat(${QN()},minmax(0,1fr))">`+[...Array(QN()*nf).keys()].map(j=>{const it=q[j];if(!it)return'<div>libero</div>';
+      return it.e-it.d<=t?`<div class="busy">${ic(it.g)}<span data-e="${it.e}"></span><i class="pb" data-e="${it.e}" data-d="${it.d}"></i></div>`:`<div class="busy">${ic(it.g)}in coda</div>`}).join('')+
+    `</div><div class="list">`+Object.entries(G).filter(([,g])=>g.f===f).map(([k,g])=>{const lock=g.lv>S.lv,can=!lock&&q.length<QN()*facN(f)&&Object.entries(g.in).every(([a,n])=>inv(a)>=n);
       return`<button data-a="make" data-x="${f}:${k}" ${can?'':'disabled'}>${ic(k)}<span><b>${g.n}</b><br><small>${lock?'livello '+g.lv:ingr(g.in)}</small></span><em>${fmt(g.t*1000/S.speed)}</em></button>`}).join('')+`</div>`},
   orders:()=>{const hearts=ni=>{const f=frGet(NAMES[ni%NAMES.length]),c=hcap(f);return`<span class="hts">${[...Array(c).keys()].map(j=>`<i class="${j<f.h?'on':''}">${ic('heart')}</i>`).join('')}</span>`};
     const tabs=`<div class="tabs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="${otab==='ord'?'on':''}" data-a="otab" data-x="ord">Ordini</button><button class="${otab==='fr'?'on':''}" data-a="otab" data-x="fr">Amici</button></div>`;
@@ -1200,10 +1201,10 @@ const SH={
     return head('Negozio','I clienti chiedono, tu consegni, loro pagano.')+tabs+(S.ev&&S.ev.k==='market'?`<p class="evb">${ic(S.ev.it)} Oggi c'è il mercato: ${nm(S.ev.it).toLowerCase()} vale il doppio, ancora per <span data-e="${S.ev.until}"></span>.</p>`:'')+`<div class="ords">`+(S.ev&&S.ev.k==='big'?card(S.ev.o,0,1):'')+S.orders.map((o,i)=>!o.items?`<div class="ord wait">Prossimo cliente tra&nbsp;<span data-e="${o.w}"></span></div>`:card(o,i)).join('')+`</div>`},
   back:b=>`<h2>Bentornato!</h2><p>Sei stato via ${b.d}. Intanto in paese:</p><div class="goals">`+b.rows.map(([i,t])=>`<div class="bk">${i}<span>${t}</span></div>`).join('')+`</div><button class="tog go" data-a="close" style="margin-top:12px">Si riparte</button>`,
   barn:()=>{const b=Object.entries(S.inv).filter(([,n])=>n>0);return head('Fienile','Tutto quello che hai da parte.')+(b.length?`<div class="barn">`+b.map(([k,n])=>`<div>${ic(k)}<b>${n}</b>${nm(k)}</div>`).join('')+`</div>`:'<p>Per ora è vuoto. Tocca un campo per seminare.</p>')},
-  build:()=>{const desc=(id,b)=>id==='field'?'qui crescono le piante':id==='path'?'agli abitanti piace camminarci':b.k==='home'?`+${b.pop} abitanti, ${b.rent} monete ogni 5 minuti`:b.k==='comm'?`posto per altri ${b.cap} abitanti`:b.k==='fac'?'produce '+Object.values(G).filter(g=>g.f===id).map(g=>g.n.toLowerCase()).join(', '):'solo bellezza';
-    const inTab=b=>btab==='farm'?(b.k==='land'||(b.k==='fac'&&b.c)):b.k===btab,list=Object.entries(B).filter(([,b])=>inTab(b)).sort((p,q)=>p[1].lv-q[1].lv);
+  build:()=>{const desc=(id,b)=>id==='field'?'qui crescono le piante':id==='path'?'agli abitanti piace camminarci':b.k==='home'?`+${b.pop} abitanti, ${b.rent} monete ogni 5 minuti`:b.k==='comm'?`posto per altri ${b.cap} abitanti`:b.k==='fac'?(has(id)?'un altro: più posti e più cose insieme. Fa ':'produce ')+Object.values(G).filter(g=>g.f===id).map(g=>g.n.toLowerCase()).join(', '):'solo bellezza';
+    const inTab=b=>btab==='farm'?(b.k==='land'||b.k==='fac'):b.k===btab,list=Object.entries(B).filter(([,b])=>inTab(b)).sort((p,q)=>p[1].lv-q[1].lv);
     return head('Costruisci','Scegli, poi tocca la mappa.')+`<div class="tabs">`+[['home','Case'],['farm','Fattoria'],['comm','Servizi'],['decor','Arredo']].map(([k,n])=>`<button class="${btab===k?'on':''}" data-a="btab" data-x="${k}">${n}</button>`).join('')+`</div><div class="list">`+
-      list.map(([id,b])=>{const r=canBuild(id);return`<button data-a="pick" data-x="${id}" ${r?'disabled':''}>${thumb(id)}<span><b>${b.n}</b><br><small>${desc(id,b)}</small></span><em>${r||(cost(id)?ic('coin')+' '+cost(id):'gratis')}</em></button>`}).join('')+`</div><button class="tog" data-a="edit">Sposta o togli quello che c'è già</button>`},
+      list.map(([id,b])=>{const r=canBuild(id);return`<button data-a="pick" data-x="${id}" ${r?'disabled':''}>${thumb(id)}<span><b>${b.n}</b>${(b.k==='fac'||b.k==='comm')&&has(id)?' <small>· ne hai '+count(id)+'</small>':''}<br><small>${desc(id,b)}</small></span><em>${r||(cost(id)?ic('coin')+' '+cost(id):'gratis')}</em></button>`}).join('')+`</div><button class="tog" data-a="edit">Sposta o togli quello che c'è già</button>`},
   save:()=>head('Partita','Porta i tuoi progressi su un altro dispositivo, o su un\'altra copia di Bombonina.')+`<h3>Esporta</h3><p>Copia questo codice e incollalo nell'altra Bombonina, sempre qui in Partita, sotto Importa.</p><textarea id="expt" class="code" readonly rows="4">${saveCode()}</textarea><button class="tog go" data-a="expcopy">Copia il codice</button>
     <h3>Importa</h3><p>Incolla qui un codice. La partita che c'è adesso su questo dispositivo viene sostituita.</p><textarea id="impt" class="code" rows="4" placeholder="BOMB1..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="tog" data-a="imp">Carica questa partita</button>
     <h3>Da capo</h3><p>Cancella tutto e riparte dal primo campo.</p><button class="tog" data-a="reset">Ricomincia</button>`,
@@ -1223,7 +1224,7 @@ const stt=()=>S.st||(S.st={harv:0,del:0,dec:0,made:{},sold:{}});
 const GOALS=[['Raccogli il primo grano',1,()=>stt().harv,20],['Sforna 3 pani',3,()=>stt().made.bread||0,25],['Consegna il primo ordine',1,()=>stt().del,25],['Costruisci 2 case',2,()=>S.objs.filter(o=>B[o.t].k==='home').length,30],
   ['Arriva a 10 abitanti',10,()=>pop(),30],['Costruisci il mulino',1,()=>count('mill'),40],['Metti 5 decorazioni',5,()=>stt().dec||0,40],['Arriva al livello 3',3,()=>S.lv,50],['Coltiva 10 campi',10,()=>count('field'),60],
   ['Consegna 10 ordini',10,()=>stt().del,80],['Arriva a 50 abitanti',50,()=>pop(),100],['Costruisci la scuola',1,()=>count('school'),120],['Vendi 5 torte di carote',5,()=>stt().sold.cake||0,150],['Metti 15 decorazioni',15,()=>stt().dec||0,150],
-  ['Arriva al livello 6',6,()=>S.lv,200],['Arriva a 100 abitanti',100,()=>pop(),250],['Consegna 40 ordini',40,()=>stt().del,300],['Apri tutte le 8 botteghe',8,()=>S.objs.filter(o=>B[o.t].k==='fac').length,400],
+  ['Arriva al livello 6',6,()=>S.lv,200],['Arriva a 100 abitanti',100,()=>pop(),250],['Consegna 40 ordini',40,()=>stt().del,300],['Apri tutte le 8 botteghe',8,()=>new Set(S.objs.filter(o=>B[o.t].k==='fac').map(o=>o.t)).size,400],
   ['Vendi 5 magliette',5,()=>stt().sold.shirt||0,400],["Costruisci l'osservatorio",1,()=>count('observatory'),500],
   ['Riempi i cuori di un amico',1,()=>Object.values(S.fr||{}).filter(f=>f.l>0).length,120],['Sforna 3 pizze',3,()=>stt().made.pizza||0,200],['Riempi i cuori di 5 amici',5,()=>Object.values(S.fr||{}).filter(f=>f.l>0).length,400],
   ['Trova 10 figurine',10,()=>Object.keys(S.alb||{}).length,150],['Completa una pagina dell\'album',1,()=>ALB.filter((p,pi)=>p[2].every((_,i)=>(S.alb||{})[pi+'-'+i])).length,300]];
@@ -1239,15 +1240,15 @@ function hint(){const t=now(),F=S.objs.filter(o=>o.t==='field'),ripe=F.find(o=>o
   const empty=F.find(o=>!o.c);if(empty)return{m:'Tocca un campo vuoto e scegli cosa seminare.',o:empty};
   if(pending()>0)return{m:'È arrivato l\'affitto: '+pending()+' monete. Tocca una casa per riscuoterlo.',o:S.objs.find(o=>B[o.t].k==='home')};
   const dg=S.objs.find(o=>o.t==='dig');if(dg)return{m:'C\'è della terra smossa: tocca e scava, sotto c\'è qualcosa.',o:dg};
-  const fac=Object.keys(B).find(id=>B[id].k==='fac'&&!canBuild(id));if(fac)return{m:'Puoi costruire una bottega nuova: '+B[fac].n.toLowerCase()+'. Tocca qui.',btn:'build',tab:'farm'};
+  const fac=Object.keys(B).find(id=>B[id].k==='fac'&&!has(id)&&!canBuild(id));if(fac)return{m:'Puoi costruire una bottega nuova: '+B[fac].n.toLowerCase()+'. Tocca qui.',btn:'build',tab:'farm'};
   const wantPop=Object.keys(B).some(id=>B[id].k==='fac'&&!has(id)&&B[id].lv<=S.lv&&pop()<B[id].need)||!rate();
   const full=pop()+6>cap();
   if(wantPop&&!full&&!canBuild('cottage'))return{m:'Hai monete per una casetta: porta abitanti e affitto. Tocca qui.',btn:'build',tab:'home'};
-  const ARC={well:'il pozzo',park:'la fontana',school:'la scuola',cinema:'il cinema',observatory:"l'osservatorio"},nc=full&&Object.keys(B).find(id=>B[id].k==='comm'&&!has(id));
-  if(nc&&!canBuild(nc))return{m:'Il paese è pieno ('+pop()+' su '+cap()+'). Costruisci '+ARC[nc]+' per fare posto ad altri '+B[nc].cap+' abitanti. Tocca qui.',btn:'build',tab:'comm'};
+  const ARC={well:'il pozzo',park:'la fontana',school:'la scuola',cinema:'il cinema',observatory:"l'osservatorio"},ARC2={well:'un altro pozzo',park:'un\'altra fontana',school:'un\'altra scuola',cinema:'un altro cinema',observatory:'un altro osservatorio'},CM=Object.keys(B).filter(id=>B[id].k==='comm'),nc=full&&(CM.find(id=>!has(id))||CM.filter(id=>B[id].lv<=S.lv).sort((p,q)=>cost(p)/B[p].cap-cost(q)/B[q].cap)[0]),arc=nc&&(has(nc)?ARC2:ARC)[nc];
+  if(nc&&!canBuild(nc))return{m:'Il paese è pieno ('+pop()+' su '+cap()+'). Costruisci '+arc+' per fare posto ad altri '+B[nc].cap+' abitanti. Tocca qui.',btn:'build',tab:'comm'};
   const next=Math.min(...F.filter(o=>o.c).map(o=>o.e),...Object.values(S.fac).filter(q=>q.length).map(q=>q[0].e));
   const ng=GOALS.find((g,i)=>!(S.done||[]).includes(i)),w=isFinite(next)?'Prossima cosa pronta tra '+fmt(next-t)+'. ':'';
-  if(nc)return{m:w+'Il paese è pieno: per far arrivare altra gente serve '+ARC[nc]+(B[nc].lv>S.lv?', che arriva al livello '+B[nc].lv+'.':(S.coins<cost(nc)?': ti mancano '+(cost(nc)-S.coins)+' monete.':' ('+cost(nc)+' monete).')),go:'build',tab:'comm'};
+  if(nc)return{m:w+'Il paese è pieno: per far arrivare altra gente serve '+arc+(B[nc].lv>S.lv?', che arriva al livello '+B[nc].lv+'.':(S.coins<cost(nc)?': ti mancano '+(cost(nc)-S.coins)+' monete.':' ('+cost(nc)+' monete).')),go:'build',tab:'comm'};
   if(PERK[S.lv+1]&&(!ng||fl(t/7000)%2))return{m:w+'Al livello '+(S.lv+1)+' ('+(need(S.lv)-S.xp)+' stelle): '+PERK[S.lv+1][0].toLowerCase()+'.',go:'goals',gt:'lv'};
   if(!PERK[S.lv+1]&&(!ng||fl(t/7000)%2)){const nl=S.lv+1+((4-(S.lv+1))%3+3)%3;return{m:w+'Al livello '+nl+' arriva altra terra nuova.',go:'goals',gt:'lv'}}
   return ng?{m:w+'Obiettivo: '+ng[0].toLowerCase()+'.',go:'goals',gt:'cup'}:{m:w||'Il paese è completo. Arredalo come ti piace.',go:'build'}}
@@ -1283,8 +1284,8 @@ function tap(wx,wy){const a=(wx-OX)/16,b=(wy-OY)/8,[mu,mv]=Mp((a+b)/2,(b-a)/2),t
 const A={
   sow:x=>{const[i,k]=x.split('|');(S.sowAll?S.objs.filter(o=>o.t==='field'&&!o.c):[S.objs[+i]]).forEach(o=>plant(o,k));sheet=null;blip(SND.plant)},
   sowall:()=>{S.sowAll=!S.sowAll},
-  make:x=>{const[f,g]=x.split(':'),q=S.fac[f],r=G[g];if(q.length>=QN()||Object.entries(r.in).some(([k,n])=>inv(k)<n))return false;
-    Object.entries(r.in).forEach(([k,n])=>S.inv[k]-=n);const d=r.t*1000/S.speed,st=Math.max(now(),q.length?q[q.length-1].e:0);q.push({g,e:st+d,d});blip(SND.plant)},
+  make:x=>{const[f,g]=x.split(':'),q=S.fac[f],r=G[g];if(q.length>=QN()*facN(f)||Object.entries(r.in).some(([k,n])=>inv(k)<n))return false;
+    Object.entries(r.in).forEach(([k,n])=>S.inv[k]-=n);const d=r.t*1000/S.speed,n=facN(f),es=q.map(i=>i.e).sort((a,b)=>b-a),st=Math.max(now(),q.length>=n?es[n-1]:0);q.push({g,e:st+d,d});q.sort((a,b)=>a.e-b.e);blip(SND.plant)},
   deliver:i=>{const o=S.orders[i];if(!canDeliver(o))return false;Object.entries(o.items).forEach(([k,n])=>{S.inv[k]-=n;stt().sold[k]=(stt().sold[k]||0)+n});stt().del++;const pay=payOf(o),ni=o.ni!=null?o.ni:i;S.coins+=pay;addXp(o.xp);
     S.orders[i]={w:now()+12000/S.speed};pop_('coin',S.objs.find(o=>o.t==='shop'),3);popT('+'+pay,S.objs.find(o=>o.t==='shop'));blip(SND.coin);befriend(ni,o.items[favOf(ni)]?2:1)},
   evdel:()=>{const e=S.ev;if(!e||e.k!=='big'||!canDeliver(e.o))return false;const o=e.o;Object.entries(o.items).forEach(([k,n])=>{S.inv[k]-=n;stt().sold[k]=(stt().sold[k]||0)+n});stt().del++;S.coins+=o.coins;addXp(o.xp);S.ev=null;S.evN=now()+EVGAP();
@@ -1310,7 +1311,7 @@ const A={
   goto:()=>{if(!H)return false;blip(SND.tap);if(H.o){const r=rect(H.o);camT={x:cl(r.px+r.w/2-VW/2,WW-VW),y:cl(r.py+r.h/2-VH/2,WH-VH)};return false}if(H.pt){camT={x:cl(H.pt[0]-VW/2,WW-VW),y:cl(H.pt[1]-VH*.6,WH-VH)};return false}if(H.tab)btab=H.tab;if(H.gt)gtab=H.gt;sheet={k:H.btn||H.go}},
   place:()=>{const p=placing;if(p&&(p.mv||p.mp)){if(!fitsP()){blip(SND.no);return false}if(p.mv){p.mv.x=p.x;p.mv.y=p.y;born.set(p.mv,performance.now());const bb=B[p.id],[X,Y]=TPc(p.x+(bb.w||1)/2,p.y+(bb.h||1)/2);puff(X,Y)}else S.paths[S.paths.indexOf(p.mp)]=p.x+','+p.y;placing=null;reindex();blip(SND.build);return}
     if(!p||p.x==null||!fits(p.id,p.x,p.y)||canBuild(p.id)){blip(SND.no);return false}const b=B[p.id],c=cost(p.id);S.coins-=c;
-    if(p.id==='path')S.paths.push(p.x+','+p.y);else{{const no=p.id==='field'?{t:'field',x:p.x,y:p.y,c:null}:p.id==='tree'?{t:'tree',x:p.x,y:p.y,v:0}:{t:p.id,x:p.x,y:p.y};S.objs.push(no);born.set(no,performance.now());const[X,Y]=TPc(p.x+(b.w||1)/2,p.y+(b.h||1)/2);puff(X,Y)}if(b.k==='fac')S.fac[p.id]=[];if(b.k==='decor')stt().dec=(stt().dec||0)+1}
+    if(p.id==='path')S.paths.push(p.x+','+p.y);else{{const no=p.id==='field'?{t:'field',x:p.x,y:p.y,c:null}:p.id==='tree'?{t:'tree',x:p.x,y:p.y,v:0}:{t:p.id,x:p.x,y:p.y};S.objs.push(no);born.set(no,performance.now());const[X,Y]=TPc(p.x+(b.w||1)/2,p.y+(b.h||1)/2);puff(X,Y)}if(b.k==='fac')S.fac[p.id]=S.fac[p.id]||[];if(b.k==='decor')stt().dec=(stt().dec||0)+1}
     addXp(b.xp!=null?b.xp:Math.max(1,Math.round(c/10)));reindex();syncWalkers();blip(SND.build);
     if(b.once||canBuild(p.id)){placing=null;toast(b.n+': al suo posto!')}else{p.x=null;p.y=null}},
   speed:x=>{S.speed=+x},
