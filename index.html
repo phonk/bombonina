@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bombonina</title>
 <meta name="description" content="Bombonina: un paesino da coltivare e far crescere, senza niente da comprare.">
+<meta name="theme-color" content="#1b1d3c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Bombonina">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Bombonina">
+<meta property="og:description" content="Un paesino da coltivare e far crescere, senza niente da comprare.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://phonk.github.io/bombonina/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -122,6 +135,7 @@ footer a{color:#9aa0d0}
 <li><b>Amici.</b> Ogni cliente ha i suoi cuori e una cosa che adora. Ogni consegna riempie un cuore, due se nell'ordine c'è la sua cosa preferita. A cuori pieni ti fa un regalo: una decorazione che non si compra, oppure monete. Nel negozio, alla voce Amici, li vedi tutti.</li>
 <li><b>Eventi.</b> Ogni tanto succede qualcosa, e in alto compare un'etichetta col tempo che resta. Con la pioggia i campi crescono in metà tempo. Al mercato un prodotto vale il doppio. L'ordine speciale è grosso, paga il triplo e scade.</li>
 <li><b>Giorno e notte.</b> Il sole tramonta ogni pochi minuti: si accendono le finestre e i lampioni, e gli abitanti vanno a dormire. Cambiano anche le stagioni, con i loro colori: d'inverno nevica.</li>
+<li><b>Da un dispositivo all'altro.</b> Se giochi dentro Claude con il tuo account, la partita ti segue da sola: la ritrovi su ogni dispositivo dove apri Bombonina con lo stesso account. Altrove, in Partita c'è «Crea il link»: lo apri sull'altro dispositivo e la partita arriva lì. Resta anche il codice da copiare e incollare.</li>
 <li><b>Strade.</b> Le strade servono per costruire: case, servizi e botteghe si possono mettere solo accanto a una strada. Campi e decorazioni vanno dove vuoi. Una strada costa 2 monete a casella: la trovi in Costruisci, Arredo. Quello che hai già costruito lontano dalle strade resta e funziona.</li>
 <li><b>Servizi nuovi.</b> Dal livello 10 al 35 arrivano dieci servizi nuovi, sempre più grandi: biblioteca, piscina, teatro, stadio, ospedale, museo, stazione, luna park, università, castello.</li>
 <li><b>Doppioni.</b> I servizi li puoi costruire più volte: un secondo pozzo o una seconda scuola fanno altro posto, così il paese non resta mai bloccato. Anche le botteghe: dal livello 15 ne puoi avere due per tipo, dal livello 30 tre. Lavorano insieme e fanno più cose nello stesso tempo. Ogni doppione costa più del precedente.</li>
@@ -140,7 +154,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.25</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.26</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -966,10 +980,10 @@ function fresh(){const objs=[],add=(t,x,y,e)=>objs.push({t,x,y,...e});
   const paths=[];for(let x=0;x<MW;x++)paths.push(x+',6');for(let y=7;y<MH;y++)paths.push('9,'+y);
   return{v:3,coins:50,xp:0,lv:1,speed:1,sowAll:false,m1:1,m2:1,objs,paths,inv:{},fac:{bakery:[]},rentAt:now(),orders:[]}}
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const AWAY=S&&S.seen?now()-S.seen:0;
+const AWAY=S&&S.seen?now()-S.seen:0,SEEN0=S&&S.seen||0;
 let isNew=false;if(!S||S.v!==3){S=fresh();isNew=true}if(!S.m1){S.sowAll=false;S.m1=1}if(!S.m2){S.rentAt=now();S.m2=1}
 let mute=false;try{mute=localStorage.getItem('borgo-mute')==='1'}catch(e){}
-const save=()=>{S.seen=now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.seen=now();clDirty=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const count=id=>S.objs.filter(o=>o.t===id).length,has=id=>count(id)>0;
 const sum=k=>S.objs.reduce((a,o)=>a+(B[o.t][k]||0),0),pop=()=>sum('pop'),cap=()=>20+sum('cap'),rate=()=>sum('rent');
 const RENT_MS=300000,rcyc=()=>Math.min(12,fl((now()-S.rentAt)*S.speed/RENT_MS)),pending=()=>Math.round(rate()*(S.lv>=8?1.25:1))*rcyc(),rentLeft=()=>(RENT_MS-((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;
@@ -1202,6 +1216,25 @@ const head=(t,sub)=>`<h2>${t}<button data-a="close">Chiudi</button></h2>${sub?`<
 const ingr=r=>Object.entries(r).map(([k,n])=>`${ic(k)}<b class="${inv(k)>=n?'ok':'no'}">${inv(k)}/${n}</b> ${nm(k).toLowerCase()}`).join(' &nbsp;');
 const saveCode=()=>'BOMB1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 let otab='ord',btab='home',gtab='lv';
+const DEV=Math.random().toString(36).slice(2,10),INART=!!(window.claude&&typeof window.claude.use==='function');let clRef=null,clSt='off',clT=0,clBusy=false,clDirty=false,clLast=0,clFirst=true,LINK='',LINKSAVE=null;
+function okSave(o){if(!o||o.v!==3||!Array.isArray(o.objs)||!Array.isArray(o.paths))return false;const lv=+o.lv||1,n=lv<4?0:fl((lv-4)/3)+1,w=18+2*n,h=16+2*n;return o.objs.every(x=>x&&B[x.t]&&x.x>=0&&x.y>=0&&x.x<w&&x.y<h)}
+function adopt(o,msg){o.inv=o.inv||{};o.fac=o.fac||{};o.orders=Array.isArray(o.orders)?o.orders:[];for(const x of o.objs)if(B[x.t].k==='fac'&&!Array.isArray(o.fac[x.t]))o.fac[x.t]=[];o.m1=o.m2=1;
+  S=o;placing=null;sheet=null;edit=false;sel=null;celeb=[];renderCeleb();walkers=[];applyLand();clearGround();while(S.orders.length<maxOrders())S.orders.push(gen());S.done=S.done||GOALS.map((g,i)=>g[2]()>=g[1]?i:-1).filter(i=>i>=0);reindex();syncWalkers();resize();toast(msg);blip(SND.lvl)}
+function reSave(){if(!sheet||sheet.k!=='save')return;const v=($('impt')||{}).value||'';$('sheet').dataset.k='';renderSheet();if($('impt'))$('impt').value=v}
+const prog=o=>(+o.lv||1)*1e9+(+o.xp||0)*1e3+(o.objs?o.objs.length:0);
+function cloudSnap(sn){if(sn.metadata&&(sn.metadata.fromCache||sn.metadata.hasPendingWrites))return;const d=sn.exists?sn.data():null;let o=null;if(d&&typeof d.j==='string')try{o=JSON.parse(d.j)}catch(e){}
+  const first=clFirst;clFirst=false;if(clSt==='wait'||clSt==='slow')clSt='on';const rs=()=>{reSave()};
+  if(!o||!okSave(o)){if(first)clDirty=true;rs();return}
+  if(first){let synced=false;try{synced=!!localStorage.getItem('bomb-cl');localStorage.setItem('bomb-cl','1')}catch(e){}
+    if(isNew||(synced?d.t>SEEN0:prog(o)>prog(S))){clT=d.t;isNew=false;adopt(o,'Ho ripreso la partita dal tuo account');save();ui();clDirty=false}else clDirty=true;rs();return}
+  if(d.dev!==DEV&&d.t>clT){clT=d.t;adopt(o,'Partita aggiornata da un altro dispositivo');save();ui();clDirty=false}}
+async function cloudPush(force){if(clSt!=='on'||!clRef||clBusy||!clDirty)return;if(!force&&(document.hidden||Date.now()-clLast<20000))return;clBusy=true;clDirty=false;clLast=Date.now();const t=S.seen=now();
+  try{await clRef.set({j:JSON.stringify(S),t,dev:DEV,lv:S.lv});clT=t}catch(e){const c=e&&e.code;if(c==='invalid_argument'||c==='not_granted'||c==='quota_exceeded')clSt='ro';else clDirty=true}clBusy=false;reSave()}
+async function cloudInit(){if(!INART)return;clSt='wait';setTimeout(()=>{if(clSt==='wait'){clSt='slow';reSave()}},10000);
+  try{const[db,us]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);const id=db&&us?await us.id():null;if(!id){clSt='none';return}clRef=db.doc('data/users/'+id+'/save');clRef.onSnapshot(cloudSnap,()=>{clSt='ro'})}catch(e){clSt='none'}}
+const b64u=b=>{let t='';for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},ub64u=t=>{const q=atob(t.replace(/-/g,'+').replace(/_/g,'/')),b=new Uint8Array(q.length);for(let i=0;i<q.length;i++)b[i]=q.charCodeAt(i);return b};
+async function pack(){const raw=new TextEncoder().encode(JSON.stringify(S));if(typeof CompressionStream==='function'){const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());return'z'+b64u(z)}return'j'+b64u(raw)}
+async function unpack(t){const b=ub64u(t.slice(1)),raw=t[0]==='z'?new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()):b;return JSON.parse(new TextDecoder().decode(raw))}
 const THUMB={},thumb=id=>`<img class="th" alt="" src="${THUMB[id]}">`;
 const SH={
   seed:i=>head('Semina','Cosa piantiamo qui?')+`<div class="seeds">`+Object.entries(C).map(([k,c])=>`<button data-a="sow" data-x="${i}|${k}" ${c.lv>S.lv?'disabled':''}>${ic(k)}<b>${c.n}</b><small>${c.lv>S.lv?'livello '+c.lv:fmt(c.t*1000/S.speed)}</small></button>`).join('')+
@@ -1223,9 +1256,13 @@ const SH={
     const inTab=b=>btab==='farm'?(b.k==='land'||b.k==='fac'):b.k===btab,list=Object.entries(B).filter(([,b])=>inTab(b)).sort((p,q)=>p[1].lv-q[1].lv);
     return head('Costruisci','Scegli, poi tocca la mappa.')+`<div class="tabs">`+[['home','Case'],['farm','Fattoria'],['comm','Servizi'],['decor','Arredo']].map(([k,n])=>`<button class="${btab===k?'on':''}" data-a="btab" data-x="${k}">${n}</button>`).join('')+`</div><div class="list">`+
       list.map(([id,b])=>{const r=canBuild(id);return`<button data-a="pick" data-x="${id}" ${r?'disabled':''}>${thumb(id)}<span><b>${b.n}</b>${(b.k==='fac'||b.k==='comm')&&has(id)?' <small>· ne hai '+count(id)+'</small>':''}<br><small>${desc(id,b)}</small></span><em>${r||(cost(id)?ic('coin')+' '+cost(id):'gratis')}</em></button>`}).join('')+`</div><button class="tog" data-a="edit">Sposta o togli quello che c'è già</button>`},
-  save:()=>head('Partita','Porta i tuoi progressi su un altro dispositivo, o su un\'altra copia di Bombonina.')+`<h3>Esporta</h3><p>Copia questo codice e incollalo nell'altra Bombonina, sempre qui in Partita, sotto Importa.</p><textarea id="expt" class="code" readonly rows="4">${saveCode()}</textarea><button class="tog go" data-a="expcopy">Copia il codice</button>
+  save:()=>{const hm=clT?' Ultimo invio alle '+new Date(clT).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'.':'',
+    cl=clSt==='on'?`<p class="evb"><b>Salvataggio nel tuo account Claude: attivo.</b> Apri Bombonina da un altro dispositivo, con lo stesso account Claude, e ritrovi la partita com'è adesso.${hm}</p>`:clSt==='wait'?`<p class="evb">Sto cercando la partita nel tuo account Claude…</p>`:clSt==='slow'?`<p class="evb">Il salvataggio nell'account Claude non risponde ancora. Intanto la partita resta su questo dispositivo.</p>`:clSt==='ro'?`<p class="evb">Qui il salvataggio nell'account Claude non è disponibile per te. La partita resta su questo dispositivo: per spostarla usa il codice qui sotto.</p>`:clSt==='none'?`<p class="evb">Se entri nel tuo account Claude, la partita ti segue da sola su tutti i dispositivi. Intanto resta su questo.</p>`:'',
+    lk=INART?'':`<h3>Continua su un altro dispositivo</h3><p>Crea un link con dentro la partita e aprilo sull'altro dispositivo: mandalo con AirDrop, Messaggi o come preferisci.</p>`+(LINK?`<textarea id="lnkt" class="code" readonly rows="3">${LINK}</textarea><div class="acts"><button class="tog go" data-a="lnkcopy">Copia il link</button>${navigator.share?'<button class="tog" data-a="lnkshare">Condividi</button>':''}</div>`:`<button class="tog go" data-a="mklink">Crea il link</button>`);
+    return head('Partita','La partita si salva da sola mentre giochi.')+cl+lk+`<h3>Esporta con un codice</h3><p>Copia questo codice e incollalo nell'altra Bombonina, sempre qui in Partita, sotto Importa.</p><textarea id="expt" class="code" readonly rows="4">${saveCode()}</textarea><button class="tog go" data-a="expcopy">Copia il codice</button>
     <h3>Importa</h3><p>Incolla qui un codice. La partita che c'è adesso su questo dispositivo viene sostituita.</p><textarea id="impt" class="code" rows="4" placeholder="BOMB1..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="tog" data-a="imp">Carica questa partita</button>
-    <h3>Da capo</h3><p>Cancella tutto e riparte dal primo campo.</p><button class="tog" data-a="reset">Ricomincia</button>`,
+    <h3>Da capo</h3><p>Cancella tutto e riparte dal primo campo.</p><button class="tog" data-a="reset">Ricomincia</button>`},
+  link:()=>`<h2>Una partita in arrivo</h2><p>Questo link porta una partita al livello ${+LINKSAVE.lv||1}, con ${+LINKSAVE.coins||0} monete.</p><p>Se la carichi, prende il posto di quella che c'è su questo dispositivo.</p><button class="tog go" data-a="linkok">Carica questa partita</button><button class="tog" data-a="close" style="margin-top:8px">No, tengo la mia</button>`,
   hello:()=>`<h2>Ecco Bombonina</h2><p>Un paesino tutto tuo, dove non c'è niente da comprare con soldi veri.</p><p>Semini, raccogli, sforni, vendi al negozio e con le monete fai crescere il paese. In basso c'è sempre un suggerimento con la prossima mossa, e la freccia rossa ti indica dove toccare.</p><p>Con due dita, o con i tasti + e −, ingrandisci e rimpicciolisci la mappa. Le frecce tonde la girano.</p><button class="tog go" data-a="close">Si comincia</button>`,
   goals:()=>{const d=S.done||[],al=S.alb||{},an=STK.filter(x=>al[x.id]).length,tabs=`<div class="tabs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="${gtab==='lv'?'on':''}" data-a="gtab" data-x="lv">Livelli</button><button class="${gtab==='cup'?'on':''}" data-a="gtab" data-x="cup">Coppe ${d.length}/${GOALS.length}</button><button class="${gtab==='alb'?'on':''}" data-a="gtab" data-x="alb">Album ${an}/${STK.length}</button></div>`;
     if(gtab==='alb')return head('Album',an+' figurine su '+STK.length+'. Le trovi nella cassa della barca, scavando dove la terra è smossa e a ogni nuovo livello.')+tabs+ALB.map((p,pi)=>{const ok=p[2].every((_,i)=>al[pi+'-'+i]);return`<div class="apg ${ok?'ok':''}"><h3>${p[0]} <small>${p[2].filter((_,i)=>al[pi+'-'+i]).length}/6</small></h3><div class="stks">`+p[2].map((x,i)=>{const c=al[pi+'-'+i];return c?`<div class="stk"><span>${x[0]}</span><small>${x[1]}${c>1?' ×'+c:''}</small></div>`:`<div class="stk no"><span>?</span><small>manca</small></div>`}).join('')+`</div><p class="apr">${thumb(p[1])}<span>${ok?'Pagina completa: hai vinto ':'Premio della pagina: '}<b>${B[p[1]].n.toLowerCase()}</b></span></p></div>`}).join('');
@@ -1316,9 +1353,11 @@ const A={
   cancel:()=>{placing=null},
   expcopy:()=>{const t=$('expt');t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Codice copiato'),()=>toast('Seleziona il codice e copialo a mano'))}catch(e){toast('Seleziona il codice e copialo a mano')}return false},
   imp:()=>{let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob(($('impt').value||'').replace(/\s+/g,'').replace(/^BOMB1\./,'')))))}catch(e){}
-    if(!o||o.v!==3||!Array.isArray(o.objs)||!Array.isArray(o.paths)||!o.objs.every(x=>x&&B[x.t]&&inb(x.x,x.y))){toast('Questo codice non è valido');blip(SND.no);return false}
-    o.inv=o.inv||{};o.fac=o.fac||{};o.orders=Array.isArray(o.orders)?o.orders:[];for(const x of o.objs)if(B[x.t].k==='fac'&&!Array.isArray(o.fac[x.t]))o.fac[x.t]=[];o.m1=o.m2=1;
-    S=o;placing=null;sheet=null;edit=false;sel=null;celeb=[];renderCeleb();walkers=[];while(S.orders.length<maxOrders())S.orders.push(gen());S.done=S.done||GOALS.map((g,i)=>g[2]()>=g[1]?i:-1).filter(i=>i>=0);reindex();syncWalkers();toast('Partita caricata');blip(SND.lvl)},
+    if(!okSave(o)){toast('Questo codice non è valido');blip(SND.no);return false}adopt(o,'Partita caricata')},
+  mklink:()=>{pack().then(z=>{LINK=location.href.split('#')[0]+'#s='+z;reSave()});return false},
+  lnkcopy:()=>{const t=$('lnkt');if(!t)return false;t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Link copiato'),()=>toast('Seleziona il link e copialo a mano'))}catch(e){toast('Seleziona il link e copialo a mano')}return false},
+  lnkshare:()=>{try{navigator.share({title:'Bombonina',text:'La mia partita di Bombonina',url:LINK}).catch(()=>{})}catch(e){}return false},
+  linkok:()=>{if(!LINKSAVE)return false;const o=LINKSAVE;LINKSAVE=null;isNew=false;adopt(o,'Partita caricata')},
   cnext:()=>{celeb.shift();renderCeleb();blip(SND.tap)},
   rotR:()=>{setAngle(ANG+15);blip(SND.tap);return false},rotL:()=>{setAngle(ANG-15);blip(SND.tap);return false},
   music:()=>{music=!music;try{localStorage.setItem('bomb-music',music?'1':'0')}catch(e){}music?musicOn():musicOff()},
@@ -1337,7 +1376,7 @@ const A={
   reset:(x,el)=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Tocca ancora per ricominciare';setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent='Ricomincia'}},3000);return false}
     S=fresh();while(S.orders.length<maxOrders())S.orders.push(gen());placing=null;sheet=null;edit=false;sel=null;walkers=[];reindex();syncWalkers()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(A[b.dataset.a](b.dataset.x,b)!==false){save();ui()}});
-document.addEventListener('pointerdown',()=>{if(music&&!MU.timer)musicOn()});document.addEventListener('visibilitychange',()=>{document.hidden?musicOff():(music&&MU.gain&&musicOn())});
+document.addEventListener('pointerdown',()=>{if(music&&!MU.timer)musicOn()});document.addEventListener('visibilitychange',()=>{document.hidden?musicOff():(music&&MU.gain&&musicOn());if(document.hidden)cloudPush(1)});addEventListener('pagehide',()=>cloudPush(1));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(sheet||placing||edit)){sheet=null;placing=null;edit=false;ui()}});
 let drag=null,pinch=null;const ptrs=new Map(),pd=()=>{const[a,b]=[...ptrs.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:(a.x+b.x)/2,y:(a.y+b.y)/2,a:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}};
 cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}
@@ -1361,9 +1400,10 @@ setInterval(()=>{const t=now();let ch=false;
   if(S.lv>=3&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
   if(seasonNow()!==SEASON){SEASON=seasonNow();LEAF=LEAFS[SEASON];buildSprites();reindex();toast(SEAT[SEASON])}
   if(checkGoals())ch=true;
-  if(ch){save();renderHud();if(sheet&&sheet.k!=='seed')renderSheet()}renderGuide();live()},500);
+  if(ch){save();renderHud();if(sheet&&sheet.k!=='seed')renderSheet()}renderGuide();live();cloudPush()},500);
 document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=ic(e.dataset.ic));const mn=$('man');try{if(localStorage.getItem('borgo-man')==='0')mn.open=false}catch(e){}mn.addEventListener('toggle',()=>{try{localStorage.setItem('borgo-man',mn.open?'1':'0')}catch(e){}});
-TH=0;buildSprites();for(const id in B)THUMB[id]=url(sprite({t:id,x:1,y:1},0));setTrig();if(ANG)buildSprites();reindex();syncWalkers();resize();{const[X,Y]=TPc(6.25,9);camX=X-VW/2;camY=Y-VH/2}clampCam();if(isNew)sheet={k:'hello'};else{const bk=backRows();if(bk)sheet={k:'back',x:bk}}ui();requestAnimationFrame(loop);
+TH=0;buildSprites();for(const id in B)THUMB[id]=url(sprite({t:id,x:1,y:1},0));setTrig();if(ANG)buildSprites();reindex();syncWalkers();resize();{const[X,Y]=TPc(6.25,9);camX=X-VW/2;camY=Y-VH/2}clampCam();if(isNew)sheet={k:'hello'};else{const bk=backRows();if(bk)sheet={k:'back',x:bk}}ui();requestAnimationFrame(loop);cloudInit();
+{const hm=/^#s=([zj][\w-]+)$/.exec(location.hash);if(hm){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}unpack(hm[1]).then(o=>{if(okSave(o)){LINKSAVE=o;sheet={k:'link'};ui()}else toast('Il link non contiene una partita valida')}).catch(()=>toast('Il link non contiene una partita valida'))}}
 }
 </script>
 <script data-goatcounter="https://phonk.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
