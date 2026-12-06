@@ -126,7 +126,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.18.2</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.18.3</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -872,7 +872,7 @@ function addXp(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;const 
 function pool(){return Object.keys(C).filter(k=>C[k].lv<=S.lv).concat(Object.keys(G).filter(k=>G[k].lv<=S.lv&&has(G[k].f)))}
 function gen(){const p=pool().sort(()=>Math.random()-.5),n=1+rand(Math.min(3,p.length)),items={};let v=0;
   p.slice(0,n).forEach(k=>{const q=C[k]?2+rand(5):(G[k].v>40?1+rand(2):1+rand(3));items[k]=q;v+=val(k)*q});
-  return{items,coins:Math.round(v*1.25)+3,xp:Math.max(2,Math.round(v/4)),who:rand(8),ni:rand(12)}}
+  return{items,coins:Math.round(v*1.25)+3,xp:Math.max(2,Math.round(v/4)),who:rand(8),ni:rand(14)}}
 while(S.orders.length<maxOrders())S.orders.push(gen());
 function canBuild(id){const b=B[id];if(b.fin&&!S.fin)return'Premio finale';
   if(b.once&&has(id))return'Già fatto';if(S.lv<b.lv)return'Livello '+b.lv;
@@ -1012,7 +1012,7 @@ function renderHud(){
 const head=(t,sub)=>`<h2>${t}<button data-a="close">Chiudi</button></h2>${sub?`<p>${sub}</p>`:''}`;
 const ingr=r=>Object.entries(r).map(([k,n])=>`${ic(k)}<b class="${inv(k)>=n?'ok':'no'}">${inv(k)}/${n}</b> ${nm(k).toLowerCase()}`).join(' &nbsp;');
 const saveCode=()=>'BOMB1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
-const NAMES=['Gina','Beppe','Rosa','Tino','Lella','Mario','Nora','Pino','Dina','Ugo','Mattia','Ale'];let btab='home',gtab='lv';
+const NAMES=['Gina','Beppe','Rosa','Tino','Lella','Mario','Nora','Pino','Dina','Ugo','Mattia','Ale','Vale','Betta'];let btab='home',gtab='lv';
 const THUMB={},thumb=id=>`<img class="th" alt="" src="${THUMB[id]}">`;
 const SH={
   seed:i=>head('Semina','Cosa piantiamo qui?')+`<div class="seeds">`+Object.entries(C).map(([k,c])=>`<button data-a="sow" data-x="${i}|${k}" ${c.lv>S.lv?'disabled':''}>${ic(k)}<b>${c.n}</b><small>${c.lv>S.lv?'livello '+c.lv:fmt(c.t*1000/S.speed)}</small></button>`).join('')+
