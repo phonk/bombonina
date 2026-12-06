@@ -126,7 +126,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.18</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.18.1</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -878,7 +878,7 @@ function canBuild(id){const b=B[id];if(b.fin&&!S.fin)return'Premio finale';
   if(b.once&&has(id))return'Già fatto';if(S.lv<b.lv)return'Livello '+b.lv;
   if(b.k==='home'&&pop()+b.pop>cap())return'Paese pieno, servono Servizi';
   if(b.k==='fac'&&pop()<b.need)return'Servono '+b.need+' abitanti';
-  if(S.coins<cost(id))return'Monete scarse';return''}
+  if(S.coins<cost(id))return'Mancano '+(cost(id)-S.coins)+' monete';return''}
 
 /* ================= world ================= */
 let ANG=0;try{const a=localStorage.getItem('bomb-ang');ANG=a!=null?(+a||0):((+localStorage.getItem('bomb-rot')||0)%4)*90}catch(e){}
@@ -1067,7 +1067,7 @@ function hint(){const t=now(),F=S.objs.filter(o=>o.t==='field'),ripe=F.find(o=>o
   if(nc&&!canBuild(nc))return{m:'Il paese è pieno ('+pop()+' su '+cap()+'). Costruisci '+ARC[nc]+' per fare posto ad altri '+B[nc].cap+' abitanti. Tocca qui.',btn:'build',tab:'comm'};
   const next=Math.min(...F.filter(o=>o.c).map(o=>o.e),...Object.values(S.fac).filter(q=>q.length).map(q=>q[0].e));
   const ng=GOALS.find((g,i)=>!(S.done||[]).includes(i)),w=isFinite(next)?'Prossima cosa pronta tra '+fmt(next-t)+'. ':'';
-  if(nc)return{m:w+'Il paese è pieno: per far arrivare altra gente serve '+ARC[nc]+(B[nc].lv>S.lv?', che arriva al livello '+B[nc].lv+'.':' ('+B[nc].c+' monete). Metti da parte.'),go:'build',tab:'comm'};
+  if(nc)return{m:w+'Il paese è pieno: per far arrivare altra gente serve '+ARC[nc]+(B[nc].lv>S.lv?', che arriva al livello '+B[nc].lv+'.':(S.coins<cost(nc)?': ti mancano '+(cost(nc)-S.coins)+' monete.':' ('+cost(nc)+' monete).')),go:'build',tab:'comm'};
   if(PERK[S.lv+1]&&(!ng||fl(t/7000)%2))return{m:w+'Al livello '+(S.lv+1)+' ('+(need(S.lv)-S.xp)+' stelle): '+PERK[S.lv+1][0].toLowerCase()+'.',go:'goals',gt:'lv'};
   return ng?{m:w+'Obiettivo: '+ng[0].toLowerCase()+'.',go:'goals',gt:'cup'}:{m:w||'Il paese è completo. Arredalo come ti piace.',go:'build'}}
 let gtxt='';
