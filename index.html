@@ -122,6 +122,7 @@ footer a{color:#9aa0d0}
 <li><b>Amici.</b> Ogni cliente ha i suoi cuori e una cosa che adora. Ogni consegna riempie un cuore, due se nell'ordine c'è la sua cosa preferita. A cuori pieni ti fa un regalo: una decorazione che non si compra, oppure monete. Nel negozio, alla voce Amici, li vedi tutti.</li>
 <li><b>Eventi.</b> Ogni tanto succede qualcosa, e in alto compare un'etichetta col tempo che resta. Con la pioggia i campi crescono in metà tempo. Al mercato un prodotto vale il doppio. L'ordine speciale è grosso, paga il triplo e scade.</li>
 <li><b>Giorno e notte.</b> Il sole tramonta ogni pochi minuti: si accendono le finestre e i lampioni, e gli abitanti vanno a dormire. Cambiano anche le stagioni, con i loro colori: d'inverno nevica.</li>
+<li><b>Terra nuova.</b> Ai livelli 4, 7, 10 e 13 il paese si allarga da solo: compare una striscia di prato in più su due lati, e quello che hai costruito resta dov'è.</li>
 <li><b>Bentornato.</b> Quando riapri il gioco dopo un po', un biglietto ti dice cosa è successo mentre eri via.</li>
 </ul>
 <h3>Altre cose utili</h3>
@@ -133,7 +134,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.19.1</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.20</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -217,7 +218,7 @@ footer a{color:#9aa0d0}
 <script>
 {
 const $=s=>document.getElementById(s),now=()=>Date.now(),rand=n=>Math.floor(Math.random()*n),fl=Math.floor;
-const TS=16,MW=18,MH=16;
+const TS=16;let MW=18,MH=16;
 /* ================= pixel toolkit ================= */
 const PAL={O:'#3a2a48',W:'#ffffff',K:'#4a4458',Y:'#f8d048',y:'#d89820',R:'#f06078',r:'#c04058',G:'#68c048',g:'#3a8a38',B:'#c88850',b:'#8a5830',N:'#f89838',n:'#d06818',P:'#f8a8c8',p:'#e06898',L:'#98e0f8',l:'#58a8e8',C:'#fff0d0',c:'#e8c8a0',S:'#ffd8b0',V:'#b088e8',v:'#7850b8',T:'#48c8a8',t:'#289078',M:'#c0c0d0',m:'#8888a0',E:'#3a2a48',F:'#f89898'};
 const cvs=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -924,7 +925,7 @@ const B={
   barn:{n:'Fienile',k:'fixed',w:2,h:2},shop:{n:'Negozio',k:'fixed',w:2,h:2}};
 const WATER=new Set(['14,1','15,1','16,1','14,2','15,2','16,2','15,3']);
 const KEY='borgo-v3',nm=k=>(C[k]||G[k]).n,val=k=>(C[k]||G[k]).v,need=l=>Math.round(10*l**1.75+2);
-const PERK={2:['Scelta di più campi','Tocchi più campi vuoti e li semini tutti insieme.'],3:['Tasto Tutti','Con un tocco scegli tutti i campi vuoti.'],4:['Quarto cliente','Un ordine in più al negozio.'],5:['Botteghe capienti','Quattro lavorazioni in coda invece di tre.'],6:['Raccolti ricchi','Ogni campo dà 3 invece di 2.'],7:['Quinto cliente','Ancora un ordine in più al negozio.'],8:['Affitti generosi','Le case rendono un quarto in più.'],9:['La giostra','Una decorazione speciale per la piazza.'],10:['Il faro','L\'ultima decorazione speciale.']};
+const PERK={2:['Scelta di più campi','Tocchi più campi vuoti e li semini tutti insieme.'],3:['Tasto Tutti','Con un tocco scegli tutti i campi vuoti.'],4:['Quarto cliente','Un ordine in più al negozio.'],5:['Botteghe capienti','Quattro lavorazioni in coda invece di tre.'],6:['Raccolti ricchi','Ogni campo dà 3 invece di 2.'],7:['Quinto cliente','Ancora un ordine in più al negozio.'],8:['Affitti generosi','Le case rendono un quarto in più.'],9:['La giostra','Una decorazione speciale per la piazza.'],10:['Il faro','L\'ultima decorazione speciale.'],13:['Terra nuova','Il paese si allarga ancora: è l\'ultimo pezzo di terra.']};
 const QN=()=>S.lv>=5?4:3,YLD=()=>S.lv>=6?3:2,unlAt=lv=>[...Object.entries(C).filter(([,x])=>x.lv===lv).map(([k,x])=>[ic(k),x.n]),...Object.entries(G).filter(([,x])=>x.lv===lv).map(([k,x])=>[ic(k),x.n]),...Object.entries(B).filter(([,x])=>x.lv===lv&&x.k!=='fixed'&&!x.fin).map(([k,x])=>[thumb(k),x.n])];
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return s<60?s+'s':fl(s/60)+'m '+(s%60)+'s'};
 function fresh(){const objs=[],add=(t,x,y,e)=>objs.push({t,x,y,...e});
@@ -973,9 +974,9 @@ const cup=(tier,size,won=true)=>{const[m,d]=won?TCOL[tier]:[['#f4dcc6','#e6c4a6'
 const starBig=n=>`<svg class="trophy" viewBox="0 0 64 64" width="132" height="132" aria-hidden="true"><path d="M32 4l8.2 17.2 18.8 2.5-13.8 13 3.5 18.7L32 46.3 15.3 55.4l3.5-18.7L5 23.7l18.8-2.5z" fill="#ffc820" stroke="#2b2440" stroke-width="3" stroke-linejoin="round"/><path d="M32 10l6 12.8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><text x="32" y="41" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2440" font-family="Fredoka,system-ui,sans-serif">${n}</text></svg>`;
 function renderCeleb(){const el=$('celeb'),c=celeb[0];if(!c){el.className='celeb';el.innerHTML='';return}
   const unl=c.lv?unlAt(c.lv).slice(0,6):[],pk=c.lv&&PERK[c.lv];
-  el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>${c.lv?starBig(c.lv):c.fr?`<div class="bigh"><img alt="" src="${url(SP.peep[c.who].r[0])}">${ic('heart')}</div>`:cup(c.tier,132)}<h2>${c.lv?'Livello '+c.lv+'!':c.fr?c.fr+' ti vuole bene!':c.title}</h2><p>${c.lv?'Il paese cresce. Ecco il tuo premio:':c.fr?'Cuori pieni. Ecco il suo regalo:':TCOL[c.tier][2]+' · obiettivo raggiunto'}</p>${c.fr&&c.gift?`<div class="prize">${thumb(c.gift)}<b>${B[c.gift].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Arredo, e ne metti quante vuoi.</p>`:`<div class="prize">${ic('coin')}<b>+${c.coins}</b></div>`}${pk?`<div class="perk"><b>Nuovo potere: ${pk[0].toLowerCase()}</b><br>${pk[1]}</div>`:''}${unl.length?`<p class="unlt">Da adesso puoi avere:</p><div class="unl">${unl.map(([i,n])=>`<span>${i}${n}</span>`).join('')}</div>`:''}<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`}
+  el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>${c.lv?starBig(c.lv):c.fr?`<div class="bigh"><img alt="" src="${url(SP.peep[c.who].r[0])}">${ic('heart')}</div>`:cup(c.tier,132)}<h2>${c.lv?'Livello '+c.lv+'!':c.fr?c.fr+' ti vuole bene!':c.title}</h2><p>${c.lv?'Il paese cresce. Ecco il tuo premio:':c.fr?'Cuori pieni. Ecco il suo regalo:':TCOL[c.tier][2]+' · obiettivo raggiunto'}</p>${c.fr&&c.gift?`<div class="prize">${thumb(c.gift)}<b>${B[c.gift].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Arredo, e ne metti quante vuoi.</p>`:`<div class="prize">${ic('coin')}<b>+${c.coins}</b></div>`}${pk?`<div class="perk"><b>Nuovo potere: ${pk[0].toLowerCase()}</b><br>${pk[1]}</div>`:''}${c.lv&&c.lv<13&&LANDLV.includes(c.lv)?`<div class="perk"><b>Terra nuova!</b><br>Il paese si è allargato: c'è più spazio per costruire.</div>`:''}${unl.length?`<p class="unlt">Da adesso puoi avere:</p><div class="unl">${unl.map(([i,n])=>`<span>${i}${n}</span>`).join('')}</div>`:''}<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`}
 function cele(c){celeb.push(c);if(celeb.length===1)renderCeleb()}
-function addXp(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;const coins=15*S.lv;S.coins+=coins;cele({lv:S.lv,coins});blip(SND.lvl);confetti()}}
+function addXp(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;const coins=15*S.lv;S.coins+=coins;cele({lv:S.lv,coins});if(LANDLV.includes(S.lv))growLand();blip(SND.lvl);confetti()}}
 function pool(){return Object.keys(C).filter(k=>C[k].lv<=S.lv).concat(Object.keys(G).filter(k=>G[k].lv<=S.lv&&has(G[k].f)))}
 const favOf=ni=>FAV[ni%FAV.length],frGet=n=>(S.fr||{})[n]||{h:0,l:0},hcap=f=>Math.min(6,3+f.l);
 function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Math.random()-.5),n=big?Math.min(3,p.length):1+rand(Math.min(3,p.length)),items={};let v=0;
@@ -1009,7 +1010,9 @@ function canBuild(id){const b=B[id];if(b.gift)return(S.gf||{})[id]?'':'Regalo di
 
 /* ================= world ================= */
 let ANG=0;try{const a=localStorage.getItem('bomb-ang');ANG=a!=null?(+a||0):((+localStorage.getItem('bomb-rot')||0)%4)*90}catch(e){}
-const OX=300,OY=60,WW=600,WH=OY+(MW+MH)*8+34,CU=MW/2,CV=MH/2,CC=(MW+MH)/4;let RC=1,RS=0;
+const OY=60,LANDLV=[4,7,10,13],landN=()=>LANDLV.filter(l=>S.lv>=l).length;let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
+function applyLand(){const n=landN();MW=18+2*n;MH=16+2*n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+34;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
+function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);applyLand();reindex();resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
 function setTrig(){const r=ANG*Math.PI/180;RC=Math.cos(r);RS=Math.sin(r);TH=r}
 const Vp=(u,v)=>{const du=u-CU,dv=v-CV;return[CC+du*RC-dv*RS,CC+du*RS+dv*RC]},Mp=(a,b)=>{const da=a-CC,db=b-CC;return[CU+da*RC+db*RS,CV-da*RS+db*RC]};
 const TPc=(u,v)=>{const[a,b]=Vp(u,v);return[(a-b)*16+OX,(a+b)*8+OY]};
@@ -1028,8 +1031,8 @@ function reindex(){OCC={};for(const o of S.objs){const b=B[o.t];for(let i=0;i<(b
       g.poly(C,'#fbe8ac',1.1)}
     g.top(0,0,MW,MH,0,SEAS[SEASON][0],.9);
     x.save();x.beginPath();[g.P(0,0),g.P(MW,0),g.P(MW,MH),g.P(0,MH)].forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.clip();
-    for(let i=0;i<40;i++){const p=g.P(hsh(i,3,4)*MW,hsh(i,4,4)*MH);g.el(p[0],p[1],10+hsh(i,5,4)*14,4+hsh(i,6,4)*5,SEAS[SEASON][1],0)}
-    for(let i=0;i<110;i++){const p=g.P(hsh(i,7,4)*MW,hsh(i,8,4)*MH);for(const d of[-1.3,0,1.3])g.line(p,[p[0]+d,p[1]-2.4-(d?0:.6)],SEAS[SEASON][2],.6)}
+    for(let i=0;i<MW*MH/7;i++){const p=g.P(hsh(i,3,4)*MW,hsh(i,4,4)*MH);g.el(p[0],p[1],10+hsh(i,5,4)*14,4+hsh(i,6,4)*5,SEAS[SEASON][1],0)}
+    for(let i=0;i<MW*MH/2.6;i++){const p=g.P(hsh(i,7,4)*MW,hsh(i,8,4)*MH);for(const d of[-1.3,0,1.3])g.line(p,[p[0]+d,p[1]-2.4-(d?0:.6)],SEAS[SEASON][2],.6)}
     for(const[set,c]of[[PATH,'#98a0b0'],[WATER,'#48b4f4']])for(const k of set){const[tx,ty]=k.split(',').map(Number);g.top(tx-.03,ty-.03,tx+1.03,ty+1.03,0,c,0)}
     x.restore();
     for(const k of PATH){const[tx,ty]=k.split(',').map(Number);for(const[dx,dy]of SIDES)if(PATH.has((tx+dx)+','+(ty+dy)))g.line(g.P(tx+.5+dx*.14,ty+.5+dy*.14),g.P(tx+.5+dx*.36,ty+.5+dy*.36),'#f8f4e0',.8)}
@@ -1173,8 +1176,8 @@ const SH={
     <h3>Da capo</h3><p>Cancella tutto e riparte dal primo campo.</p><button class="tog" data-a="reset">Ricomincia</button>`,
   hello:()=>`<h2>Ecco Bombonina</h2><p>Un paesino tutto tuo, dove non c'è niente da comprare con soldi veri.</p><p>Semini, raccogli, sforni, vendi al negozio e con le monete fai crescere il paese. In basso c'è sempre un suggerimento con la prossima mossa, e la freccia rossa ti indica dove toccare.</p><p>Con due dita, o con i tasti + e −, ingrandisci e rimpicciolisci la mappa. Le frecce tonde la girano.</p><button class="tog go" data-a="close">Si comincia</button>`,
   goals:()=>{const d=S.done||[],tabs=`<div class="tabs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="${gtab==='lv'?'on':''}" data-a="gtab" data-x="lv">Livelli e premi</button><button class="${gtab==='cup'?'on':''}" data-a="gtab" data-x="cup">Coppe ${d.length}/${GOALS.length}</button></div>`;
-    if(gtab==='lv')return head('Il percorso','Sei al livello '+S.lv+'. Ti mancano '+(need(S.lv)-S.xp)+' stelle per il prossimo.')+tabs+`<p>Le stelle le guadagni raccogliendo, producendo, consegnando e costruendo. Ogni livello porta monete, un potere nuovo e cose nuove da avere.</p><div class="goals">`+[2,3,4,5,6,7,8,9,10].map(l=>{const ok=S.lv>=l,nx=S.lv+1===l,pk=PERK[l],u=unlAt(l);
-      return`<div class="lvrow ${ok?'ok':nx?'nx':''}"><div class="lvn">${l}</div><div><b>${pk[0]}</b>${ok?' <em>ottenuto</em>':nx?' <em>il prossimo</em>':''}<br><small>${pk[1]}</small>${u.length?`<div class="lvu">${u.map(([i,n])=>`<span title="${n}">${i}</span>`).join('')}</div>`:''}${nx?`<i class="gb"><i style="width:${S.xp/need(S.lv)*100}%"></i></i>`:''}</div><small class="lvc">${ic('coin')}${15*l}</small></div>`}).join('')+`</div><p style="margin-top:10px">Dal livello 11 in poi ogni livello porta monete.</p>`;
+    if(gtab==='lv')return head('Il percorso','Sei al livello '+S.lv+'. Ti mancano '+(need(S.lv)-S.xp)+' stelle per il prossimo.')+tabs+`<p>Le stelle le guadagni raccogliendo, producendo, consegnando e costruendo. Ogni livello porta monete, un potere nuovo e cose nuove da avere.</p><div class="goals">`+[2,3,4,5,6,7,8,9,10,13].map(l=>{const ok=S.lv>=l,nx=S.lv+1===l,pk=PERK[l],u=unlAt(l);
+      return`<div class="lvrow ${ok?'ok':nx?'nx':''}"><div class="lvn">${l}</div><div><b>${pk[0]}</b>${ok?' <em>ottenuto</em>':nx?' <em>il prossimo</em>':''}<br><small>${pk[1]}${l<13&&LANDLV.includes(l)?' <b>In più, terra nuova:</b> il paese si allarga.':''}</small>${u.length?`<div class="lvu">${u.map(([i,n])=>`<span title="${n}">${i}</span>`).join('')}</div>`:''}${nx?`<i class="gb"><i style="width:${S.xp/need(S.lv)*100}%"></i></i>`:''}</div><small class="lvc">${ic('coin')}${15*l}</small></div>`}).join('')+`</div><p style="margin-top:10px">Dal livello 11 in poi ogni livello porta monete, e al 13 arriva l'ultima terra.</p>`;
     return head('Le coppe',d.length+' di '+GOALS.length+' vinte. Ogni obiettivo regala una coppa e delle monete.')+tabs+`<div class="shelf">`+GOALS.map((g,i)=>cup(TIER(i),30,d.includes(i))).join('')+`</div><div class="goals">`+GOALS.map((g,i)=>{const ok=d.includes(i),v=Math.min(g[1],g[2]());
     return`<div class="goal ${ok?'ok':''}"><span>${cup(TIER(i),30,ok)}</span><div><b>${g[0]}</b><i class="gb"><i style="width:${ok?100:v/g[1]*100}%"></i></i></div><em>${ok?'fatto':v+'/'+g[1]}</em><small>${ic('coin')}${g[3]}</small></div>`}).join('')+`</div>`},
   fin:()=>head('Bombonina è completa!','Hai raggiunto tutti e venti gli obiettivi.')+`<p>Il paese è cresciuto dal primo campo di grano fino all'osservatorio. In premio c'è la <b>Statua d'oro</b>: la trovi in Costruisci, in fondo alle decorazioni, ed è gratis.</p><p>Da qui in poi il paese è tuo: sposta, arreda, rifallo come ti piace.</p><button class="tog go" data-a="open" data-x="build">Vai a Costruisci</button>`};
