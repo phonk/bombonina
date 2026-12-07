@@ -160,7 +160,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.42</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.43</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1144,8 +1144,8 @@ function canBuild(id){const b=B[id];if(b.k==='mon')return has(id)?'Già fatto':S
 /* ================= world ================= */
 let ANG=0;try{const a=localStorage.getItem('bomb-ang');ANG=a!=null?(+a||0):((+localStorage.getItem('bomb-rot')||0)%4)*90}catch(e){}
 const OY=150,isLandLv=l=>l>=4&&(l-4)%3===0,landN=()=>S.lv<4?0:fl((S.lv-4)/3)+1;let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
-function applyLand(){const n=landN();MW=18+2*n;MH=16+2*n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+110;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
-function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);applyLand();clearGround();reindex();for(let i=0;i<3;i++)rand(2)?addDig(MW-2,0,MW,MH):addDig(0,MH-2,MW,MH);resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
+function applyLand(){const n=landN();MW=18+4*n;MH=16+4*n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+110;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
+function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);applyLand();clearGround();reindex();for(let i=0;i<3;i++)rand(2)?addDig(MW-4,0,MW,MH):addDig(0,MH-4,MW,MH);resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
 function setTrig(){const r=ANG*Math.PI/180;RC=Math.cos(r);RS=Math.sin(r);TH=r}
 const Vp=(u,v)=>{const du=u-CU,dv=v-CV;return[CC+du*RC-dv*RS,CC+du*RS+dv*RC]},Mp=(a,b)=>{const da=a-CC,db=b-CC;return[CU+da*RC+db*RS,CV-da*RS+db*RC]};
 const TPc=(u,v)=>{const[a,b]=Vp(u,v);return[(a-b)*16+OX,(a+b)*8+OY]};
