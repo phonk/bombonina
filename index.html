@@ -107,7 +107,7 @@ footer a{color:#9aa0d0}
 </ol>
 <h3>Far crescere il paese</h3>
 <ul>
-<li>Le case portano abitanti e affitto. Quando sopra una casa vedi <i data-ic="coin"></i>, toccala per riscuotere. L'affitto arriva tutto insieme ogni 5 minuti, e se non passi si accumula fino a un'ora.</li>
+<li>Le case portano abitanti e affitto. Quando sopra una casa vedi <i data-ic="coin"></i>, toccala per riscuotere. L'affitto arriva tutto insieme ogni 5 minuti, e se non passi si accumula fino a un'ora. Le prime case rendono per intero; quando il paese è grande, ogni casa in più aggiunge meno affitto.</li>
 <li>Il paese ha un numero massimo di abitanti: lo vedi in alto, e diventa rosa quando è pieno. Pozzo, fontana, scuola e gli altri Servizi lo alzano. Il suggerimento te lo dice quando serve.</li>
 <li>Le botteghe nuove arrivano quando hai abbastanza abitanti. Con le stelle sali di livello e sblocchi piante e prodotti.</li>
 </ul>
@@ -160,7 +160,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.38</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.39</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -964,14 +964,14 @@ SP.bub=vcan(16,18,x=>{x.lineWidth=.9;x.strokeStyle=INK;x.fillStyle='#fff';x.begi
 SP.arrow=vcan(12,13,x=>{x.beginPath();[[4,1],[8,1],[8,6],[11,6],[6,12],[1,6],[4,6]].forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle='#ff4858';x.fill();x.lineWidth=.9;x.strokeStyle=INK;x.stroke()});
 SP.cloud=vcan(40,18,x=>{const B=[[10,11,8,5],[20,8,9,7],[29,11,8,5],[20,12.5,14,4.5]];x.lineWidth=1.8;x.strokeStyle=INK;for(const[a,b,c,d]of B){x.beginPath();x.ellipse(a,b,c,d,0,0,7);x.stroke()}x.fillStyle='#fff';for(const[a,b,c,d]of B){x.beginPath();x.ellipse(a,b,c,d,0,0,7);x.fill()}});
 const SKIN=['#f8d4b0','#ecc090','#c88c5c','#8c5a3c'];
-const GREY='#e4e4ec',PEEP=[['f','long','dress'],['m','short','mou'],['f','bun','dress'],['m','short'],['f','long'],['m','short','beard'],['f','tail'],['m','bald'],['f','bob','dress'],['m','short','glass'],['m','tuft'],['m','tuft'],['f','tail','dress'],['f','long','dress'],['f','bun','dress','glass','grey'],['m','bald','mou','grey'],['m','short','beard'],['m','short','glass'],['f','bob'],['m','tuft','mou'],['f','tail'],['f','bun'],['m','bald','beard'],['f','long','glass']],PN=PEEP.length;
-SP.peep=PEEP.map((pp,i)=>{const hair=pp.includes('grey')?GREY:HAIR[[0,1,5,0,2,1,3,0,6,5,2,0,4,5,7,7,1,0,3,5,6,1,0,2][i]],st=pp[1],has=k=>pp.includes(k),shirt=SHIRT[(i*3+1)%8],r=[0,1].map(fr=>vcan(12,17,x=>{const leg=(X,L)=>{x.beginPath();x.moveTo(X,11.5);x.lineTo(X,11.5+L);x.lineWidth=2.6;x.strokeStyle=INK;x.stroke();x.lineWidth=1.3;x.strokeStyle=has('dress')?SKIN[i%4]:PANT[i%4];x.stroke()},fs=k=>{x.fillStyle=k;x.fill();x.lineWidth=.8;x.strokeStyle=INK;x.stroke()};
+const GREY='#e4e4ec',PEEP=[['f','long','dress'],['m','short','mou'],['f','bun','dress'],['m','short'],['f','long'],['m','short','beard'],['f','tail'],['m','bald'],['f','bob','dress'],['m','short','glass'],['m','tuft'],['m','tuft'],['f','tail','dress'],['f','long','dress'],['f','bun','dress','glass','grey'],['m','sailor','beard','grey','stripe'],['m','short','beard'],['m','short','glass'],['f','bob'],['m','tuft','mou'],['f','tail'],['f','bun'],['m','bald','beard'],['f','long','glass']],PN=PEEP.length;
+SP.peep=PEEP.map((pp,i)=>{const hair=pp.includes('grey')?GREY:HAIR[[0,1,5,0,2,1,3,0,6,5,2,0,4,5,7,7,1,0,3,5,6,1,0,2][i]],st=pp[1],has=k=>pp.includes(k),shirt=has('stripe')?'#ffffff':SHIRT[(i*3+1)%8],r=[0,1].map(fr=>vcan(12,17,x=>{const leg=(X,L)=>{x.beginPath();x.moveTo(X,11.5);x.lineTo(X,11.5+L);x.lineWidth=2.6;x.strokeStyle=INK;x.stroke();x.lineWidth=1.3;x.strokeStyle=has('dress')?SKIN[i%4]:PANT[i%4];x.stroke()},fs=k=>{x.fillStyle=k;x.fill();x.lineWidth=.8;x.strokeStyle=INK;x.stroke()};
   if(st==='long'){x.beginPath();x.roundRect(1.5,2.6,5.5,8.4,2.4);fs(hair)}
-  leg(4.8,fr?2.2:3.6);leg(7.2,fr?3.6:2.2);x.beginPath();if(has('dress')){x.moveTo(3.8,7.5);x.lineTo(8.2,7.5);x.lineTo(10,13.3);x.lineTo(2,13.3);x.closePath()}else x.roundRect(3,7.5,6,5,2);fs(shirt);
+  leg(4.8,fr?2.2:3.6);leg(7.2,fr?3.6:2.2);x.beginPath();if(has('dress')){x.moveTo(3.8,7.5);x.lineTo(8.2,7.5);x.lineTo(10,13.3);x.lineTo(2,13.3);x.closePath()}else x.roundRect(3,7.5,6,5,2);fs(shirt);if(has('stripe')){x.lineWidth=.7;x.strokeStyle='#3858a8';for(const sy of[9,10.4,11.7]){x.beginPath();x.moveTo(3.5,sy);x.lineTo(8.5,sy);x.stroke()}}
   if(st==='tail'){x.beginPath();x.arc(1.9,6.4,1.7,0,7);fs(hair)}if(st==='bun'){x.beginPath();x.arc(3.6,1.9,1.6,0,7);fs(hair)}
   x.beginPath();x.arc(6,5,3.7,0,7);fs(SKIN[i%4]);
-  if(has('beard')){x.beginPath();x.arc(6,5,3.7,.25,Math.PI*.8);x.closePath();fs(hair)}
-  x.beginPath();if(st==='bald')x.arc(6,5,3.7,Math.PI*.85,Math.PI*1.4);else if(st==='bob'){x.arc(6,5,3.7,Math.PI*.7,0);x.lineTo(8.6,4.2);x.lineTo(4.6,4.6);x.lineTo(4.4,8)}else if(st==='tuft'){x.arc(6,5,3.7,Math.PI,0);x.lineTo(8.6,3.4);x.lineTo(7.4,4.6);x.lineTo(6.2,3.4);x.lineTo(5,4.6);x.lineTo(3.8,3.4)}else x.arc(6,5,3.7,Math.PI,0);x.closePath();fs(hair);
+  if(has('beard')){x.beginPath();x.arc(6,5,3.7,.5,Math.PI*.8);x.closePath();fs(hair)}
+  x.beginPath();if(st==='bald')x.arc(6,5,3.7,Math.PI*.85,Math.PI*1.4);else if(st==='bob'){x.arc(6,5,3.7,Math.PI*.7,0);x.lineTo(8.6,4.2);x.lineTo(4.6,4.6);x.lineTo(4.4,8)}else if(st==='tuft'){x.arc(6,5,3.7,Math.PI,0);x.lineTo(8.6,3.4);x.lineTo(7.4,4.6);x.lineTo(6.2,3.4);x.lineTo(5,4.6);x.lineTo(3.8,3.4)}else x.arc(6,5,3.7,Math.PI,0);x.closePath();fs(st==='sailor'?'#ffffff':hair);if(st==='sailor'){x.beginPath();x.moveTo(2.4,4.6);x.lineTo(9.7,4.6);x.lineWidth=1.3;x.strokeStyle='#3858a8';x.stroke();x.beginPath();x.moveTo(9.2,4.9);x.lineTo(11.2,4.9);x.lineWidth=1;x.strokeStyle=INK;x.stroke()}
   x.fillStyle=INK;x.beginPath();x.arc(6.7,6.2,.55,0,7);x.arc(8.5,6.2,.55,0,7);x.fill();
   if(has('glass')){x.lineWidth=.45;x.strokeStyle=INK;for(const gx of[6.7,8.5]){x.beginPath();x.arc(gx,6.2,1.05,0,7);x.stroke()}}
   if(has('mou')){x.beginPath();x.moveTo(6.6,7.7);x.lineTo(9,7.7);x.lineWidth=1.1;x.strokeStyle=hair===GREY?'#b8b8c4':hair;x.stroke()}}));return{r,l:r.map(flipV)}});
@@ -988,14 +988,14 @@ const NAMES=['Gina','Beppe','Rosa','Tino','Lella','Mario','Nora','Pino','Dina','
 const FAV=['bread','milk','egg','cookie','cheese','cake','corn','carrot','sugar','candy','pizza','jam','icecream','strawberry','wheat','shirt','cloth'],GIFTS=['pot','birdhouse','gnome','balloons','snowman'];
 const CH=[
   {ni:4,lv:1,it:{bread:3},gift:'pot',c:30,ask:'Lella, la mamma, torna per prima: le basta sentire il profumo del pane.',say:'Eccomi! Qualcuno deve pur tenere d\'occhio questo paese.'},
-  {ni:17,lv:2,it:{feed:3},has:'mill',c:80,ask:'Antonio, il papà, vuole rimettere in moto il mulino.',say:'Il mulino gira di nuovo. Adesso sì che si ragiona.'},
+  {ni:17,lv:2,it:{feed:3},has:'mill',dig:1,c:80,ask:'Antonio, il papà, vuole rimettere in moto il mulino.',say:'Il mulino gira di nuovo. E guardate per terra: dove c\'è una X, lì sotto c\'è qualcosa.'},
   {ni:14,lv:3,it:{bread:5,egg:4},gift:'birdhouse',c:100,ask:'Nonna Titti torna se in paese ci sono pane fresco e uova.',say:'Con queste uova faccio una torta che ve la sognate.'},
-  {ni:15,lv:3,it:{corn:6},has:'bench',dig:1,c:100,ask:'Nonno Tonino vuole la sua panchina e un po\' di mais per le galline.',say:'Sedetevi qui, che vi insegno dove scavare. Sotto questo paese c\'è di tutto.'},
+  {ni:15,lv:3,it:{corn:6},has:'bench',boat:1,c:100,ask:'Nonno Tonino, il marinaio, torna con la sua barca. Vuole una panchina per guardare il mare e un po\' di mais per le galline.',say:'Da oggi la barca la carico io. Vedrete che casse.'},
   {ni:10,lv:3,it:{milk:4,cookie:4},gift:'balloons',c:120,ask:'Mattia torna per latte e biscotti.',say:'Latte e biscotti! Io resto.'},
   {ni:13,lv:4,it:{cake:3},has:'school',gift:'gnome',c:200,ask:'Betta non torna senza una scuola. E vuole tre torte per la festa del primo giorno.',say:'La scuola c\'è, le torte pure. Si comincia!'},
   {ni:12,lv:5,it:{pizza:4,strawberry:6},gift:'snowman',c:250,ask:'Vale torna per la pizza e un cesto di fragole.',say:'Pizza e fragole. Qui si sta bene.'},
   {ni:11,lv:6,it:{jam:3,candy:3},has:'park',stk:2,c:300,ask:'Ale vuole la fontana in funzione, più marmellata e caramelle.',say:'La fontana zampilla. Le caramelle le tengo io.'},
-  {ni:16,lv:8,it:{shirt:5},has:'cinema',boat:1,c:400,ask:'Zio Ale arriva in barca, ma solo se c\'è il cinema. E servono cinque magliette per la squadra.',say:'Da oggi la barca la carico io. Vedrete che casse.'},
+  {ni:16,lv:8,it:{shirt:5},has:'cinema',stk:3,c:400,ask:'Zio Ale torna solo se c\'è il cinema. E servono cinque magliette per la squadra.',say:'Finalmente un cinema! Queste figurine le ho tenute da parte per voi.'},
   {ni:0,ni2:1,lv:10,it:{icecream:3},has:'library',stk:2,c:600,ask:'Gina e Beppe, i vicini di sempre, tornano per la biblioteca. E per tre gelati.',say:'Un libro, un gelato e i vicini di una volta.'},
   {all:[2,3,5,6,7,8,9],ni:2,lv:12,pop:150,has:'pool',stk:3,c:1000,ask:'Gli altri tornano tutti insieme, quando il paese avrà 150 abitanti e una piscina.',say:'Siamo tornati tutti. Manca una cosa sola, la più grande.'},
   {bell:1,lv:13}];
@@ -1009,7 +1009,7 @@ const ALB=[['Animali','doghouse',[['🐱','Gatto'],['🐶','Cane'],['🦆','Pape
   ['Tesori','chest',[['🐚','Conchiglia'],['🔑','Chiave antica'],['💎','Diamante'],['👑','Corona'],['🍾','Bottiglia del pirata'],['🧭','Bussola']]],['Cielo','rainbow',[['☀️','Sole'],['🌙','Luna'],['⭐','Stella'],['🌈','Arcobaleno'],['☁️','Nuvola'],['☄️','Cometa']]]];
 const STK=ALB.flatMap((p,pi)=>p[2].map((x,si)=>({id:pi+'-'+si,e:x[0],n:x[1],pi})));
 const G={
-  bread:{n:'Pane',f:'bakery',lv:1,t:15,in:{wheat:3},v:14},feed:{n:'Mangime',f:'mill',lv:2,t:30,in:{wheat:2,corn:1},v:10},
+  bread:{n:'Pane',f:'bakery',lv:1,t:15,in:{wheat:3},v:14},feed:{n:'Mangime',f:'mill',lv:2,t:45,in:{wheat:2,corn:1},v:10},
   milk:{n:'Latte',f:'cows',lv:2,t:60,in:{feed:1},v:18},egg:{n:'Uova',f:'coop',lv:3,t:45,in:{feed:1},v:16},
   cookie:{n:'Biscotti',f:'bakery',lv:3,t:70,in:{wheat:2,egg:1},v:30},cheese:{n:'Formaggio',f:'dairy',lv:4,t:90,in:{milk:2},v:44},
   cake:{n:'Torta di carote',f:'bakery',lv:4,t:120,in:{carrot:2,egg:2},v:60},sugar:{n:'Zucchero',f:'sugar',lv:5,t:60,in:{cane:2},v:26},
@@ -1045,7 +1045,7 @@ let isNew=false;if(!S||S.v!==3){S=fresh();isNew=true}if(!S.m1){S.sowAll=false;S.
 let mute=false;try{mute=localStorage.getItem('borgo-mute')==='1'}catch(e){}
 const save=()=>{S.seen=now();clDirty=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const count=id=>S.objs.filter(o=>o.t===id).length,has=id=>count(id)>0;
-const sum=k=>S.objs.reduce((a,o)=>a+(B[o.t][k]||0),0),pop=()=>sum('pop'),cap=()=>20+sum('cap'),rate=()=>sum('rent');
+const sum=k=>S.objs.reduce((a,o)=>a+(B[o.t][k]||0),0),pop=()=>sum('pop'),cap=()=>20+sum('cap'),rate=()=>{const r=sum('rent');return r<=200?r:r<=600?200+(r-200)*.5:400+(r-600)*.25};
 const RENT_MS=300000,rcyc=()=>Math.min(12,fl((now()-S.rentAt)*S.speed/RENT_MS)),pending=()=>Math.round(rate()*(S.lv>=8?1.25:1))*rcyc(),rentLeft=()=>(RENT_MS-((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;
 const cost=id=>{const b=B[id];return id==='field'?25*Math.max(1,count('field')-5):(b.k==='comm'||b.k==='fac')&&has(id)?Math.round((b.c||80)*1.8**count(id)/10)*10:b.c},facN=f=>Math.max(1,count(f));
 const maxOrders=()=>S.lv>=7?5:S.lv>=4?4:3,inv=k=>S.inv[k]||0;
@@ -1100,7 +1100,7 @@ function chPrize(c,quiet){S.coins+=c.c||0;if(c.gift){S.gf=S.gf||{};S.gf[c.gift]=
 function chGo(){if(!chReady())return false;const c=CH[S.ch];Object.entries(chItems()).forEach(([k,n])=>S.inv[k]-=n);blip(SND.lvl);confetti();
   if(c.bell){S.bell=(S.bell||0)+1;bump.set(S.objs.find(o=>o.t==='belltower'),performance.now());if(S.bell>=BELL.length){S.end=1;S.ch=CH.length;S.coins+=2000;try{localStorage.setItem('bomb-opus',S.opus||0)}catch(e){}cele({end:1})}else{if(S.bell===2&&!S.helpers){S.helpers=1;cele({helpers:1});syncWalkers()}else note(ic('star'),opus().b+': pezzo '+S.bell+' di '+BELL.length+' finito. Ora tocca a: '+opus().parts[S.bell]+'.')}return}
   chPrize(c);S.ch++;cele({ch:S.ch-1});syncWalkers()}
-function storyInit(){if(S.opus==null){if(S.bell||has('belltower'))S.opus=0;else{let last=-1;try{const v=localStorage.getItem('bomb-opus');if(v!=null)last=+v}catch(e){}do S.opus=rand(OPUS.length);while(S.opus===last)}}B.belltower.n=opus().b;{const bt=S.objs.find(o=>o.t==='belltower');if(bt&&!room('belltower',bt.x,bt.y,bt)){S.objs.splice(S.objs.indexOf(bt),1);reindex();setTimeout(()=>toast('La grande opera ora è più grande: scegli di nuovo dove metterla'),1500)}}if(S.ch!=null)return 0;S.ch=0;let n=0;if(!isNew)while(S.ch<CH.length-1){const c=CH[S.ch];if(S.lv<c.lv||(c.has&&!has(c.has))||(c.pop&&pop()<c.pop)||Object.entries(c.it).some(([k,q])=>((stt().sold||{})[k]||0)<q))break;chPrize(c,true);S.ch++;n++}return n}
+function storyInit(){if(S.ch>3)S.boatRich=1;if(S.opus==null){if(S.bell||has('belltower'))S.opus=0;else{let last=-1;try{const v=localStorage.getItem('bomb-opus');if(v!=null)last=+v}catch(e){}do S.opus=rand(OPUS.length);while(S.opus===last)}}B.belltower.n=opus().b;{const bt=S.objs.find(o=>o.t==='belltower');if(bt&&!room('belltower',bt.x,bt.y,bt)){S.objs.splice(S.objs.indexOf(bt),1);reindex();setTimeout(()=>toast('La grande opera ora è più grande: scegli di nuovo dove metterla'),1500)}}if(S.ch!=null)return 0;S.ch=0;let n=0;if(!isNew)while(S.ch<CH.length-1){const c=CH[S.ch];if(S.lv<c.lv||(c.has&&!has(c.has))||(c.pop&&pop()<c.pop)||Object.entries(c.it).some(([k,q])=>((stt().sold||{})[k]||0)<q))break;chPrize(c,true);S.ch++;n++}return n}
 const homeOf=ni=>{const h=S.objs.filter(o=>B[o.t].k==='home'),i=backNi().indexOf(ni);return h.length&&i>=0?h[i%h.length]:null};
 function nameTag(n,X,Y){ctx.font='600 4.2px system-ui,sans-serif';const tw=ctx.measureText(n).width+4;ctx.fillStyle='rgba(255,253,244,.92)';ctx.strokeStyle=INK;ctx.lineWidth=.5;ctx.beginPath();ctx.roundRect(X-tw/2,Y-3,tw,6,2);ctx.fill();ctx.stroke();ctx.fillStyle=INK;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,X,Y+.2)}
 let wasNight=false;
@@ -1502,7 +1502,7 @@ setInterval(()=>{const t=now();let ch=false;
   const sg=nDel()+'|'+S.lv;if(sg!==sig){sig=sg;ch=true}
   if(evTick(t))ch=true;
   {const nk=nightK()>.5;if(wasNight&&!nk)for(const w of walkers)if(w.ni!=null){const h=homeOf(w.ni);if(h){const[x,y]=spot(h);w.x=w.tx=x;w.y=w.ty=y;w.wait=Math.random()*3}}wasNight=nk}
-  if(S.lv>=3&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
+  if((S.lv>=3||S.digAt!=null)&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
   if(seasonNow()!==SEASON){SEASON=seasonNow();LEAF=LEAFS[SEASON];buildSprites();reindex();toast(SEAT[SEASON])}
   if(checkGoals())ch=true;
   if(ch){save();renderHud();if(sheet&&sheet.k!=='seed')renderSheet()}renderGuide();live();cloudPush()},500);
