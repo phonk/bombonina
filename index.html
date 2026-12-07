@@ -152,7 +152,7 @@ footer a{color:#9aa0d0}
 <li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e una figurina.</li>
 <li><b>Scavare.</b> Dove vedi la terra smossa con una X rossa, tocca e scava: trovi una figurina o delle monete. Ne spunta di nuova col tempo, e sempre sulla terra appena arrivata.</li>
 <li><b>L'album.</b> In Traguardi, alla voce Album, ci sono 24 figurine in quattro pagine. Ne arriva una anche a ogni nuovo livello. Ogni pagina completa regala una decorazione che non si trova altrove. I doppioni valgono 10 monete.</li>
-<li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: il primo arriva a 200 abitanti, il secondo a 500 con i vigili del fuoco, il terzo a 800 con l'ospedale, poi uno ogni 400 abitanti in più. I servizi arrivano nell'ordine in cui arrivano in un paese vero: prima scuola e farmacia, poi biblioteca, polizia, cinema e stazione, e solo quando il paese è una città l'ospedale e l'università. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Il prato cresce di due caselle su tutti i lati, partendo dal centro, e quello che hai costruito resta dov'è.</li>
+<li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: il primo arriva a 200 abitanti, poi uno ogni 150 in più (350, 500, 650 e così via). A 350 serve anche la polizia, a 500 i vigili del fuoco, a 800 l'ospedale, ma solo se sei già al livello in cui li puoi costruire. I servizi arrivano nell'ordine in cui arrivano in un paese vero: prima scuola e farmacia, poi biblioteca, polizia, cinema e stazione, e solo quando il paese è una città l'ospedale e l'università. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Il prato cresce di due caselle su tutti i lati, partendo dal centro, e quello che hai costruito resta dov'è.</li>
 <li><b>Bentornato.</b> Quando riapri il gioco dopo un po', un biglietto ti dice cosa è successo mentre eri via.</li>
 </ul>
 <h3>Altre cose utili</h3>
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.84</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.85</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1165,7 +1165,7 @@ const B={
   cottage:{n:'Casetta',k:'home',lv:1,c:30,pop:6,rent:15},house:{n:'Casa',k:'home',lv:3,c:140,pop:16,rent:40,w:2,h:2},flats:{n:'Palazzina',k:'home',lv:6,c:450,pop:40,rent:110,w:2,h:2},
   well:{n:'Pozzo',k:'comm',lv:1,c:40,cap:20},park:{n:'Fontana',k:'comm',lv:2,c:120,cap:30,w:2,h:2},school:{n:'Scuola',k:'comm',lv:4,c:320,cap:60,w:2,h:2},pharmacy:{n:'Farmacia',k:'comm',lv:5,c:500,cap:80,w:2,h:2},police:{n:'Polizia',k:'comm',lv:7,c:1000,cap:150,w:2,h:2},
   cinema:{n:'Cinema',k:'comm',lv:8,c:1400,cap:200,w:2,h:2},firehouse:{n:'Vigili del fuoco',k:'comm',lv:12,c:3000,cap:300,w:2,h:2},observatory:{n:'Osservatorio',k:'comm',lv:26,c:16000,cap:850,w:2,h:2},
-  library:{n:'Biblioteca',k:'comm',lv:6,c:700,cap:100,w:2,h:2},pool:{n:'Piscina',k:'comm',lv:10,c:2200,cap:250,w:2,h:2},theatre:{n:'Teatro',k:'comm',lv:16,c:5500,cap:450,w:2,h:2},stadium:{n:'Stadio',k:'comm',lv:18,c:7000,cap:500,w:2,h:2},hospital:{n:'Ospedale',k:'comm',lv:20,c:9000,cap:600,w:2,h:2},
+  library:{n:'Biblioteca',k:'comm',lv:6,c:700,cap:100,w:2,h:2},pool:{n:'Piscina',k:'comm',lv:10,c:2200,cap:250,w:2,h:2},theatre:{n:'Teatro',k:'comm',lv:16,c:5500,cap:450,w:2,h:2},stadium:{n:'Stadio',k:'comm',lv:18,c:7000,cap:500,w:2,h:2},hospital:{n:'Ospedale',k:'comm',lv:15,c:5000,cap:500,w:2,h:2},
   museum:{n:'Museo',k:'comm',lv:14,c:4000,cap:350,w:2,h:2},station:{n:'Stazione',k:'comm',lv:9,c:1800,cap:220,w:2,h:2},lunapark:{n:'Luna park',k:'comm',lv:30,c:22000,cap:1000,w:2,h:2},university:{n:'Università',k:'comm',lv:23,c:12000,cap:700,w:2,h:2},castle:{n:'Castello',k:'comm',lv:35,c:32000,cap:1500,w:2,h:2},
   bakery:{n:'Forno',k:'fac',lv:1,c:0,need:0,max:3,w:2,h:2},mill:{n:'Mulino',k:'fac',lv:2,c:60,need:10,max:3,w:2,h:2},cows:{n:'Stalla',k:'fac',lv:2,c:90,need:15,max:3,w:2,h:2},
   coop:{n:'Pollaio',k:'fac',lv:3,c:130,need:20,max:3,w:2,h:2},dairy:{n:'Caseificio',k:'fac',lv:4,c:260,need:35,max:3,w:2,h:2},sugar:{n:'Zuccherificio',k:'fac',lv:5,c:420,need:50,max:3,w:2,h:2},
@@ -1293,7 +1293,7 @@ function canBuild(id){const b=B[id];if(b.k==='mon')return has(id)?'Già fatto':S
 
 /* ================= world ================= */
 let ANG=0;try{const a=localStorage.getItem('bomb-ang');ANG=a!=null?(+a||0):((+localStorage.getItem('bomb-rot')||0)%4)*90}catch(e){}
-const OY=150,landN=()=>S.land||0,LNAME={school:'la scuola',police:'la polizia',firehouse:'i vigili del fuoco',hospital:"l'ospedale"},landReq=n=>({pop:n<=3?[200,500,800][n-1]:800+(n-3)*400,has:{2:'firehouse',3:'hospital'}[n]}),landTxt=()=>{const r=landReq(landN()+1);return r.pop+' abitanti'+(r.has?' e '+LNAME[r.has]:'')},landReady=()=>{const r=landReq(landN()+1);return pop()>=r.pop&&(!r.has||has(r.has))};let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
+const OY=150,landN=()=>S.land||0,LNAME={school:'la scuola',police:'la polizia',firehouse:'i vigili del fuoco',hospital:"l'ospedale"},landReq=n=>{const h={2:'police',3:'firehouse',5:'hospital'}[n];return{pop:200+(n-1)*150,has:h&&S.lv>=B[h].lv?h:null}},landTxt=()=>{const r=landReq(landN()+1);return r.pop+' abitanti'+(r.has?' e '+LNAME[r.has]:'')},landReady=()=>{const r=landReq(landN()+1);return pop()>=r.pop&&(!r.has||has(r.has))};let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
 function shiftAll(d){if(!d)return;for(const o of S.objs){o.x+=d;o.y+=d}S.paths=S.paths.map(k=>{const[x,y]=k.split(',').map(Number);return(x+d)+','+(y+d)})}
 function landMig(){if(S.m5)return;S.m5=1;let need=0;for(const o of S.objs){if(o.t==='dig')continue;const b=B[o.t];need=Math.max(need,o.x+(b.w||1)-18,o.y+(b.h||1)-16)}for(const k of S.paths){const[x,y]=k.split(',').map(Number);need=Math.max(need,x-17,y-15)}
   let r=0;while(r<60){const q=landReq(r+1);if(pop()>=q.pop&&(!q.has||has(q.has)))r++;else break}const E=Math.max(need,4*r),sh=fl((E-need)/2);S.land=r;S.ext=E;S.off=sh;S.objs=S.objs.filter(o=>o.t!=='dig'||(o.x<18+need&&o.y<16+need));shiftAll(sh)}
@@ -1670,7 +1670,7 @@ setInterval(()=>{const t=now();let ch=false;
   {const nk=nightK()>.5;if(wasNight&&!nk)for(const w of walkers)if(w.ni!=null){const h=homeOf(w.ni);if(h){const[x,y]=spot(h);w.x=w.tx=x;w.y=w.ty=y;w.wait=Math.random()*3}}wasNight=nk}
   if((S.digAt!=null||S.ch>1)&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
   for(const o of S.objs){const fq=B[o.t].fruit;if(fq&&!o.e){o.e=t+ripe(fq);ch=true}}
-  if(landReady()&&!celeb.length&&!sheet&&!placing&&!edit){growLand();cele({land:1});blip(SND.lvl);ch=true}
+  if(landReady()&&!celeb.length&&!sheet&&!placing&&!edit){let k=0;while(landReady()&&k++<12)growLand();cele({land:1});blip(SND.lvl);ch=true}
   {const c=CH[S.ch];if(!S.end&&c&&c.work&&S.lv>=c.lv&&!(S.wA||{})[c.work]&&!celeb.length&&!sheet&&!placing&&!edit){S.wA=S.wA||{};S.wA[c.work]=1;cele({workNew:c.work});blip(SND.lvl);ch=true}}
   if(opusWait()&&!S.opusA&&!celeb.length&&!sheet&&!placing&&!edit){S.opusA=1;cele({opusNew:1});blip(SND.lvl);confetti();ch=true}
   if(seasonNow()!==SEASON){SEASON=seasonNow();LEAF=LEAFS[SEASON];buildSprites();reindex();toast(SEAT[SEASON])}
