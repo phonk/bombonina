@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.81</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.82</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1254,7 +1254,7 @@ function chPrize(c,quiet){S.coins+=c.c||0;if(c.work){S.gf=S.gf||{};S.gf[c.work]=
 function chGo(){if(!chReady())return false;const c=CH[S.ch];Object.entries(chItems()).forEach(([k,n])=>S.inv[k]-=n);blip(SND.lvl);confetti();
   if(c.bell){S.bell=(S.bell||0)+1;bump.set(S.objs.find(o=>o.t==='belltower'),performance.now());if(S.bell>=BELL.length){S.end=1;S.ch=CH.length;S.coins+=2000;try{localStorage.setItem('bomb-opus',S.opus||0)}catch(e){}cele({end:1})}else{if(S.bell===2&&!S.helpers){S.helpers=1;cele({helpers:1});syncWalkers()}else note(ic('star'),opus().b+': pezzo '+S.bell+' di '+BELL.length+' finito. Ora tocca a: '+opus().parts[S.bell]+'.')}return}
   chPrize(c);S.ch++;cele({ch:S.ch-1});syncWalkers()}
-function storyInit(){if(!(S.m3&&S.m4&&S.m6&&S.m7)){let c=S.ch;if(c!=null){if(!S.m3&&c>=11)c=11;if(!S.m4&&c>=12)c++;if(!S.m7)c+=(c>8)+(c>9);if(S.end)c=CH.length;else if(S.bell||has('belltower'))c=CH.length-1;S.ch=c}S.m3=S.m4=S.m6=S.m7=1}if(S.ch>3)S.boatRich=1;if(S.opus==null){if(S.bell||has('belltower'))S.opus=0;else{let last=-1;try{const v=localStorage.getItem('bomb-opus');if(v!=null)last=+v}catch(e){}do S.opus=rand(OPUS.length);while(S.opus===last)}}B.belltower.n=opus().b;{const bt=S.objs.find(o=>o.t==='belltower');if(bt&&!room('belltower',bt.x,bt.y,bt)){S.objs.splice(S.objs.indexOf(bt),1);reindex();setTimeout(()=>toast('La grande opera ora è più grande: scegli di nuovo dove metterla'),1500)}}if(S.ch!=null)return 0;S.ch=0;let n=0;if(!isNew)while(S.ch<CH.length-1){const c=CH[S.ch];if(c.work||!cntOk(c)||S.lv<c.lv||(c.has&&!has(c.has))||(c.pop&&pop()<c.pop)||Object.entries(c.it).some(([k,q])=>((stt().sold||{})[k]||0)<q))break;chPrize(c,true);S.ch++;n++}return n}
+function storyInit(){if(!(S.m3&&S.m4&&S.m6&&S.m7)){let c=S.ch;if(c!=null){if(!S.m3&&c>=11)c=11;if(!S.m4&&c>=12)c++;if(!S.m7)c+=(c>8)+(c>9);if(S.end)c=CH.length;else if(S.bell||has('belltower'))c=CH.length-1;S.ch=c}S.m3=S.m4=S.m6=S.m7=1}if(S.ch>3)S.boatRich=1;if(S.ch!=null&&S.ch<=1&&S.digAt==null&&S.objs.some(o=>o.t==='dig')){S.objs=S.objs.filter(o=>o.t!=='dig');reindex()}if(S.opus==null){if(S.bell||has('belltower'))S.opus=0;else{let last=-1;try{const v=localStorage.getItem('bomb-opus');if(v!=null)last=+v}catch(e){}do S.opus=rand(OPUS.length);while(S.opus===last)}}B.belltower.n=opus().b;{const bt=S.objs.find(o=>o.t==='belltower');if(bt&&!room('belltower',bt.x,bt.y,bt)){S.objs.splice(S.objs.indexOf(bt),1);reindex();setTimeout(()=>toast('La grande opera ora è più grande: scegli di nuovo dove metterla'),1500)}}if(S.ch!=null)return 0;S.ch=0;let n=0;if(!isNew)while(S.ch<CH.length-1){const c=CH[S.ch];if(c.work||!cntOk(c)||S.lv<c.lv||(c.has&&!has(c.has))||(c.pop&&pop()<c.pop)||Object.entries(c.it).some(([k,q])=>((stt().sold||{})[k]||0)<q))break;chPrize(c,true);S.ch++;n++}return n}
 const homeOf=ni=>{const h=S.objs.filter(o=>B[o.t].k==='home'),i=backNi().indexOf(ni);return h.length&&i>=0?h[i%h.length]:null};
 function nameTag(n,X,Y){ctx.font='600 4.2px system-ui,sans-serif';const tw=ctx.measureText(n).width+4;ctx.fillStyle='rgba(255,253,244,.92)';ctx.strokeStyle=INK;ctx.lineWidth=.5;ctx.beginPath();ctx.roundRect(X-tw/2,Y-3,tw,6,2);ctx.fill();ctx.stroke();ctx.fillStyle=INK;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,X,Y+.2)}
 let wasNight=false;
@@ -1264,7 +1264,7 @@ function giveStk(card){S.alb=S.alb||{};const miss=STK.filter(x=>!S.alb[x.id]),k=
 const boatReady=()=>S.lv>=2&&now()>=(S.boatAt||0);
 function dockPt(){const e=.45,P=[[-e,-e],[MW+e,-e],[MW+e,MH+e],[-e,MH+e]].map(p=>TPc(p[0],p[1])),b=P.reduce((a,p)=>p[1]>a[1]?p:a);return[b[0],Math.min(WH-12,b[1]+22)]}
 function openCrate(){const dk=dockPt(),c=(10+5*S.lv)*(S.boatRich?3:1);S.boatAt=now()+(240000+rand(240000))*(S.port?.5:1)/S.speed;S.coins+=c;floats.push({txt:'+'+c,x:dk[0],y:dk[1]-22,t:0});blip(SND.coin);giveStk()}
-function addDig(x0,y0,x1,y1){for(let i=0;i<300;i++){const x=x0+rand(x1-x0),y=y0+rand(y1-y0);if(free(x,y)&&!PATH.has(x+','+y)){const o={t:'dig',x,y};S.objs.push(o);OCC[x+','+y]=o;return o}}}
+function addDig(x0,y0,x1,y1){if(S.digAt==null&&!(S.ch>1))return;for(let i=0;i<300;i++){const x=x0+rand(x1-x0),y=y0+rand(y1-y0);if(free(x,y)&&!PATH.has(x+','+y)){const o={t:'dig',x,y};S.objs.push(o);OCC[x+','+y]=o;return o}}}
 function digUp(o){S.objs.splice(S.objs.indexOf(o),1);reindex();const[X,Y]=TPc(o.x+.5,o.y+.5);puff(X,Y);blip(SND.pick);if(Math.random()<.6)giveStk();else{const c=15+rand(6)*5+S.lv*3;S.coins+=c;floats.push({txt:'+'+c,x:X,y:Y-8,t:0});toast('Scavando hai trovato '+c+' monete!')}addXp(2)}
 function befriend(ni,n){const name=NAMES[ni%NAMES.length];S.fr=S.fr||{};const f=S.fr[name]||(S.fr[name]={h:0,l:0});f.h+=n;if(f.h<hcap(f))return;f.h=0;f.l++;S.gf=S.gf||{};let g=null;
   for(let j=0;j<GIFTS.length;j++){const c=GIFTS[(ni+j)%GIFTS.length];if(!S.gf[c]){g=c;break}}const coins=g?0:40+20*f.l;if(g)S.gf[g]=1;S.coins+=coins;cele({fr:name,who:ni%PN,gift:g,coins});blip(SND.lvl);confetti()}
@@ -1668,7 +1668,7 @@ setInterval(()=>{const t=now();let ch=false;
   const sg=nDel()+'|'+S.lv;if(sg!==sig){sig=sg;ch=true}
   if(evTick(t))ch=true;
   {const nk=nightK()>.5;if(wasNight&&!nk)for(const w of walkers)if(w.ni!=null){const h=homeOf(w.ni);if(h){const[x,y]=spot(h);w.x=w.tx=x;w.y=w.ty=y;w.wait=Math.random()*3}}wasNight=nk}
-  if((S.lv>=3||S.digAt!=null)&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
+  if((S.digAt!=null||S.ch>1)&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
   for(const o of S.objs){const fq=B[o.t].fruit;if(fq&&!o.e){o.e=t+ripe(fq);ch=true}}
   if(landReady()&&!celeb.length&&!sheet&&!placing&&!edit){growLand();cele({land:1});blip(SND.lvl);ch=true}
   {const c=CH[S.ch];if(!S.end&&c&&c.work&&S.lv>=c.lv&&!(S.wA||{})[c.work]&&!celeb.length&&!sheet&&!placing&&!edit){S.wA=S.wA||{};S.wA[c.work]=1;cele({workNew:c.work});blip(SND.lvl);ch=true}}
