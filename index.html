@@ -152,7 +152,7 @@ footer a{color:#9aa0d0}
 <li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e una figurina.</li>
 <li><b>Scavare.</b> Dove vedi la terra smossa con una X rossa, tocca e scava: trovi una figurina o delle monete. Ne spunta di nuova col tempo, e sempre sulla terra appena arrivata.</li>
 <li><b>L'album.</b> In Traguardi, alla voce Album, ci sono 24 figurine in quattro pagine. Ne arriva una anche a ogni nuovo livello. Ogni pagina completa regala una decorazione che non si trova altrove. I doppioni valgono 10 monete.</li>
-<li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: il primo arriva a 200 abitanti, poi uno ogni 150 in più (350, 500, 650 e così via). A 350 serve anche la polizia, a 500 i vigili del fuoco, a 800 l'ospedale, ma solo se sei già al livello in cui li puoi costruire. I servizi arrivano nell'ordine in cui arrivano in un paese vero: prima scuola e farmacia, poi biblioteca, polizia, cinema e stazione, e solo quando il paese è una città l'ospedale e l'università. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Il prato cresce di due caselle su tutti i lati, partendo dal centro, e quello che hai costruito resta dov'è.</li>
+<li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: il primo arriva a 200 abitanti, il secondo a 500 con i vigili del fuoco, il terzo a 800 con l'ospedale, poi uno ogni 400 abitanti in più. I servizi arrivano nell'ordine in cui arrivano in un paese vero: prima scuola e farmacia, poi biblioteca, polizia, cinema e stazione, e solo quando il paese è una città l'ospedale e l'università. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Il prato cresce di due caselle su tutti i lati, partendo dal centro, e quello che hai costruito resta dov'è.</li>
 <li><b>Bentornato.</b> Quando riapri il gioco dopo un po', un biglietto ti dice cosa è successo mentre eri via.</li>
 </ul>
 <h3>Altre cose utili</h3>
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.85</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.86</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1293,14 +1293,15 @@ function canBuild(id){const b=B[id];if(b.k==='mon')return has(id)?'Già fatto':S
 
 /* ================= world ================= */
 let ANG=0;try{const a=localStorage.getItem('bomb-ang');ANG=a!=null?(+a||0):((+localStorage.getItem('bomb-rot')||0)%4)*90}catch(e){}
-const OY=150,landN=()=>S.land||0,LNAME={school:'la scuola',police:'la polizia',firehouse:'i vigili del fuoco',hospital:"l'ospedale"},landReq=n=>{const h={2:'police',3:'firehouse',5:'hospital'}[n];return{pop:200+(n-1)*150,has:h&&S.lv>=B[h].lv?h:null}},landTxt=()=>{const r=landReq(landN()+1);return r.pop+' abitanti'+(r.has?' e '+LNAME[r.has]:'')},landReady=()=>{const r=landReq(landN()+1);return pop()>=r.pop&&(!r.has||has(r.has))};let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
+const OY=150,landN=()=>S.land||0,LNAME={school:'la scuola',police:'la polizia',firehouse:'i vigili del fuoco',hospital:"l'ospedale"},landReq=n=>({pop:n<=3?[200,500,800][n-1]:800+(n-3)*400,has:{2:'firehouse',3:'hospital'}[n]}),landTxt=()=>{const r=landReq(landN()+1);return r.pop+' abitanti'+(r.has?' e '+LNAME[r.has]:'')},landReady=()=>{const r=landReq(landN()+1);return pop()>=r.pop&&(!r.has||has(r.has))};let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
 function shiftAll(d){if(!d)return;for(const o of S.objs){o.x+=d;o.y+=d}S.paths=S.paths.map(k=>{const[x,y]=k.split(',').map(Number);return(x+d)+','+(y+d)})}
 function landMig(){if(S.m5)return;S.m5=1;let need=0;for(const o of S.objs){if(o.t==='dig')continue;const b=B[o.t];need=Math.max(need,o.x+(b.w||1)-18,o.y+(b.h||1)-16)}for(const k of S.paths){const[x,y]=k.split(',').map(Number);need=Math.max(need,x-17,y-15)}
   let r=0;while(r<60){const q=landReq(r+1);if(pop()>=q.pop&&(!q.has||has(q.has)))r++;else break}const E=Math.max(need,4*r),sh=fl((E-need)/2);S.land=r;S.ext=E;S.off=sh;S.objs=S.objs.filter(o=>o.t!=='dig'||(o.x<18+need&&o.y<16+need));shiftAll(sh)}
 function landFix(){if(S.m8)return;S.m8=1;const r=S.land||0;let mn=1e9,mxx=0,mxy=0;for(const o of S.objs){if(o.t==='dig')continue;const b=B[o.t];mn=Math.min(mn,o.x,o.y);mxx=Math.max(mxx,o.x+(b.w||1));mxy=Math.max(mxy,o.y+(b.h||1))}if(mn>1e8)mn=0;
   const d=Math.max(2*r-(S.off||0),-mn);shiftAll(d);S.off=(S.off||0)+d;const E=Math.max(4*r,mxx+d-18,mxy+d-16,0),W=18+E,H=16+E,n0=S.paths.length,inb2=(x,y)=>x>=0&&y>=0&&x<W&&y<H;S.ext=E;
   S.paths=S.paths.filter(k=>{const[x,y]=k.split(',').map(Number);return inb2(x,y)});S.coins+=(n0-S.paths.length)*2;S.objs=S.objs.filter(o=>o.t!=='dig'||inb2(o.x,o.y))}
-function applyLand(){landMig();landFix();const n=S.ext||0,off=S.off||0;WATER.clear();for(const[x,y]of BASEW)WATER.add((x+off)+','+(y+off));MW=18+n;MH=16+n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+110;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
+function landBack(){if(S.m9)return;S.m9=1;let r=0;while(r<60){const q=landReq(r+1);if(pop()>=q.pop&&(!q.has||has(q.has)))r++;else break}if((S.land||0)<=r)return;S.land=r;S.m8=0;landFix()}
+function applyLand(){landMig();landFix();landBack();const n=S.ext||0,off=S.off||0;WATER.clear();for(const[x,y]of BASEW)WATER.add((x+off)+','+(y+off));MW=18+n;MH=16+n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+110;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
 function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u0,v0]=Mp((ca+cb)/2,(cb-ca)/2),u=u0+2,v=v0+2;S.land=landN()+1;S.off=(S.off||0)+2;S.ext=(S.ext||0)+4;shiftAll(2);applyLand();clearGround();reindex();walkers=[];syncWalkers();for(let i=0;i<3;i++)[()=>addDig(0,0,MW,1),()=>addDig(0,MH-1,MW,MH),()=>addDig(0,0,1,MH),()=>addDig(MW-1,0,MW,MH)][rand(4)]();resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
 function setTrig(){const r=ANG*Math.PI/180;RC=Math.cos(r);RS=Math.sin(r);TH=r}
 const Vp=(u,v)=>{const du=u-CU,dv=v-CV;return[CC+du*RC-dv*RS,CC+du*RS+dv*RC]},Mp=(a,b)=>{const da=a-CC,db=b-CC;return[CU+da*RC+db*RS,CV-da*RS+db*RC]};
@@ -1670,7 +1671,7 @@ setInterval(()=>{const t=now();let ch=false;
   {const nk=nightK()>.5;if(wasNight&&!nk)for(const w of walkers)if(w.ni!=null){const h=homeOf(w.ni);if(h){const[x,y]=spot(h);w.x=w.tx=x;w.y=w.ty=y;w.wait=Math.random()*3}}wasNight=nk}
   if((S.digAt!=null||S.ch>1)&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
   for(const o of S.objs){const fq=B[o.t].fruit;if(fq&&!o.e){o.e=t+ripe(fq);ch=true}}
-  if(landReady()&&!celeb.length&&!sheet&&!placing&&!edit){let k=0;while(landReady()&&k++<12)growLand();cele({land:1});blip(SND.lvl);ch=true}
+  if(landReady()&&!celeb.length&&!sheet&&!placing&&!edit){growLand();cele({land:1});blip(SND.lvl);ch=true}
   {const c=CH[S.ch];if(!S.end&&c&&c.work&&S.lv>=c.lv&&!(S.wA||{})[c.work]&&!celeb.length&&!sheet&&!placing&&!edit){S.wA=S.wA||{};S.wA[c.work]=1;cele({workNew:c.work});blip(SND.lvl);ch=true}}
   if(opusWait()&&!S.opusA&&!celeb.length&&!sheet&&!placing&&!edit){S.opusA=1;cele({opusNew:1});blip(SND.lvl);confetti();ch=true}
   if(seasonNow()!==SEASON){SEASON=seasonNow();LEAF=LEAFS[SEASON];buildSprites();reindex();toast(SEAT[SEASON])}
