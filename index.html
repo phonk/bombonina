@@ -160,7 +160,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.43</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.44</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -966,8 +966,8 @@ SP.bub=vcan(16,18,x=>{x.lineWidth=.9;x.strokeStyle=INK;x.fillStyle='#fff';x.begi
 SP.arrow=vcan(12,13,x=>{x.beginPath();[[4,1],[8,1],[8,6],[11,6],[6,12],[1,6],[4,6]].forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle='#ff4858';x.fill();x.lineWidth=.9;x.strokeStyle=INK;x.stroke()});
 SP.cloud=vcan(40,18,x=>{const B=[[10,11,8,5],[20,8,9,7],[29,11,8,5],[20,12.5,14,4.5]];x.lineWidth=1.8;x.strokeStyle=INK;for(const[a,b,c,d]of B){x.beginPath();x.ellipse(a,b,c,d,0,0,7);x.stroke()}x.fillStyle='#fff';for(const[a,b,c,d]of B){x.beginPath();x.ellipse(a,b,c,d,0,0,7);x.fill()}});
 const SKIN=['#f8d4b0','#ecc090','#c88c5c','#8c5a3c'];
-const GREY='#e4e4ec',PEEP=[['f','long','dress'],['m','short','mou'],['f','bun','dress'],['m','short'],['f','long'],['m','short','beard'],['f','tail'],['m','bald'],['f','bob','dress'],['m','short','glass'],['m','tuft'],['m','tuft'],['f','tail','dress'],['f','long','dress'],['f','bun','dress','glass','grey'],['m','sailor','beard','grey','stripe'],['m','short','beard'],['m','short','glass'],['f','bob'],['m','tuft','mou'],['f','tail'],['f','bun'],['m','bald','beard'],['f','long','glass']],PN=PEEP.length;
-SP.peep=PEEP.map((pp,i)=>{const hair=pp.includes('grey')?GREY:HAIR[[0,1,5,0,2,1,3,0,6,5,2,0,4,5,7,7,1,0,3,5,6,1,0,2][i]],st=pp[1],has=k=>pp.includes(k),shirt=has('stripe')?'#ffffff':SHIRT[(i*3+1)%8],r=[0,1].map(fr=>vcan(12,17,x=>{const leg=(X,L)=>{x.beginPath();x.moveTo(X,11.5);x.lineTo(X,11.5+L);x.lineWidth=2.6;x.strokeStyle=INK;x.stroke();x.lineWidth=1.3;x.strokeStyle=has('dress')?SKIN[i%4]:PANT[i%4];x.stroke()},fs=k=>{x.fillStyle=k;x.fill();x.lineWidth=.8;x.strokeStyle=INK;x.stroke()};
+const GREY='#e4e4ec',PEEP=[['f','long','dress'],['m','short','mou'],['f','bun','dress'],['m','short'],['f','long'],['m','short','beard'],['f','tail'],['m','bald'],['f','bob','dress'],['m','short','glass'],['m','tuft'],['m','tuft'],['f','tail','dress'],['f','long','dress'],['f','bun','dress','glass','grey'],['m','sailor','beard','grey','stripe'],['m','short','beard'],['m','short','glass'],['f','long','dress','lash'],['f','tail','dress','lash'],['f','tail'],['f','bun'],['m','bald','beard'],['f','long','glass']],PN=PEEP.length;
+SP.peep=PEEP.map((pp,i)=>{const hair=pp.includes('grey')?GREY:HAIR[[0,1,5,0,2,1,3,0,6,5,2,0,4,5,7,7,1,0,2,0,6,1,0,2][i]],st=pp[1],has=k=>pp.includes(k),shirt=has('stripe')?'#ffffff':SHIRT[(i*3+1)%8],r=[0,1].map(fr=>vcan(12,17,x=>{const leg=(X,L)=>{x.beginPath();x.moveTo(X,11.5);x.lineTo(X,11.5+L);x.lineWidth=2.6;x.strokeStyle=INK;x.stroke();x.lineWidth=1.3;x.strokeStyle=has('dress')?SKIN[i%4]:PANT[i%4];x.stroke()},fs=k=>{x.fillStyle=k;x.fill();x.lineWidth=.8;x.strokeStyle=INK;x.stroke()};
   if(st==='long'){x.beginPath();x.roundRect(1.5,2.6,5.5,8.4,2.4);fs(hair)}
   leg(4.8,fr?2.2:3.6);leg(7.2,fr?3.6:2.2);x.beginPath();if(has('dress')){x.moveTo(3.8,7.5);x.lineTo(8.2,7.5);x.lineTo(10,13.3);x.lineTo(2,13.3);x.closePath()}else x.roundRect(3,7.5,6,5,2);fs(shirt);if(has('stripe')){x.lineWidth=.7;x.strokeStyle='#3858a8';for(const sy of[9,10.4,11.7]){x.beginPath();x.moveTo(3.5,sy);x.lineTo(8.5,sy);x.stroke()}}
   if(st==='tail'){x.beginPath();x.arc(1.9,6.4,1.7,0,7);fs(hair)}if(st==='bun'){x.beginPath();x.arc(3.6,1.9,1.6,0,7);fs(hair)}
@@ -975,6 +975,7 @@ SP.peep=PEEP.map((pp,i)=>{const hair=pp.includes('grey')?GREY:HAIR[[0,1,5,0,2,1,
   if(has('beard')){x.beginPath();x.arc(6,5,3.7,.5,Math.PI*.8);x.closePath();fs(hair)}
   x.beginPath();if(st==='bald')x.arc(6,5,3.7,Math.PI*.85,Math.PI*1.4);else if(st==='bob'){x.arc(6,5,3.7,Math.PI*.7,0);x.lineTo(8.6,4.2);x.lineTo(4.6,4.6);x.lineTo(4.4,8)}else if(st==='tuft'){x.arc(6,5,3.7,Math.PI,0);x.lineTo(8.6,3.4);x.lineTo(7.4,4.6);x.lineTo(6.2,3.4);x.lineTo(5,4.6);x.lineTo(3.8,3.4)}else x.arc(6,5,3.7,Math.PI,0);x.closePath();fs(st==='sailor'?'#ffffff':hair);if(st==='sailor'){x.beginPath();x.moveTo(2.4,4.6);x.lineTo(9.7,4.6);x.lineWidth=1.3;x.strokeStyle='#3858a8';x.stroke();x.beginPath();x.moveTo(9.2,4.9);x.lineTo(11.2,4.9);x.lineWidth=1;x.strokeStyle=INK;x.stroke()}
   x.fillStyle=INK;x.beginPath();x.arc(6.7,6.2,.55,0,7);x.arc(8.5,6.2,.55,0,7);x.fill();
+  if(has('lash')){x.lineWidth=.45;x.strokeStyle=INK;for(const gx of[6.7,8.5]){x.beginPath();x.moveTo(gx+.4,5.8);x.lineTo(gx+1,5.2);x.stroke()}x.beginPath();x.arc(4.6,7.1,.8,0,7);x.fillStyle='rgba(255,110,140,.55)';x.fill()}
   if(has('glass')){x.lineWidth=.45;x.strokeStyle=INK;for(const gx of[6.7,8.5]){x.beginPath();x.arc(gx,6.2,1.05,0,7);x.stroke()}}
   if(has('mou')){x.beginPath();x.moveTo(6.6,7.7);x.lineTo(9,7.7);x.lineWidth=1.1;x.strokeStyle=hair===GREY?'#b8b8c4':hair;x.stroke()}}));return{r,l:r.map(flipV)}});
 {const ln=(x,a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.lineWidth=1;x.strokeStyle=INK;x.stroke()},bl=(x,a,b,c,d,k,lw=.8)=>{x.beginPath();x.ellipse(a,b,c,d,0,0,7);x.fillStyle=k;x.fill();if(lw){x.lineWidth=lw;x.strokeStyle=INK;x.stroke()}};
@@ -986,7 +987,7 @@ const ic=k=>`<img class="ic" alt="" src="${url(SP.icon[k]||SP.vill[3].d[0])}">`;
 
 /* ================= game data ================= */
 const C={wheat:{n:'Grano',lv:1,t:20,v:2},corn:{n:'Mais',lv:2,t:45,v:4},carrot:{n:'Carote',lv:3,t:90,v:7},cane:{n:'Canna da zucchero',lv:5,t:120,v:9},cotton:{n:'Cotone',lv:7,t:180,v:12},strawberry:{n:'Fragole',lv:4,t:100,v:8}};
-const NAMES=['Gina','Beppe','Rosa','Tino','Lella','Mario','Nora','Pino','Dina','Ugo','Mattia','Ale','Vale','Betta','Nonna Titti','Nonno Tonino','Zio Ale','Antonio'];
+const NAMES=['Gina','Beppe','Rosa','Tino','Lella','Mario','Nora','Pino','Dina','Ugo','Mattia','Ale','Vale','Betta','Nonna Titti','Nonno Tonino','Zio Ale','Antonio','Vicky','Giulia'];
 const FAV=['bread','milk','egg','cookie','cheese','cake','corn','carrot','sugar','candy','pizza','jam','icecream','strawberry','wheat','shirt','cloth'],GIFTS=['pot','birdhouse','gnome','balloons','snowman'];
 const CH=[
   {ni:4,lv:1,it:{bread:3},gift:'pot',c:30,ask:'Lella, la mamma, torna per prima: le basta sentire il profumo del pane.',say:'Eccomi! Qualcuno deve pur tenere d\'occhio questo paese.'},
