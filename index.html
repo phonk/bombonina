@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.72</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.73</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1162,6 +1162,7 @@ function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Mat
   return{items,coins:Math.round(v*(big?3.75:1.25))+3,xp:Math.max(2,Math.round(v/(big?2:4))),who:ni%PN,ni}}
 const chName=c=>c.bell?opus().n:c.work?WKN[c.work][0]:c.all?'Tutti gli altri':c.ni2!=null?NAMES[c.ni]+' e '+NAMES[c.ni2]:NAMES[c.ni],chFaces=c=>c.bell||c.work?[]:c.all?c.all:c.ni2!=null?[c.ni,c.ni2]:[c.ni],face=ni=>`<img alt="" src="${url(SP.peep[ni%PN].r[0])}">`;
 const chItems=()=>{const c=CH[S.ch];return!c?{}:c.bell?Object.fromEntries(Object.entries(opus().it[S.bell||0]||{}).map(([k,n])=>[k,S.helpers?Math.ceil(n/2):n])):c.it||{}};
+const ripe=k=>F[k].t*1000*(.7+Math.random()*.6)/S.speed;
 const cntOk=c=>!c.cnt||Object.entries(c.cnt).every(([k,n])=>count(k)>=n);
 const opusWait=()=>!S.end&&!!CH[S.ch]&&!!CH[S.ch].bell&&S.lv>=CH[S.ch].lv&&!has('belltower');
 function chReady(){const c=CH[S.ch];if(!c||S.end||(S.lv<c.lv&&!(c.bell&&has('belltower'))))return false;if(c.bell&&!has('belltower'))return false;if((c.has&&!has(c.has))||(c.pop&&pop()<c.pop)||!cntOk(c))return false;return Object.entries(chItems()).every(([k,n])=>inv(k)>=n)}
@@ -1416,7 +1417,7 @@ const SH={
     return head('Negozio','I clienti chiedono, tu consegni, loro pagano.')+tabs+(S.ev&&S.ev.k==='market'?`<p class="evb">${ic(S.ev.it)} Oggi c'è il mercato: ${nm(S.ev.it).toLowerCase()} vale il doppio, ancora per <span data-e="${S.ev.until}"></span>.</p>`:'')+`<div class="ords">`+(S.ev&&S.ev.k==='big'?card(S.ev.o,0,1):'')+S.orders.map((o,i)=>!o.items?`<div class="ord wait">Prossimo cliente tra&nbsp;<span data-e="${o.w}"></span></div>`:card(o,i)).join('')+`</div>`},
   back:b=>`<h2>Bentornato!</h2><p>Sei stato via ${b.d}. Intanto in paese:</p><div class="goals">`+b.rows.map(([i,t])=>`<div class="bk">${i}<span>${t}</span></div>`).join('')+`</div><button class="tog go" data-a="close" style="margin-top:12px">Si riparte</button>`,
   barn:()=>{const b=Object.entries(S.inv).filter(([,n])=>n>0);return head('Fienile','Tutto quello che hai da parte.')+(b.length?`<div class="barn">`+b.map(([k,n])=>`<div>${ic(k)}<b>${n}</b>${nm(k)}</div>`).join('')+`</div>`:'<p>Per ora è vuoto. Tocca un campo per seminare.</p>')},
-  build:()=>{const desc=(id,b)=>id==='field'?'qui crescono le piante':id==='path'?'case, servizi e botteghe vanno costruiti accanto':b.k==='home'?`+${b.pop} abitanti, ${b.rent} monete ogni 5 minuti`:b.k==='comm'?`posto per altri ${b.cap} abitanti`:b.k==='fac'?(has(id)?'un altro: più posti e più cose insieme. Fa ':'produce ')+Object.values(G).filter(g=>g.f===id).map(g=>g.n.toLowerCase()).join(', '):b.fruit?'dà '+F[b.fruit].n.toLowerCase()+' da raccogliere, ogni '+fmt(F[b.fruit].t*1000/S.speed):b.pet?(b.pet==='dog'?'un cane':'un gatto')+' che gira lì intorno: toccalo':'solo bellezza';
+  build:()=>{const desc=(id,b)=>id==='field'?'qui crescono le piante':id==='path'?'case, servizi e botteghe vanno costruiti accanto':b.k==='home'?`+${b.pop} abitanti, ${b.rent} monete ogni 5 minuti`:b.k==='comm'?`posto per altri ${b.cap} abitanti`:b.k==='fac'?(has(id)?'un altro: più posti e più cose insieme. Fa ':'produce ')+Object.values(G).filter(g=>g.f===id).map(g=>g.n.toLowerCase()).join(', '):b.fruit?'dà '+F[b.fruit].n.toLowerCase()+' da raccogliere, ogni '+fmt(F[b.fruit].t*1000/S.speed)+' circa':b.pet?(b.pet==='dog'?'un cane':'un gatto')+' che gira lì intorno: toccalo':'solo bellezza';
     const inTab=(b,id)=>id==='path'?btab==='comm':b.fruit?btab==='farm':btab==='farm'?(b.k==='land'||b.k==='fac'):b.k===btab,list=Object.entries(B).filter(([id,b])=>inTab(b,id)).sort((p,q)=>p[1].lv-q[1].lv);
     return head('Costruisci','Scegli, poi tocca la mappa.')+`<button class="tog" data-a="edit" style="margin:0 0 10px">Sposta o togli quello che c'è già</button><div class="tabs">`+[['home','Case'],['farm','Fattoria'],['comm','Servizi'],['decor','Arredo']].map(([k,n])=>`<button class="${btab===k?'on':''}" data-a="btab" data-x="${k}">${n}</button>`).join('')+`</div><div class="list">`+
       list.map(([id,b])=>{const r=canBuild(id);return`<button data-a="pick" data-x="${id}" ${r?'disabled':''}>${thumb(id)}<span><b>${b.n}</b>${(b.k==='fac'||b.k==='comm')&&has(id)?' <small>· ne hai '+count(id)+'</small>':''}<br><small>${desc(id,b)}</small></span><em>${r||(cost(id)?ic('coin')+' '+cost(id):'gratis')}</em></button>`}).join('')+`</div>`},
@@ -1501,7 +1502,7 @@ function act(o){const b=B[o.t];bump.set(o,performance.now());
   else if(o.t==='shop'){sheet={k:'orders'};blip(SND.tap)}
   else if(o.t==='barn'){sheet={k:'barn'};blip(SND.tap)}
   else if(b.k==='home'){const a=pending();if(a<1){toast(b.n+', '+b.pop+' abitanti. Prossimo affitto tra '+fmt(rentLeft()));return}S.coins+=a;S.rentAt=rcyc()>=12?now():now()-(((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;S.objs.filter(h=>B[h.t].k==='home').forEach(h=>pop_('coin',h));popT('+'+a,o);blip(SND.coin);toast('+'+a+' monete di affitto')}
-  else if(b.fruit){const fr=F[b.fruit];if(o.e&&now()>=o.e){let n=0;for(const q of S.objs){const k=B[q.t].fruit;if(k===b.fruit&&q.e&&now()>=q.e){S.inv[k]=inv(k)+2;pop_(k,q,2);q.e=now()+F[k].t*1000/S.speed;n++}}addXp(n);blip(SND.pick)}else{toast(b.n+': '+fr.n.toLowerCase()+' tra '+fmt((o.e||now()+fr.t*1000)-now()));return}}
+  else if(b.fruit){const fr=F[b.fruit];if(o.e&&now()>=o.e){let n=0;for(const q of S.objs){const k=B[q.t].fruit;if(k===b.fruit&&q.e&&now()>=q.e){S.inv[k]=inv(k)+2;pop_(k,q,2);q.e=now()+ripe(k);n++}}addXp(n);blip(SND.pick)}else{toast(b.n+': '+fr.n.toLowerCase()+' tra '+fmt((o.e||now()+fr.t*1000)-now()));return}}
   else{if(b.n)toast(b.k==='comm'?b.n+': fa posto a '+b.cap+' abitanti':b.k==='mon'?opus().n:b.k==='decor'?b.n+'. Per spostarlo o toglierlo: Costruisci, poi Sposta':b.n);blip(SND.tap);return}
   save();ui()}
 function pickObj(wx,wy,all){const L=S.objs.filter(o=>all||B[o.t].k!=='decor').map(o=>({o,r:rect(o)})).sort((p,q)=>q.r.k-p.r.k);for(const e of L)if(hit(e.r.s,wx-e.r.px,wy-e.r.py))return e.o;return null}
@@ -1583,7 +1584,7 @@ setInterval(()=>{const t=now();let ch=false;
   if(evTick(t))ch=true;
   {const nk=nightK()>.5;if(wasNight&&!nk)for(const w of walkers)if(w.ni!=null){const h=homeOf(w.ni);if(h){const[x,y]=spot(h);w.x=w.tx=x;w.y=w.ty=y;w.wait=Math.random()*3}}wasNight=nk}
   if((S.lv>=3||S.digAt!=null)&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
-  for(const o of S.objs){const fq=B[o.t].fruit;if(fq&&!o.e){o.e=t+F[fq].t*1000/S.speed;ch=true}}
+  for(const o of S.objs){const fq=B[o.t].fruit;if(fq&&!o.e){o.e=t+ripe(fq);ch=true}}
   if(landReady()&&!celeb.length&&!sheet&&!placing&&!edit){growLand();cele({land:1});blip(SND.lvl);ch=true}
   {const c=CH[S.ch];if(!S.end&&c&&c.work&&S.lv>=c.lv&&!(S.wA||{})[c.work]&&!celeb.length&&!sheet&&!placing&&!edit){S.wA=S.wA||{};S.wA[c.work]=1;cele({workNew:c.work});blip(SND.lvl);ch=true}}
   if(opusWait()&&!S.opusA&&!celeb.length&&!sheet&&!placing&&!edit){S.opusA=1;cele({opusNew:1});blip(SND.lvl);confetti();ch=true}
