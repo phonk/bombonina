@@ -143,7 +143,7 @@ footer a{color:#9aa0d0}
 <li><b>Eventi.</b> Ogni tanto succede qualcosa, e in alto compare un'etichetta col tempo che resta. Con la pioggia i campi crescono in metà tempo. Al mercato un prodotto vale il doppio. L'ordine speciale è grosso, paga il triplo e scade.</li>
 <li><b>Giorno e notte.</b> Il sole tramonta ogni pochi minuti: si accendono le finestre e i lampioni, e gli abitanti vanno a dormire. Cambiano anche le stagioni, con i loro colori: d'inverno nevica.</li>
 <li><b>Da un dispositivo all'altro.</b> Se giochi dentro Claude con il tuo account, la partita ti segue da sola: la ritrovi su ogni dispositivo dove apri Bombonina con lo stesso account. Sul sito, in Partita c'è «Salvataggio online»: il gioco ti dà un codice del paese, lo scrivi una volta sull'altro dispositivo e da lì si allineano da soli. In alternativa c'è «Crea il link»: lo apri sull'altro dispositivo e la partita arriva lì. Resta anche il codice da copiare e incollare.</li>
-<li><b>Strade.</b> Le strade servono per costruire: case, servizi e botteghe si possono mettere solo accanto a una strada. Campi e decorazioni vanno dove vuoi. Una strada costa 2 monete a casella: la trovi in Costruisci, Servizi. Quello che hai già costruito lontano dalle strade resta e funziona.</li>
+<li><b>Strade.</b> Le strade servono per costruire: case, servizi e botteghe si possono mettere solo accanto a una strada. Campi, decorazioni, pozzo, fontana, stalla e pollaio vanno dove vuoi. Una strada costa 2 monete a casella: la trovi in Costruisci, Servizi. Quello che hai già costruito lontano dalle strade resta e funziona.</li>
 <li><b>Servizi nuovi.</b> Dal livello 10 al 35 arrivano dieci servizi nuovi, sempre più grandi: biblioteca, piscina, teatro, stadio, ospedale, museo, stazione, luna park, università, castello.</li>
 <li><b>Doppioni.</b> I servizi li puoi costruire più volte: un secondo pozzo o una seconda scuola fanno altro posto, così il paese non resta mai bloccato. Anche le botteghe: con la piazza del mercato (livello 14, nella Storia) ne puoi avere due per tipo, con il municipio (livello 18) tre. Lavorano insieme e fanno più cose nello stesso tempo. Ogni doppione costa più del precedente.</li>
 <li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e una figurina.</li>
@@ -161,7 +161,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.48</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.49</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1173,7 +1173,7 @@ function drawGround(f,cx,cy){const q=Math.min(4,Math.max(1,Math.ceil(RR-.01))),t
 const clearGround=()=>{gcache.clear();gbytes=0};
 const inb=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH,free=(x,y)=>inb(x,y)&&!OCC[x+','+y]&&!WATER.has(x+','+y);
 function room(id,x,y,ig,igp){const b=B[id];for(let i=0;i<(b.w||1);i++)for(let j=0;j<(b.h||1);j++){const X=x+i,Y=y+j,k=X+','+Y;if(!inb(X,Y)||WATER.has(k)||(OCC[k]&&OCC[k]!==ig)||(PATH.has(k)&&k!==igp))return false}return true}
-const needRoad=id=>{const k=B[id].k;return k==='home'||k==='comm'||k==='fac'};
+const NOROAD=new Set(['well','park','cows','coop']),needRoad=id=>{const b=B[id],k=b.k;return!NOROAD.has(id)&&(k==='home'||k==='comm'||k==='fac'||!!b.work)};
 function nearRoad(id,x,y){const b=B[id],w=b.w||1,h=b.h||1;for(let i=0;i<w;i++)if(PATH.has((x+i)+','+(y-1))||PATH.has((x+i)+','+(y+h)))return true;for(let j=0;j<h;j++)if(PATH.has((x-1)+','+(y+j))||PATH.has((x+w)+','+(y+j)))return true;return false}
 function fits(id,x,y,ig,igp){return room(id,x,y,ig,igp)&&(!needRoad(id)||nearRoad(id,x,y))}
 const whyNot=()=>{const p=placing;return room(p.id,p.x,p.y,p.mv,p.mp)?'Qui serve una strada accanto':'Qui non c\'è spazio'};
