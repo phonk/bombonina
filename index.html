@@ -130,7 +130,7 @@ footer a{color:#9aa0d0}
 <li><i data-ic="zz"></i> la bottega è ferma, dalle qualcosa da fare.</li>
 <li><i data-ic="excl"></i> sul negozio: c'è un ordine che puoi già consegnare.</li>
 <li><i data-ic="heart"></i> tocca un abitante e ti saluta.</li>
-<li><b>Alberi da frutto.</b> Melo, ciliegio e arancio sono in Costruisci, Arredo. Quando sopra l'albero compare il frutto, toccalo: finisce nel fienile e i clienti lo ordinano come il resto.</li>
+<li><b>Alberi da frutto.</b> Melo, ciliegio e arancio sono in Costruisci, Fattoria. Quando sopra l'albero compare il frutto, toccalo: finisce nel fienile e i clienti lo ordinano come il resto.</li>
 <li><b>Animali.</b> La cuccia porta un cane e la cesta un gatto. Girano lì intorno: toccali.</li>
 <li>Non ricordi cos'è un edificio? Toccalo: in basso compare il nome e a cosa serve.</li>
 </ul>
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.69</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.70</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1417,7 +1417,7 @@ const SH={
   back:b=>`<h2>Bentornato!</h2><p>Sei stato via ${b.d}. Intanto in paese:</p><div class="goals">`+b.rows.map(([i,t])=>`<div class="bk">${i}<span>${t}</span></div>`).join('')+`</div><button class="tog go" data-a="close" style="margin-top:12px">Si riparte</button>`,
   barn:()=>{const b=Object.entries(S.inv).filter(([,n])=>n>0);return head('Fienile','Tutto quello che hai da parte.')+(b.length?`<div class="barn">`+b.map(([k,n])=>`<div>${ic(k)}<b>${n}</b>${nm(k)}</div>`).join('')+`</div>`:'<p>Per ora è vuoto. Tocca un campo per seminare.</p>')},
   build:()=>{const desc=(id,b)=>id==='field'?'qui crescono le piante':id==='path'?'case, servizi e botteghe vanno costruiti accanto':b.k==='home'?`+${b.pop} abitanti, ${b.rent} monete ogni 5 minuti`:b.k==='comm'?`posto per altri ${b.cap} abitanti`:b.k==='fac'?(has(id)?'un altro: più posti e più cose insieme. Fa ':'produce ')+Object.values(G).filter(g=>g.f===id).map(g=>g.n.toLowerCase()).join(', '):b.fruit?'dà '+F[b.fruit].n.toLowerCase()+' da raccogliere, ogni '+fmt(F[b.fruit].t*1000/S.speed):b.pet?(b.pet==='dog'?'un cane':'un gatto')+' che gira lì intorno: toccalo':'solo bellezza';
-    const inTab=(b,id)=>id==='path'?btab==='comm':btab==='farm'?(b.k==='land'||b.k==='fac'):b.k===btab,list=Object.entries(B).filter(([id,b])=>inTab(b,id)).sort((p,q)=>p[1].lv-q[1].lv);
+    const inTab=(b,id)=>id==='path'?btab==='comm':b.fruit?btab==='farm':btab==='farm'?(b.k==='land'||b.k==='fac'):b.k===btab,list=Object.entries(B).filter(([id,b])=>inTab(b,id)).sort((p,q)=>p[1].lv-q[1].lv);
     return head('Costruisci','Scegli, poi tocca la mappa.')+`<button class="tog" data-a="edit" style="margin:0 0 10px">Sposta o togli quello che c'è già</button><div class="tabs">`+[['home','Case'],['farm','Fattoria'],['comm','Servizi'],['decor','Arredo']].map(([k,n])=>`<button class="${btab===k?'on':''}" data-a="btab" data-x="${k}">${n}</button>`).join('')+`</div><div class="list">`+
       list.map(([id,b])=>{const r=canBuild(id);return`<button data-a="pick" data-x="${id}" ${r?'disabled':''}>${thumb(id)}<span><b>${b.n}</b>${(b.k==='fac'||b.k==='comm')&&has(id)?' <small>· ne hai '+count(id)+'</small>':''}<br><small>${desc(id,b)}</small></span><em>${r||(cost(id)?ic('coin')+' '+cost(id):'gratis')}</em></button>`}).join('')+`</div>`},
   save:()=>{const hm=clT?' Ultimo invio alle '+new Date(clT).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'.':'',
