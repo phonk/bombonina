@@ -69,7 +69,7 @@ canvas{display:block;max-width:none;flex:none;touch-action:none;cursor:pointer}
 @media(max-width:560px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bar{max-width:760px}
 .bar button{padding:6px 4px}@media(max-width:480px){.bar button{font-size:16px}}
-.badge{background:var(--ink);color:#fff;border-radius:999px;padding:0 7px;font-size:15px}.badge[hidden]{display:none}
+.badge{background:var(--ink);color:#fff;border-radius:999px;padding:0 7px;font-size:15px}.badge[hidden]{display:none}.badge.hot{background:var(--pink);color:var(--ink);font-weight:800}
 footer{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:10px 12px 26px;max-width:600px;margin:0 auto;color:#9aa0d0;font-size:15px}
 footer div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #opts{gap:8px 14px}#opts div{flex-wrap:nowrap}
@@ -160,7 +160,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.40</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.41</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1080,6 +1080,7 @@ const TIER=i=>i<7?0:i<14?1:2,TCOL=[['#e89a5c','#b86c34','Coppa di bronzo'],['#d6
 const cup=(tier,size,won=true)=>{const[m,d]=won?TCOL[tier]:[['#f4dcc6','#e6c4a6'],['#eceff6','#d8dde8'],['#fcefb8','#f0dc90']][tier],k=won?'#2b2440':'#b4ac98';return`<svg class="${size>60?'trophy':'cupS'}" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><g stroke="${k}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 12H6c0 12 4 18 12 19" fill="none"/><path d="M50 12h8c0 12-4 18-12 19" fill="none"/><path d="M14 8h36v14c0 12-8 20-18 20S14 34 14 22z" fill="${m}"/><path d="M28 42h8v8h-8z" fill="${d}"/><path d="M20 50h24v8H20z" fill="${m}"/></g>${won?`<path d="M21 13v10c0 6 3 11 7 13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><path d="M32 15l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#fff" stroke="#2b2440" stroke-width="1.6" stroke-linejoin="round"/>`:''}</svg>`};
 const starBig=n=>`<svg class="trophy" viewBox="0 0 64 64" width="132" height="132" aria-hidden="true"><path d="M32 4l8.2 17.2 18.8 2.5-13.8 13 3.5 18.7L32 46.3 15.3 55.4l3.5-18.7L5 23.7l18.8-2.5z" fill="#ffc820" stroke="#2b2440" stroke-width="3" stroke-linejoin="round"/><path d="M32 10l6 12.8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><text x="32" y="41" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2440" font-family="Fredoka,system-ui,sans-serif">${n}</text></svg>`;
 function renderCeleb(){const el=$('celeb'),c=celeb[0];if(!c){el.className='celeb';el.innerHTML='';return}
+  if(c.opusNew){el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div><div style="position:relative;height:176px"><img alt="" src="${url(SP.opus[S.opus||0][4])}" style="height:176px;width:auto"></div><h2>${opus().n}</h2><p>Sono tornati tutti. Adesso Bombonina può costruire la sua grande opera: <b>${opus().art}</b>.</p><div class="perk"><b>Si costruisce in 4 pezzi</b><br>È enorme: le serve un quadrato libero di 4 caselle per 4. I pezzi li trovi in Obiettivi, Storia.</div><button class="go tog" data-a="opgo">Scegli dove costruirla</button><button class="tog" data-a="cnext" style="margin-top:8px">Più tardi</button></div>`;return}
   if(c.helpers){el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div><div class="faces many"><img alt="" src="${url(SP.boat)}" style="height:56px">${[0,1,2,3,4,5,6,7].map(face).join('')}</div><h2>Arriva una barca piena di gente!</h2><p>Hanno saputo che a Bombonina si costruisce ${opus().art}, e sono venuti ad aiutare.</p><div class="perk"><b>Tante mani in più</b><br>Per i pezzi che mancano adesso serve la metà.</div><button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`;return}
   if(c.ch!=null||c.end){const k=c.end?null:CH[c.ch],fs=c.end?[4,17,14,15,10,13,12,11,16,0,1,2,3,5,6,7,8,9]:chFaces(k);el.className='celeb on';
     el.innerHTML=`<div class="ccard"><div class="rays"></div><div class="faces ${fs.length>2?'many':''}">${fs.map(face).join('')}</div>`+(c.end?`<h2>${opus().end}</h2><p>Hai riportato a casa <b>tutti gli abitanti di Bombonina, e anche qualcuno in più</b>: adesso in paese vivono ${pop()} persone.</p><p><b>Complimenti, davvero!</b> Dal primo forno fino a costruire ${opus().art}: l'hai fatto tu, un pezzo alla volta. Che bravura!</p><p>La storia finisce qui. Il paese resta tuo: continua quanto vuoi, oppure ricomincia da capo. La grande opera sarà un'altra.</p><div class="prize">${ic('coin')}<b>+2000</b></div>`:
@@ -1097,6 +1098,7 @@ function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Mat
   return{items,coins:Math.round(v*(big?3.75:1.25))+3,xp:Math.max(2,Math.round(v/(big?2:4))),who:ni%PN,ni}}
 const chName=c=>c.bell?opus().n:c.all?'Tutti gli altri':c.ni2!=null?NAMES[c.ni]+' e '+NAMES[c.ni2]:NAMES[c.ni],chFaces=c=>c.bell?[]:c.all?c.all:c.ni2!=null?[c.ni,c.ni2]:[c.ni],face=ni=>`<img alt="" src="${url(SP.peep[ni%PN].r[0])}">`;
 const chItems=()=>{const c=CH[S.ch];return!c?{}:c.bell?Object.fromEntries(Object.entries(opus().it[S.bell||0]||{}).map(([k,n])=>[k,S.helpers?Math.ceil(n/2):n])):c.it||{}};
+const opusWait=()=>!S.end&&!!CH[S.ch]&&!!CH[S.ch].bell&&S.lv>=CH[S.ch].lv&&!has('belltower');
 function chReady(){const c=CH[S.ch];if(!c||S.end||S.lv<c.lv)return false;if(c.bell&&!has('belltower'))return false;if((c.has&&!has(c.has))||(c.pop&&pop()<c.pop))return false;return Object.entries(chItems()).every(([k,n])=>inv(k)>=n)}
 function chPrize(c,quiet){S.coins+=c.c||0;if(c.gift){S.gf=S.gf||{};S.gf[c.gift]=1}if(c.boat)S.boatRich=1;if(c.dig){S.digAt=0;if(!quiet)for(let i=0;i<2;i++)addDig(0,0,MW,MH)}if(c.stk&&!quiet)for(let i=0;i<c.stk;i++)giveStk()}
 function chGo(){if(!chReady())return false;const c=CH[S.ch];Object.entries(chItems()).forEach(([k,n])=>S.inv[k]-=n);blip(SND.lvl);confetti();
@@ -1290,7 +1292,7 @@ const pop_=(k,o,n=1)=>{const r=rect(o);for(let i=0;i<n;i++)floats.push({img:SP.i
 function renderHud(){
   $('hud').innerHTML=`<div>${ic('coin')}${S.coins}</div><div class="lvp" data-a="lvl" role="button" aria-label="Livelli e premi">${ic('star')}Liv ${S.lv}<span class="xp"><i style="width:${S.xp/need(S.lv)*100}%"></i></span></div><div class="${pop()+6>cap()?'full':''}">${ic('face')}${pop()}/${cap()}</div>${S.ev?`<div class="evp" data-a="evinfo" role="button" aria-label="Evento in corso">${ic(S.ev.k==='rain'?'rain':S.ev.k==='market'?S.ev.it:'gift')}<span data-e="${S.ev.until}"></span></div>`:''}`;live();
   const n=nDel(),ob=$('ob');ob.hidden=!n;ob.textContent=n;
-  const ok=placing&&placing.x!=null&&fitsP(),mvg=placing&&(placing.mv||placing.mp);$('gbd').textContent=(S.done||[]).length+'/'+GOALS.length;
+  const ok=placing&&placing.x!=null&&fitsP(),mvg=placing&&(placing.mv||placing.mp);{const ow=opusWait(),g=$('gbd');g.textContent=ow?'!':(S.done||[]).length+'/'+GOALS.length;g.classList.toggle('hot',ow)}
   $('banner').innerHTML=placing?`<div class="banner"><span>${mvg?(ok?'Tocca il posto nuovo, poi Metti':placing.x==null?'Tocca il posto nuovo':whyNot()):placing.x==null?'Tocca dove va: '+B[placing.id].n.toLowerCase()+(needRoad(placing.id)?', accanto a una strada':''):ok?'Qui?':whyNot()}</span><span><button class="go" data-a="place" ${ok?'':'disabled'}>Metti</button>${mvg&&(placing.mp||B[placing.id].k==='decor')?' <button data-a="remove">Togli</button>':''} <button data-a="cancel">${mvg?'Annulla':'Fine'}</button></span></div>`:sel&&sel.size?`<div class="banner"><span>${S.lv<2?'Scegli il seme per questo campo. Dal livello 2 ne semini più d\'uno insieme.':(sel.size===1?'1 campo scelto':sel.size+' campi scelti')+'. Tocca altri campi vuoti, poi scegli il seme.'}</span><span class="seedrow">${Object.entries(C).filter(([,c])=>c.lv<=S.lv).map(([k,c])=>`<button class="go" data-a="sowsel" data-x="${k}" aria-label="${c.n}">${ic(k)}<small>${fmt(c.t*1000/S.speed)}</small></button>`).join('')}${S.lv>=3?`<button data-a="selall" class="${allSel()?'on':''}" aria-pressed="${allSel()}">Tutti</button>`:''}<button data-a="selnone">Annulla</button></span></div>`:edit?`<div class="banner"><span>Tocca una cosa da spostare</span><span><button data-a="done">Fine</button></span></div>`:'';
   $('opts').innerHTML='<div>ritmo'+[1,2,5].map(s=>`<button class="chip ${S.speed===s?'on':''}" data-a="speed" data-x="${s}">${s}×</button>`).join('')+`</div><div><button class="chip" data-a="music">musica ${music?'sì':'no'}</button><button class="chip" data-a="mute">suoni ${mute?'no':'sì'}</button></div><div><button class="chip" data-a="help">aiuto ${S.help!==false?'sì':'no'}</button><button class="chip" data-a="open" data-x="save">partita</button></div>`}
 const head=(t,sub)=>`<h2>${t}<button data-a="close">Chiudi</button></h2>${sub?`<p>${sub}</p>`:''}`;
@@ -1447,9 +1449,9 @@ const A={
     pop_('coin',S.objs.find(o=>o.t==='shop'),3);popT('+'+o.coins,S.objs.find(o=>o.t==='shop'));blip(SND.coin);befriend(o.ni,3)},
   otab:x=>{otab=x},evinfo:()=>{if(!S.ev)return false;if(S.ev.k==='rain'){toast('Piove: i campi crescono in metà tempo.');return false}otab='ord';sheet={k:'orders'};placing=null;edit=false;sel=null},
   skip:i=>{S.orders[i]={w:now()+12000/S.speed}},
-  open:k=>{sheet={k};placing=null;edit=false;sel=null;blip(SND.tap)},
+  open:k=>{if(k==='goals'&&opusWait())gtab='st';sheet={k};placing=null;edit=false;sel=null;blip(SND.tap)},
   sowsel:k=>{if(!sel)return false;if(S.lv>=3)S.allN=allSel()?Math.min(3,(S.allN||0)+1):0;for(const o of sel)if(!o.c)plant(o,k);sel=null;blip(SND.plant)},selall:()=>{if(S.lv<3)return false;if(allSel()){sel=lastF&&!lastF.c&&S.objs.includes(lastF)?new Set([lastF]):null;return}sel=new Set(emptyF());if(!sel.size)sel=null},selnone:()=>{sel=null},close:()=>{sheet=null},
-  chgo:()=>chGo(),
+  chgo:()=>chGo(),opgo:()=>{celeb.shift();renderCeleb();gtab='st';if(canBuild('belltower')){sheet={k:'goals'};return}placing={id:'belltower',x:null,y:null};sheet=null;sel=null;blip(SND.tap)},
   pick:id=>{if(canBuild(id))return false;placing={id,x:null,y:null};sheet=null;sel=null;blip(SND.tap)},
   cancel:()=>{placing=null},
   expcopy:()=>{const t=$('expt');t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Codice copiato'),()=>toast('Seleziona il codice e copialo a mano'))}catch(e){toast('Seleziona il codice e copialo a mano')}return false},
@@ -1505,6 +1507,7 @@ setInterval(()=>{const t=now();let ch=false;
   if(evTick(t))ch=true;
   {const nk=nightK()>.5;if(wasNight&&!nk)for(const w of walkers)if(w.ni!=null){const h=homeOf(w.ni);if(h){const[x,y]=spot(h);w.x=w.tx=x;w.y=w.ty=y;w.wait=Math.random()*3}}wasNight=nk}
   if((S.lv>=3||S.digAt!=null)&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
+  if(opusWait()&&!S.opusA&&!celeb.length&&!sheet&&!placing&&!edit){S.opusA=1;cele({opusNew:1});blip(SND.lvl);confetti();ch=true}
   if(seasonNow()!==SEASON){SEASON=seasonNow();LEAF=LEAFS[SEASON];buildSprites();reindex();toast(SEAT[SEASON])}
   if(checkGoals())ch=true;
   if(ch){save();renderHud();if(sheet&&sheet.k!=='seed')renderSheet()}renderGuide();live();cloudPush()},500);
