@@ -130,6 +130,7 @@ footer a{color:#9aa0d0}
 <li><i data-ic="zz"></i> la bottega è ferma, dalle qualcosa da fare.</li>
 <li><i data-ic="excl"></i> sul negozio: c'è un ordine che puoi già consegnare.</li>
 <li><i data-ic="heart"></i> tocca un abitante e ti saluta.</li>
+<li>Non ricordi cos'è un edificio? Toccalo: in basso compare il nome e a cosa serve.</li>
 </ul>
 <h3>La storia</h3>
 <ul>
@@ -161,7 +162,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.51</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.52</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1440,8 +1441,8 @@ function act(o){const b=B[o.t];bump.set(o,performance.now());
   else if(b.k==='fac'){sheet={k:'fac',x:o.t};blip(SND.tap)}
   else if(o.t==='shop'){sheet={k:'orders'};blip(SND.tap)}
   else if(o.t==='barn'){sheet={k:'barn'};blip(SND.tap)}
-  else if(b.k==='home'){const a=pending();if(a<1){toast('Prossimo affitto tra '+fmt(rentLeft()));return}S.coins+=a;S.rentAt=rcyc()>=12?now():now()-(((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;S.objs.filter(h=>B[h.t].k==='home').forEach(h=>pop_('coin',h));popT('+'+a,o);blip(SND.coin);toast('+'+a+' monete di affitto')}
-  else return;
+  else if(b.k==='home'){const a=pending();if(a<1){toast(b.n+', '+b.pop+' abitanti. Prossimo affitto tra '+fmt(rentLeft()));return}S.coins+=a;S.rentAt=rcyc()>=12?now():now()-(((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;S.objs.filter(h=>B[h.t].k==='home').forEach(h=>pop_('coin',h));popT('+'+a,o);blip(SND.coin);toast('+'+a+' monete di affitto')}
+  else{if(b.n)toast(b.k==='comm'?b.n+': fa posto a '+b.cap+' abitanti':b.k==='mon'?opus().n:b.n);blip(SND.tap);return}
   save();ui()}
 function pickObj(wx,wy,all){const L=S.objs.filter(o=>all||B[o.t].k!=='decor').map(o=>({o,r:rect(o)})).sort((p,q)=>q.r.k-p.r.k);for(const e of L)if(hit(e.r.s,wx-e.r.px,wy-e.r.py))return e.o;return null}
 function tap(wx,wy){const a=(wx-OX)/16,b=(wy-OY)/8,[mu,mv]=Mp((a+b)/2,(b-a)/2),tx=fl(mu),ty=fl(mv);
