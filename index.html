@@ -160,7 +160,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.35</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.36</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -964,10 +964,17 @@ SP.bub=vcan(16,18,x=>{x.lineWidth=.9;x.strokeStyle=INK;x.fillStyle='#fff';x.begi
 SP.arrow=vcan(12,13,x=>{x.beginPath();[[4,1],[8,1],[8,6],[11,6],[6,12],[1,6],[4,6]].forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle='#ff4858';x.fill();x.lineWidth=.9;x.strokeStyle=INK;x.stroke()});
 SP.cloud=vcan(40,18,x=>{const B=[[10,11,8,5],[20,8,9,7],[29,11,8,5],[20,12.5,14,4.5]];x.lineWidth=1.8;x.strokeStyle=INK;for(const[a,b,c,d]of B){x.beginPath();x.ellipse(a,b,c,d,0,0,7);x.stroke()}x.fillStyle='#fff';for(const[a,b,c,d]of B){x.beginPath();x.ellipse(a,b,c,d,0,0,7);x.fill()}});
 const SKIN=['#f8d4b0','#ecc090','#c88c5c','#8c5a3c'];
-SP.peep=HAIR.map((hair,i)=>{const r=[0,1].map(fr=>vcan(12,17,x=>{const leg=(X,L)=>{x.beginPath();x.moveTo(X,11.5);x.lineTo(X,11.5+L);x.lineWidth=2.6;x.strokeStyle=INK;x.stroke();x.lineWidth=1.3;x.strokeStyle=PANT[i%4];x.stroke()};
-  leg(4.8,fr?2.2:3.6);leg(7.2,fr?3.6:2.2);x.lineWidth=.8;x.strokeStyle=INK;x.beginPath();x.roundRect(3,7.5,6,5,2);x.fillStyle=SHIRT[(i*3+1)%8];x.fill();x.stroke();
-  x.beginPath();x.arc(6,5,3.7,0,7);x.fillStyle=SKIN[i%4];x.fill();x.stroke();x.beginPath();x.arc(6,5,3.7,Math.PI,0);x.closePath();x.fillStyle=hair;x.fill();x.stroke();
-  x.fillStyle=INK;x.beginPath();x.arc(6.7,6.2,.55,0,7);x.arc(8.5,6.2,.55,0,7);x.fill()}));return{r,l:r.map(flipV)}});
+const GREY='#e4e4ec',PEEP=[['f','long','dress'],['m','short','mou'],['f','bun','dress'],['m','short'],['f','long'],['m','short','beard'],['f','tail'],['m','bald'],['f','bob','dress'],['m','short','glass'],['m','tuft'],['m','tuft'],['f','tail','dress'],['f','long','dress'],['f','bun','dress','glass','grey'],['m','bald','mou','grey'],['m','short','beard'],['m','short','glass'],['f','bob'],['m','tuft','mou'],['f','tail'],['f','bun'],['m','bald','beard'],['f','long','glass']],PN=PEEP.length;
+SP.peep=PEEP.map((pp,i)=>{const hair=pp.includes('grey')?GREY:HAIR[[0,1,5,0,2,1,3,0,6,5,2,0,4,5,7,7,1,0,3,5,6,1,0,2][i]],st=pp[1],has=k=>pp.includes(k),shirt=SHIRT[(i*3+1)%8],r=[0,1].map(fr=>vcan(12,17,x=>{const leg=(X,L)=>{x.beginPath();x.moveTo(X,11.5);x.lineTo(X,11.5+L);x.lineWidth=2.6;x.strokeStyle=INK;x.stroke();x.lineWidth=1.3;x.strokeStyle=has('dress')?SKIN[i%4]:PANT[i%4];x.stroke()},fs=k=>{x.fillStyle=k;x.fill();x.lineWidth=.8;x.strokeStyle=INK;x.stroke()};
+  if(st==='long'){x.beginPath();x.roundRect(1.5,2.6,5.5,8.4,2.4);fs(hair)}
+  leg(4.8,fr?2.2:3.6);leg(7.2,fr?3.6:2.2);x.beginPath();if(has('dress')){x.moveTo(3.8,7.5);x.lineTo(8.2,7.5);x.lineTo(10,13.3);x.lineTo(2,13.3);x.closePath()}else x.roundRect(3,7.5,6,5,2);fs(shirt);
+  if(st==='tail'){x.beginPath();x.arc(1.9,6.4,1.7,0,7);fs(hair)}if(st==='bun'){x.beginPath();x.arc(3.6,1.9,1.6,0,7);fs(hair)}
+  x.beginPath();x.arc(6,5,3.7,0,7);fs(SKIN[i%4]);
+  if(has('beard')){x.beginPath();x.arc(6,5,3.7,.25,Math.PI*.8);x.closePath();fs(hair)}
+  x.beginPath();if(st==='bald')x.arc(6,5,3.7,Math.PI*.85,Math.PI*1.4);else if(st==='bob'){x.arc(6,5,3.7,Math.PI*.7,0);x.lineTo(8.6,4.2);x.lineTo(4.6,4.6);x.lineTo(4.4,8)}else if(st==='tuft'){x.arc(6,5,3.7,Math.PI,0);x.lineTo(8.6,3.4);x.lineTo(7.4,4.6);x.lineTo(6.2,3.4);x.lineTo(5,4.6);x.lineTo(3.8,3.4)}else x.arc(6,5,3.7,Math.PI,0);x.closePath();fs(hair);
+  x.fillStyle=INK;x.beginPath();x.arc(6.7,6.2,.55,0,7);x.arc(8.5,6.2,.55,0,7);x.fill();
+  if(has('glass')){x.lineWidth=.45;x.strokeStyle=INK;for(const gx of[6.7,8.5]){x.beginPath();x.arc(gx,6.2,1.05,0,7);x.stroke()}}
+  if(has('mou')){x.beginPath();x.moveTo(6.6,7.7);x.lineTo(9,7.7);x.lineWidth=1.1;x.strokeStyle=hair===GREY?'#b8b8c4':hair;x.stroke()}}));return{r,l:r.map(flipV)}});
 {const ln=(x,a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.lineWidth=1;x.strokeStyle=INK;x.stroke()},bl=(x,a,b,c,d,k,lw=.8)=>{x.beginPath();x.ellipse(a,b,c,d,0,0,7);x.fillStyle=k;x.fill();if(lw){x.lineWidth=lw;x.strokeStyle=INK;x.stroke()}};
   const c=vcan(17,13,x=>{for(const X of[4.5,6.5,9.5,11.5])ln(x,X,9,X,11.8);bl(x,8,7,5.6,3.3,'#fff');bl(x,6.5,6.2,1.6,1.2,'#3a3450',0);bl(x,9.8,8,1.3,1,'#3a3450',0);bl(x,13.4,5.4,2.5,2.3,'#fff');bl(x,14.6,6.2,1.2,.9,'#ffb0c0',.4);bl(x,13.2,4.8,.45,.45,INK,0)});
   const h=vcan(10,11,x=>{ln(x,4,8,4,10);ln(x,5.6,8,5.6,10);bl(x,4.6,6.4,2.9,2.5,'#fff');bl(x,6.4,2.2,.9,.9,'#f04858',.4);bl(x,6.2,3.8,1.8,1.7,'#fff');x.beginPath();x.moveTo(7.8,3.6);x.lineTo(9.4,4.1);x.lineTo(7.8,4.6);x.closePath();x.fillStyle='#ff9c28';x.fill();bl(x,6.6,3.5,.4,.4,INK,0)});
@@ -1085,8 +1092,8 @@ const favOf=ni=>FAV[ni%FAV.length],frGet=n=>(S.fr||{})[n]||{h:0,l:0},hcap=f=>Mat
 function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Math.random()-.5),n=big?Math.min(3,p.length):1+rand(Math.min(3,p.length)),items={};let v=0;
   if(!big&&p.includes(fv)&&Math.random()<.55){p.splice(p.indexOf(fv),1);p.unshift(fv)}
   p.slice(0,n).forEach(k=>{const q=(C[k]?2+rand(5):(G[k].v>40?1+rand(2):1+rand(3)))+(big?2:0);items[k]=q;v+=val(k)*q});
-  return{items,coins:Math.round(v*(big?3.75:1.25))+3,xp:Math.max(2,Math.round(v/(big?2:4))),who:ni%8,ni}}
-const chName=c=>c.bell?opus().n:c.all?'Tutti gli altri':c.ni2!=null?NAMES[c.ni]+' e '+NAMES[c.ni2]:NAMES[c.ni],chFaces=c=>c.bell?[]:c.all?c.all:c.ni2!=null?[c.ni,c.ni2]:[c.ni],face=ni=>`<img alt="" src="${url(SP.peep[ni%8].r[0])}">`;
+  return{items,coins:Math.round(v*(big?3.75:1.25))+3,xp:Math.max(2,Math.round(v/(big?2:4))),who:ni%PN,ni}}
+const chName=c=>c.bell?opus().n:c.all?'Tutti gli altri':c.ni2!=null?NAMES[c.ni]+' e '+NAMES[c.ni2]:NAMES[c.ni],chFaces=c=>c.bell?[]:c.all?c.all:c.ni2!=null?[c.ni,c.ni2]:[c.ni],face=ni=>`<img alt="" src="${url(SP.peep[ni%PN].r[0])}">`;
 const chItems=()=>{const c=CH[S.ch];return!c?{}:c.bell?Object.fromEntries(Object.entries(opus().it[S.bell||0]||{}).map(([k,n])=>[k,S.helpers?Math.ceil(n/2):n])):c.it||{}};
 function chReady(){const c=CH[S.ch];if(!c||S.end||S.lv<c.lv)return false;if(c.bell&&!has('belltower'))return false;if((c.has&&!has(c.has))||(c.pop&&pop()<c.pop))return false;return Object.entries(chItems()).every(([k,n])=>inv(k)>=n)}
 function chPrize(c,quiet){S.coins+=c.c||0;if(c.gift){S.gf=S.gf||{};S.gf[c.gift]=1}if(c.boat)S.boatRich=1;if(c.dig){S.digAt=0;if(!quiet)for(let i=0;i<2;i++)addDig(0,0,MW,MH)}if(c.stk&&!quiet)for(let i=0;i<c.stk;i++)giveStk()}
@@ -1106,7 +1113,7 @@ function openCrate(){const dk=dockPt(),c=(10+5*S.lv)*(S.boatRich?3:1);S.boatAt=n
 function addDig(x0,y0,x1,y1){for(let i=0;i<300;i++){const x=x0+rand(x1-x0),y=y0+rand(y1-y0);if(free(x,y)&&!PATH.has(x+','+y)){const o={t:'dig',x,y};S.objs.push(o);OCC[x+','+y]=o;return o}}}
 function digUp(o){S.objs.splice(S.objs.indexOf(o),1);reindex();const[X,Y]=TPc(o.x+.5,o.y+.5);puff(X,Y);blip(SND.pick);if(Math.random()<.6)giveStk();else{const c=15+rand(6)*5+S.lv*3;S.coins+=c;floats.push({txt:'+'+c,x:X,y:Y-8,t:0});toast('Scavando hai trovato '+c+' monete!')}addXp(2)}
 function befriend(ni,n){const name=NAMES[ni%NAMES.length];S.fr=S.fr||{};const f=S.fr[name]||(S.fr[name]={h:0,l:0});f.h+=n;if(f.h<hcap(f))return;f.h=0;f.l++;S.gf=S.gf||{};let g=null;
-  for(let j=0;j<GIFTS.length;j++){const c=GIFTS[(ni+j)%GIFTS.length];if(!S.gf[c]){g=c;break}}const coins=g?0:40+20*f.l;if(g)S.gf[g]=1;S.coins+=coins;cele({fr:name,who:ni%8,gift:g,coins});blip(SND.lvl);confetti()}
+  for(let j=0;j<GIFTS.length;j++){const c=GIFTS[(ni+j)%GIFTS.length];if(!S.gf[c]){g=c;break}}const coins=g?0:40+20*f.l;if(g)S.gf[g]=1;S.coins+=coins;cele({fr:name,who:ni%PN,gift:g,coins});blip(SND.lvl);confetti()}
 const onMkt=o=>!!(S.ev&&S.ev.k==='market'&&o.items&&o.items[S.ev.it]),payOf=o=>o.coins*(onMkt(o)?2:1),EVGAP=()=>(300000+rand(300000))/S.speed;
 function nDel(){return S.orders.filter(canDeliver).length+(S.ev&&S.ev.k==='big'&&canDeliver(S.ev.o)?1:0)}
 function startEv(t){const p=pool(),F=S.objs.some(o=>o.t==='field'&&o.c&&o.e>t),ks=['market'];if(F)ks.push('rain');if(p.length>=2)ks.push('big');const k=ks[rand(ks.length)];
@@ -1184,8 +1191,8 @@ const rect=(o,f=0)=>{const b=B[o.t],w=b.w||1,h=b.h||1,s=sprite(o,f),[va,vb]=Vp(o
 /* ---------- villagers and animals ---------- */
 let walkers=[],floats=[];
 function spot(home){for(let i=0;i<300;i++){const x=home?home.x+rand(6)-2:rand(MW),y=home?home.y+1+rand(4):rand(MH);if(free(x,y))return[x,y]}return[9,6]}
-function mk(k,home){const[x,y]=spot(home);return{k,x,y,tx:x,ty:y,dir:'d',ph:0,wait:Math.random()*2,skin:rand(8),hop:0,home:home?{x:home.x,y:home.y}:null}}
-function syncWalkers(){const want=Math.min(14,3+fl(pop()/6))+(S.helpers?8:0);walkers=walkers.filter(w=>w.ni==null||backNi().includes(w.ni));for(const ni of backNi())if(!walkers.some(w=>w.ni===ni)){const w=mk('v',homeOf(ni));w.ni=ni;w.skin=ni%8;walkers.push(w)}while(walkers.filter(w=>w.k==='v'&&w.ni==null).length<want)walkers.push(mk('v'));
+function mk(k,home){const[x,y]=spot(home);return{k,x,y,tx:x,ty:y,dir:'d',ph:0,wait:Math.random()*2,skin:rand(PN),hop:0,home:home?{x:home.x,y:home.y}:null}}
+function syncWalkers(){const want=Math.min(14,3+fl(pop()/6))+(S.helpers?8:0);walkers=walkers.filter(w=>w.ni==null||backNi().includes(w.ni));for(const ni of backNi())if(!walkers.some(w=>w.ni===ni)){const w=mk('v',homeOf(ni));w.ni=ni;w.skin=ni%PN;walkers.push(w)}while(walkers.filter(w=>w.k==='v'&&w.ni==null).length<want)walkers.push(mk('v'));
   for(const[fac,kind,n]of[['cows','cow',2],['coop','hen',3]]){const o=S.objs.find(o=>o.t===fac);if(o&&!walkers.some(w=>w.k===kind))for(let i=0;i<n;i++)walkers.push(mk(kind,o))}
   if(!has('cows'))walkers=walkers.filter(w=>w.k!=='cow');if(!has('coop'))walkers=walkers.filter(w=>w.k!=='hen')}
 function stepWalker(w,dt){if(w.hop>0)w.hop-=dt;const at=w.x===w.tx&&w.y===w.ty;
@@ -1209,7 +1216,7 @@ const clampCam=()=>{camX=cl(camX,WW-VW);camY=cl(camY,WH-VH)};
 let cssW=360,cssH=500,minS=.6,autoZ=true,DPR=1;
 function layout(){VW=cssW/scale;VH=cssH/scale;RR=scale*DPR;clampCam()}
 function resize(){const avail=Math.min($('game').parentElement.clientWidth-24,1180),ph=avail<520;if(avail<50)return;cssW=avail;cssH=Math.round(ph?Math.min(avail*1.4,540):avail*.6);DPR=Math.min(window.devicePixelRatio||1,3);
-  minS=Math.max(.5,Math.min(cssW/WW,cssH/WH));if(autoZ)scale=ph?1.7:minS;scale=Math.max(minS,Math.min(4,scale));
+  minS=Math.max(.5,Math.min(cssW/WW,cssH/WH));if(autoZ)scale=ph?1.7:Math.max(minS,2.3);scale=Math.max(minS,Math.min(4,scale));
   const cw=Math.round(cssW*DPR),ch=Math.round(cssH*DPR);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}cv.style.width=cssW+'px';cv.style.height=cssH+'px';$('game').style.fontSize=(ph?18:cssW<800?20:24)+'px';layout()}
 function setAngle(a){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);ANG=((Math.round(a/15)*15)%360+360)%360;try{localStorage.setItem('bomb-ang',ANG)}catch(e){}setTrig();buildSprites();clearGround();reindex();const[X,Y]=TPc(u,v);camT=null;camX=X-VW/2;camY=Y-VH/2;clampCam();if(sheet)renderSheet()}
 function setZoom(ns,px,py){ns=Math.max(minS,Math.min(4,ns));if(px==null){px=cssW/2;py=cssH/2}const wx=camX+px/scale,wy=camY+py/scale;scale=ns;autoZ=false;camT=null;VW=cssW/scale;VH=cssH/scale;camX=wx-px/scale;camY=wy-py/scale;layout()}
@@ -1326,8 +1333,8 @@ const SH={
   orders:()=>{const hearts=ni=>{const f=frGet(NAMES[ni%NAMES.length]),c=hcap(f);return`<span class="hts">${[...Array(c).keys()].map(j=>`<i class="${j<f.h?'on':''}">${ic('heart')}</i>`).join('')}</span>`};
     const tabs=`<div class="tabs" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="${otab==='ord'?'on':''}" data-a="otab" data-x="ord">Ordini</button><button class="${otab==='fr'?'on':''}" data-a="otab" data-x="fr">Amici</button></div>`;
     if(otab==='fr')return head('Amici','Ogni consegna riempie un cuore, due se c\'è la cosa che adorano. A cuori pieni arriva un regalo.')+tabs+`<div class="frs">`+NAMES.map((n,ni)=>{const f=frGet(n);
-      return`<div class="fr"><img alt="" src="${url(SP.peep[ni%8].r[0])}"><div><b>${n}</b>${f.l?` <em>amico del cuore${f.l>1?' ×'+f.l:''}</em>`:''}<br>${hearts(ni)}</div><span class="fv">adora ${ic(favOf(ni))}</span></div>`}).join('')+`</div>`;
-    const card=(o,i,sp)=>{const ni=o.ni!=null?o.ni:i,fv=favOf(ni);return`<div class="ord${sp?' sp':''}"><div class="who"><img alt="" src="${url(SP.peep[(o.who||0)%8].r[0])}"><span><b>${NAMES[ni%NAMES.length]}</b> ${sp?'ha un ordine speciale':'vorrebbe'}<br>${hearts(ni)}</span></div><ul>`+Object.entries(o.items).map(([k,n])=>`<li>${ic(k)}<span>${nm(k)}${k===fv?' <i class="fav">'+ic('heart')+'</i>':''}</span><b class="${inv(k)>=n?'ok':''}">${Math.min(inv(k),n)}/${n}</b></li>`).join('')+
+      return`<div class="fr"><img alt="" src="${url(SP.peep[ni%PN].r[0])}"><div><b>${n}</b>${f.l?` <em>amico del cuore${f.l>1?' ×'+f.l:''}</em>`:''}<br>${hearts(ni)}</div><span class="fv">adora ${ic(favOf(ni))}</span></div>`}).join('')+`</div>`;
+    const card=(o,i,sp)=>{const ni=o.ni!=null?o.ni:i,fv=favOf(ni);return`<div class="ord${sp?' sp':''}"><div class="who"><img alt="" src="${url(SP.peep[ni%PN].r[0])}"><span><b>${NAMES[ni%NAMES.length]}</b> ${sp?'ha un ordine speciale':'vorrebbe'}<br>${hearts(ni)}</span></div><ul>`+Object.entries(o.items).map(([k,n])=>`<li>${ic(k)}<span>${nm(k)}${k===fv?' <i class="fav">'+ic('heart')+'</i>':''}</span><b class="${inv(k)>=n?'ok':''}">${Math.min(inv(k),n)}/${n}</b></li>`).join('')+
       `</ul><p>${ic('coin')} ${sp?o.coins:payOf(o)} ${sp?'<em class="x2">paga il triplo</em>':onMkt(o)?'<em class="x2">mercato ×2</em>':''} &nbsp;${ic('star')} ${o.xp}</p>${sp?`<p class="tl">Scade tra <span data-e="${S.ev.until}"></span></p>`:''}<div class="acts"><button class="go" data-a="${sp?'evdel':'deliver'}" data-x="${i}" ${canDeliver(o)?'':'disabled'}>Consegna</button>${sp?'':`<button data-a="skip" data-x="${i}">Salta</button>`}</div></div>`};
     return head('Negozio','I clienti chiedono, tu consegni, loro pagano.')+tabs+(S.ev&&S.ev.k==='market'?`<p class="evb">${ic(S.ev.it)} Oggi c'è il mercato: ${nm(S.ev.it).toLowerCase()} vale il doppio, ancora per <span data-e="${S.ev.until}"></span>.</p>`:'')+`<div class="ords">`+(S.ev&&S.ev.k==='big'?card(S.ev.o,0,1):'')+S.orders.map((o,i)=>!o.items?`<div class="ord wait">Prossimo cliente tra&nbsp;<span data-e="${o.w}"></span></div>`:card(o,i)).join('')+`</div>`},
   back:b=>`<h2>Bentornato!</h2><p>Sei stato via ${b.d}. Intanto in paese:</p><div class="goals">`+b.rows.map(([i,t])=>`<div class="bk">${i}<span>${t}</span></div>`).join('')+`</div><button class="tog go" data-a="close" style="margin-top:12px">Si riparte</button>`,
