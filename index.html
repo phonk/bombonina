@@ -51,7 +51,7 @@ canvas{display:block;max-width:none;flex:none;touch-action:none;cursor:pointer}
 .banner button{min-height:38px;box-shadow:0 3px 0 var(--ink)}
 .banner .go{background:var(--pink)}
 .seedrow button.on{background:var(--ink);color:#fff;transform:translateY(3px);box-shadow:none}.seedrow{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}.seedrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:2px 8px;font-size:.8em}.seedrow .ic{width:26px;height:26px}.seedrow small{font-size:11px;font-weight:600;line-height:1}
-.zoom{position:absolute;right:6px;top:3.4em;display:grid;grid-template-columns:44px 44px;gap:7px}.zoom button{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.zoom{position:absolute;right:6px;top:3.4em;display:grid;grid-template-columns:44px 44px 44px;gap:7px}.zoom button.on{background:var(--pink);transform:translateY(3px);box-shadow:none}.zoom button{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;font-weight:700;box-shadow:0 3px 0 var(--ink)}
 .guide{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:8px;align-items:center;text-align:left;padding:4px 10px 4px 6px;font-size:.9em;line-height:1.2;box-shadow:0 3px 0 var(--ink);min-height:44px;border-radius:12px;font-weight:500}
 .hud .ic{width:1.35em;height:1.35em}
 .guide img{width:2em;height:2em;flex:none}
@@ -59,7 +59,7 @@ canvas{display:block;max-width:none;flex:none;touch-action:none;cursor:pointer}
 @keyframes hl{50%{outline:4px solid #fff;outline-offset:2px;transform:translateY(-3px)}}
 </style>
 <div class="wrap">
-  <div class="game" id="game"><canvas id="cv" width="240" height="160" aria-label="Il tuo paese"></canvas><div class="hud" id="hud"></div><div class="zoom"><button data-a="zin" aria-label="Ingrandisci">+</button><button data-a="zout" aria-label="Rimpicciolisci">−</button><button data-a="rotL" aria-label="Gira a sinistra" title="Gira a sinistra"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8h4.5"/></svg></button><button data-a="rotR" aria-label="Gira a destra" title="Gira a destra"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.5V8h-4.5"/></svg></button></div><div id="banner"></div><div id="guide"></div></div>
+  <div class="game" id="game"><canvas id="cv" width="240" height="160" aria-label="Il tuo paese"></canvas><div class="hud" id="hud"></div><div class="zoom"><button data-a="zin" aria-label="Ingrandisci">+</button><button data-a="zout" aria-label="Rimpicciolisci">−</button><button data-a="edtog" id="edb" aria-label="Sposta o togli" title="Sposta o togli"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><button data-a="rotL" aria-label="Gira a sinistra" title="Gira a sinistra"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8h4.5"/></svg></button><button data-a="rotR" aria-label="Gira a destra" title="Gira a destra"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.5V8h-4.5"/></svg></button><button data-a="home" aria-label="Torna al paese" title="Torna al paese"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500"/><path d="M6 10v9.500h12V10"/></svg></button></div><div id="banner"></div><div id="guide"></div></div>
 </div>
 
 <style>
@@ -122,7 +122,7 @@ footer a{color:#9aa0d0}
 <h3>Arredare</h3>
 <ul>
 <li>In Costruisci, tra le decorazioni, trovi alberi, siepi, laghetti, altalene, gazebo e altro.</li>
-<li>Per spostare qualcosa: Costruisci, poi "Sposta o togli". Tocca la cosa, tocca il posto nuovo e premi Metti. Si sposta tutto, anche case e botteghe.</li>
+<li>Per spostare qualcosa: il tasto con le quattro frecce, vicino allo zoom. Tocca la cosa, tocca il posto nuovo e premi Metti. Si sposta tutto, anche case e botteghe.</li>
 <li>Decorazioni e strade si possono anche togliere: ti torna metà del prezzo.</li>
 </ul>
 <h3>I simboli</h3>
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.82</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.83</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1447,7 +1447,7 @@ const pop_=(k,o,n=1)=>{const r=rect(o);for(let i=0;i<n;i++)floats.push({img:SP.i
 
 /* ================= interface ================= */
 let barK='',placeR=0;
-function renderHud(){
+function renderHud(){$('edb').classList.toggle('on',!!edit);
   $('hud').innerHTML=`<div>${ic('coin')}${S.coins}</div><div class="lvp" data-a="lvl" role="button" aria-label="Livelli e premi">${ic('star')}Liv ${S.lv}<span class="xp"><i style="width:${S.xp/need(S.lv)*100}%"></i></span></div><div class="${pop()+6>cap()?'full':''}">${ic('face')}${pop()}/${cap()}</div>${S.ev?`<div class="evp" data-a="evinfo" role="button" aria-label="Evento in corso">${ic(S.ev.k==='rain'?'rain':S.ev.k==='market'?S.ev.it:'gift')}<span data-e="${S.ev.until}"></span></div>`:''}`;live();
   const n=nDel(),ob=$('ob');ob.hidden=!n;ob.textContent=n;
   const ok=placing&&placing.x!=null&&fitsP(),mvg=placing&&(placing.mv||placing.mp);{$('gbd').textContent=(S.done||[]).length+'/'+GOALS.length;$('sbd').hidden=!(opusWait()||chReady());const c=S.end?null:CH[S.ch],k=!c?'end':c.bell?'bell'+(S.opus||0):c.work||'f'+chFaces(c)[0];if(k!==barK){barK=k;$('biS').innerHTML=!c?ic('star'):c.bell?`<img alt="" src="${url(SP.opus[S.opus||0][4])}">`:c.work?thumb(c.work):face(chFaces(c)[0])}}
@@ -1503,7 +1503,7 @@ const SH={
   barn:()=>{const b=Object.entries(S.inv).filter(([,n])=>n>0);return head('Fienile','Tutto quello che hai da parte.')+(b.length?`<div class="barn">`+b.map(([k,n])=>`<div>${ic(k)}<b>${n}</b>${nm(k)}</div>`).join('')+`</div>`:'<p>Per ora è vuoto. Tocca un campo per seminare.</p>')},
   build:()=>{const desc=(id,b)=>id==='field'?'qui crescono le piante':id==='path'?'case, servizi e botteghe vanno costruiti accanto':b.k==='home'?`+${b.pop} abitanti, ${b.rent} monete ogni 5 minuti`:b.k==='comm'?`posto per altri ${b.cap} abitanti`:b.k==='fac'?(has(id)?'un altro: più posti e più cose insieme. Fa ':'produce ')+Object.values(G).filter(g=>g.f===id).map(g=>g.n.toLowerCase()).join(', '):b.fruit?'dà '+F[b.fruit].n.toLowerCase()+' da raccogliere, ogni '+fmt(F[b.fruit].t*1000/S.speed)+' circa':b.pet?(b.pet==='dog'?'un cane':'un gatto')+' che gira lì intorno: toccalo':'solo bellezza';
     const inTab=(b,id)=>id==='path'?btab==='comm':b.fruit?btab==='farm':btab==='farm'?(b.k==='land'||b.k==='fac'):b.k===btab,list=Object.entries(B).filter(([id,b])=>inTab(b,id)).sort((p,q)=>p[1].lv-q[1].lv);
-    return head('Costruisci','Scegli, poi tocca la mappa.')+`<button class="tog" data-a="edit" style="margin:0 0 10px">Sposta o togli quello che c'è già</button><div class="tabs">`+[['home','Case'],['farm','Fattoria'],['comm','Servizi'],['decor','Arredo']].map(([k,n])=>`<button class="${btab===k?'on':''}" data-a="btab" data-x="${k}">${n}</button>`).join('')+`</div><div class="list">`+
+    return head('Costruisci','Scegli, poi tocca la mappa.')+`<div class="tabs">`+[['home','Case'],['farm','Fattoria'],['comm','Servizi'],['decor','Arredo']].map(([k,n])=>`<button class="${btab===k?'on':''}" data-a="btab" data-x="${k}">${n}</button>`).join('')+`</div><div class="list">`+
       list.map(([id,b])=>{const r=canBuild(id);return`<button data-a="pick" data-x="${id}" ${r?'disabled':''}>${thumb(id)}<span><b>${b.n}</b>${(b.k==='fac'||b.k==='comm')&&has(id)?' <small>· ne hai '+count(id)+'</small>':''}<br><small>${desc(id,b)}</small></span><em>${r||(cost(id)?ic('coin')+' '+cost(id):'gratis')}</em></button>`}).join('')+`</div>`},
   save:()=>{const hm=clT?' Ultimo invio alle '+new Date(clT).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'.':'',
     cl=!INART?'':clSt==='on'?`<p class="evb"><b>Salvataggio nel tuo account Claude: attivo.</b> Apri Bombonina da un altro dispositivo, con lo stesso account Claude, e ritrovi la partita com'è adesso.${hm}</p>`:clSt==='wait'?`<p class="evb">Sto cercando la partita nel tuo account Claude…</p>`:clSt==='slow'?`<p class="evb">Il salvataggio nell'account Claude non risponde ancora. Intanto la partita resta su questo dispositivo.</p>`:clSt==='ro'?`<p class="evb">Qui il salvataggio nell'account Claude non è disponibile per te. La partita resta su questo dispositivo: per spostarla usa il codice qui sotto.</p>`:clSt==='none'?`<p class="evb">Se entri nel tuo account Claude, la partita ti segue da sola su tutti i dispositivi. Intanto resta su questo.</p>`:'',
@@ -1587,7 +1587,7 @@ function act(o){const b=B[o.t];bump.set(o,performance.now());
   else if(o.t==='barn'){sheet={k:'barn'};blip(SND.tap)}
   else if(b.k==='home'){const a=pending();if(a<1){toast(b.n+', '+b.pop+' abitanti. Prossimo affitto tra '+fmt(rentLeft()));return}S.coins+=a;S.rentAt=rcyc()>=12?now():now()-(((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;S.objs.filter(h=>B[h.t].k==='home').forEach(h=>pop_('coin',h));popT('+'+a,o);blip(SND.coin);toast('+'+a+' monete di affitto')}
   else if(b.fruit){const fr=F[b.fruit];if(o.e&&now()>=o.e){let n=0;for(const q of S.objs){const k=B[q.t].fruit;if(k===b.fruit&&q.e&&now()>=q.e){S.inv[k]=inv(k)+2;pop_(k,q,2);q.e=now()+ripe(k);n++}}addXp(n);blip(SND.pick)}else{toast(b.n+': '+fr.n.toLowerCase()+' tra '+fmt((o.e||now()+fr.t*1000)-now()));return}}
-  else{if(b.n)toast(b.k==='comm'?b.n+': fa posto a '+b.cap+' abitanti':b.k==='mon'?opus().n:b.k==='decor'?b.n+'. Per spostarlo o toglierlo: Costruisci, poi Sposta':b.n);blip(SND.tap);return}
+  else{if(b.n)toast(b.k==='comm'?b.n+': fa posto a '+b.cap+' abitanti':b.k==='mon'?opus().n:b.k==='decor'?b.n+'. Per spostarlo o toglierlo: il tasto con le quattro frecce, vicino allo zoom':b.n);blip(SND.tap);return}
   save();ui()}
 function pickObj(wx,wy,all){const L=S.objs.filter(o=>all||B[o.t].k!=='decor').map(o=>({o,r:rect(o)})).sort((p,q)=>q.r.k-p.r.k);for(const e of L)if(hit(e.r.s,wx-e.r.px,wy-e.r.py))return e.o;return null}
 function tap(wx,wy){revUp();const a=(wx-OX)/16,b=(wy-OY)/8,[mu,mv]=Mp((a+b)/2,(b-a)/2),tx=fl(mu),ty=fl(mv);
@@ -1632,7 +1632,7 @@ const A={
   rotR:()=>{setAngle(ANG+15);blip(SND.tap);return false},rotL:()=>{setAngle(ANG-15);blip(SND.tap);return false},
   music:()=>{music=!music;try{localStorage.setItem('bomb-music',music?'1':'0')}catch(e){}music?musicOn():musicOff()},
   zin:()=>{setZoom(scale*1.35);return false},zout:()=>{setZoom(scale/1.35);return false},btab:x=>{btab=x},gtab:x=>{gtab=x},lvl:()=>{gtab='lv';sheet={k:'goals'};placing=null;edit=false;sel=null;blip(SND.tap)},
-  edit:()=>{edit=true;placing=null;sheet=null;sel=null;blip(SND.tap)},done:()=>{edit=false;placing=null},
+  edit:()=>{edit=true;placing=null;sheet=null;sel=null;blip(SND.tap)},edtog:()=>{edit=!edit;placing=null;sheet=null;sel=null;blip(SND.tap)},home:()=>{const[X,Y]=TPc(6.25+(S.off||0),9+(S.off||0));camX=X-VW/2;camY=Y-VH/2;clampCam();blip(SND.tap)},done:()=>{edit=false;placing=null},
   remove:()=>{const p=placing;if(!p)return false;if(p.mp){S.paths.splice(S.paths.indexOf(p.mp),1);S.coins+=1}else if(p.mv&&B[p.id].k==='decor'){S.objs.splice(S.objs.indexOf(p.mv),1);S.coins+=fl((B[p.id].c||0)/2)}else return false;placing=null;reindex();syncWalkers();blip(SND.tap)},
   help:()=>{S.help=S.help===false},
   goto:()=>{if(!H)return false;blip(SND.tap);if(H.o){const r=rect(H.o);camT={x:cl(r.px+r.w/2-VW/2,WW-VW),y:cl(r.py+r.h/2-VH/2,WH-VH)};return false}if(H.pt){camT={x:cl(H.pt[0]-VW/2,WW-VW),y:cl(H.pt[1]-VH*.6,WH-VH)};return false}if(H.tab)btab=H.tab;if(H.gt)gtab=H.gt;sheet={k:H.btn||H.go}},
