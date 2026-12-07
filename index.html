@@ -152,7 +152,7 @@ footer a{color:#9aa0d0}
 <li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e una figurina.</li>
 <li><b>Scavare.</b> Dove vedi la terra smossa con una X rossa, tocca e scava: trovi una figurina o delle monete. Ne spunta di nuova col tempo, e sempre sulla terra appena arrivata.</li>
 <li><b>L'album.</b> In Traguardi, alla voce Album, ci sono 24 figurine in quattro pagine. Ne arriva una anche a ogni nuovo livello. Ogni pagina completa regala una decorazione che non si trova altrove. I doppioni valgono 10 monete.</li>
-<li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: il primo arriva a 500 abitanti con i vigili del fuoco, il secondo a 800 con l'ospedale, poi uno ogni 400 abitanti in più. I servizi arrivano nell'ordine in cui arrivano in un paese vero: prima scuola e farmacia, poi biblioteca, polizia, cinema e stazione, e solo quando il paese è una città l'ospedale e l'università. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Il prato cresce di una casella su tutti i lati, partendo dal centro, e quello che hai costruito resta dov'è.</li>
+<li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: il primo arriva a 200 abitanti, il secondo a 500 con i vigili del fuoco, il terzo a 800 con l'ospedale, poi uno ogni 400 abitanti in più. I servizi arrivano nell'ordine in cui arrivano in un paese vero: prima scuola e farmacia, poi biblioteca, polizia, cinema e stazione, e solo quando il paese è una città l'ospedale e l'università. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Il prato cresce di una casella su tutti i lati, partendo dal centro, e quello che hai costruito resta dov'è.</li>
 <li><b>Bentornato.</b> Quando riapri il gioco dopo un po', un biglietto ti dice cosa è successo mentre eri via.</li>
 </ul>
 <h3>Altre cose utili</h3>
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.73</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.74</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1209,7 +1209,7 @@ function canBuild(id){const b=B[id];if(b.k==='mon')return has(id)?'Già fatto':S
 
 /* ================= world ================= */
 let ANG=0;try{const a=localStorage.getItem('bomb-ang');ANG=a!=null?(+a||0):((+localStorage.getItem('bomb-rot')||0)%4)*90}catch(e){}
-const OY=150,landN=()=>S.land||0,LNAME={school:'la scuola',police:'la polizia',firehouse:'i vigili del fuoco',hospital:"l'ospedale"},landReq=n=>({pop:n<=2?[500,800][n-1]:800+(n-2)*400,has:{1:'firehouse',2:'hospital'}[n]}),landTxt=()=>{const r=landReq(landN()+1);return r.pop+' abitanti'+(r.has?' e '+LNAME[r.has]:'')},landReady=()=>{const r=landReq(landN()+1);return pop()>=r.pop&&(!r.has||has(r.has))};let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
+const OY=150,landN=()=>S.land||0,LNAME={school:'la scuola',police:'la polizia',firehouse:'i vigili del fuoco',hospital:"l'ospedale"},landReq=n=>({pop:n<=3?[200,500,800][n-1]:800+(n-3)*400,has:{2:'firehouse',3:'hospital'}[n]}),landTxt=()=>{const r=landReq(landN()+1);return r.pop+' abitanti'+(r.has?' e '+LNAME[r.has]:'')},landReady=()=>{const r=landReq(landN()+1);return pop()>=r.pop&&(!r.has||has(r.has))};let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
 function shiftAll(d){if(!d)return;for(const o of S.objs){o.x+=d;o.y+=d}S.paths=S.paths.map(k=>{const[x,y]=k.split(',').map(Number);return(x+d)+','+(y+d)})}
 function landMig(){if(S.m5)return;S.m5=1;let need=0;for(const o of S.objs){if(o.t==='dig')continue;const b=B[o.t];need=Math.max(need,o.x+(b.w||1)-18,o.y+(b.h||1)-16)}for(const k of S.paths){const[x,y]=k.split(',').map(Number);need=Math.max(need,x-17,y-15)}
   let r=0;while(r<60){const q=landReq(r+1);if(pop()>=q.pop&&(!q.has||has(q.has)))r++;else break}const E=Math.max(need,2*r),sh=fl((E-need)/2);S.land=r;S.ext=E;S.off=sh;S.objs=S.objs.filter(o=>o.t!=='dig'||(o.x<18+need&&o.y<16+need));shiftAll(sh)}
