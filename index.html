@@ -50,7 +50,7 @@ canvas{display:block;max-width:none;flex:none;touch-action:none;cursor:pointer}
 .banner{font-size:.95em;position:absolute;left:6px;right:6px;bottom:6px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:6px 8px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .banner button{min-height:38px;box-shadow:0 3px 0 var(--ink)}
 .banner .go{background:var(--pink)}
-.seedrow{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}.seedrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:2px 8px;font-size:.8em}.seedrow .ic{width:26px;height:26px}.seedrow small{font-size:11px;font-weight:600;line-height:1}
+.seedrow button.on{background:var(--ink);color:#fff;transform:translateY(3px);box-shadow:none}.seedrow{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}.seedrow button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;min-height:46px;padding:2px 8px;font-size:.8em}.seedrow .ic{width:26px;height:26px}.seedrow small{font-size:11px;font-weight:600;line-height:1}
 .zoom{position:absolute;right:6px;top:3.4em;display:grid;grid-template-columns:44px 44px;gap:7px}.zoom button{display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;padding:0;font-size:24px;line-height:1;font-weight:700;box-shadow:0 3px 0 var(--ink)}
 .guide{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:8px;align-items:center;text-align:left;padding:4px 10px 4px 6px;font-size:.9em;line-height:1.2;box-shadow:0 3px 0 var(--ink);min-height:44px;border-radius:12px;font-weight:500}
 .hud .ic{width:1.35em;height:1.35em}
@@ -99,7 +99,7 @@ footer a{color:#9aa0d0}
 <p><b>Non sai cosa fare?</b> In basso nel gioco c'è sempre un suggerimento, e una freccia rossa indica dove toccare. Se tocchi il suggerimento ti porta lì.</p>
 <h3>Come si gioca</h3>
 <ol>
-<li><b>Semina.</b> Tocca un campo vuoto: si illumina. Poi scegli il seme nella striscia che compare in basso. Dal livello 2 puoi sceglierne più d'uno, dal livello 3 c'è anche il tasto Tutti.</li>
+<li><b>Semina.</b> Tocca un campo vuoto: si illumina. Poi scegli il seme nella striscia che compare in basso. Dal livello 2 puoi sceglierne più d'uno, dal livello 3 c'è anche il tasto Tutti: se lo usi ogni volta, dopo un po' lo trovi già premuto.</li>
 <li><b>Raccogli.</b> Quando le piante luccicano sono mature: basta toccare un campo e raccogli tutto. Il raccolto finisce nel fienile.</li>
 <li><b>Produci.</b> Tocca il forno e scegli il pane: servono 3 di grano. Le altre botteghe funzionano uguale.</li>
 <li><b>Vendi.</b> Tocca il negozio: se hai quello che chiede un cliente, premi Consegna e incassi monete e stelle. Un ordine che non ti va lo puoi saltare.</li>
@@ -160,7 +160,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.36</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.37</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1289,7 +1289,7 @@ function renderHud(){
   $('hud').innerHTML=`<div>${ic('coin')}${S.coins}</div><div class="lvp" data-a="lvl" role="button" aria-label="Livelli e premi">${ic('star')}Liv ${S.lv}<span class="xp"><i style="width:${S.xp/need(S.lv)*100}%"></i></span></div><div class="${pop()+6>cap()?'full':''}">${ic('face')}${pop()}/${cap()}</div>${S.ev?`<div class="evp" data-a="evinfo" role="button" aria-label="Evento in corso">${ic(S.ev.k==='rain'?'rain':S.ev.k==='market'?S.ev.it:'gift')}<span data-e="${S.ev.until}"></span></div>`:''}`;live();
   const n=nDel(),ob=$('ob');ob.hidden=!n;ob.textContent=n;
   const ok=placing&&placing.x!=null&&fitsP(),mvg=placing&&(placing.mv||placing.mp);$('gbd').textContent=(S.done||[]).length+'/'+GOALS.length;
-  $('banner').innerHTML=placing?`<div class="banner"><span>${mvg?(ok?'Tocca il posto nuovo, poi Metti':placing.x==null?'Tocca il posto nuovo':whyNot()):placing.x==null?'Tocca dove va: '+B[placing.id].n.toLowerCase()+(needRoad(placing.id)?', accanto a una strada':''):ok?'Qui?':whyNot()}</span><span><button class="go" data-a="place" ${ok?'':'disabled'}>Metti</button>${mvg&&(placing.mp||B[placing.id].k==='decor')?' <button data-a="remove">Togli</button>':''} <button data-a="cancel">${mvg?'Annulla':'Fine'}</button></span></div>`:sel&&sel.size?`<div class="banner"><span>${S.lv<2?'Scegli il seme per questo campo. Dal livello 2 ne semini più d\'uno insieme.':(sel.size===1?'1 campo scelto':sel.size+' campi scelti')+'. Tocca altri campi vuoti, poi scegli il seme.'}</span><span class="seedrow">${Object.entries(C).filter(([,c])=>c.lv<=S.lv).map(([k,c])=>`<button class="go" data-a="sowsel" data-x="${k}" aria-label="${c.n}">${ic(k)}<small>${fmt(c.t*1000/S.speed)}</small></button>`).join('')}${S.lv>=3?'<button data-a="selall">Tutti</button>':''}<button data-a="selnone">Annulla</button></span></div>`:edit?`<div class="banner"><span>Tocca una cosa da spostare</span><span><button data-a="done">Fine</button></span></div>`:'';
+  $('banner').innerHTML=placing?`<div class="banner"><span>${mvg?(ok?'Tocca il posto nuovo, poi Metti':placing.x==null?'Tocca il posto nuovo':whyNot()):placing.x==null?'Tocca dove va: '+B[placing.id].n.toLowerCase()+(needRoad(placing.id)?', accanto a una strada':''):ok?'Qui?':whyNot()}</span><span><button class="go" data-a="place" ${ok?'':'disabled'}>Metti</button>${mvg&&(placing.mp||B[placing.id].k==='decor')?' <button data-a="remove">Togli</button>':''} <button data-a="cancel">${mvg?'Annulla':'Fine'}</button></span></div>`:sel&&sel.size?`<div class="banner"><span>${S.lv<2?'Scegli il seme per questo campo. Dal livello 2 ne semini più d\'uno insieme.':(sel.size===1?'1 campo scelto':sel.size+' campi scelti')+'. Tocca altri campi vuoti, poi scegli il seme.'}</span><span class="seedrow">${Object.entries(C).filter(([,c])=>c.lv<=S.lv).map(([k,c])=>`<button class="go" data-a="sowsel" data-x="${k}" aria-label="${c.n}">${ic(k)}<small>${fmt(c.t*1000/S.speed)}</small></button>`).join('')}${S.lv>=3?`<button data-a="selall" class="${allSel()?'on':''}" aria-pressed="${allSel()}">Tutti</button>`:''}<button data-a="selnone">Annulla</button></span></div>`:edit?`<div class="banner"><span>Tocca una cosa da spostare</span><span><button data-a="done">Fine</button></span></div>`:'';
   $('opts').innerHTML='<div>ritmo'+[1,2,5].map(s=>`<button class="chip ${S.speed===s?'on':''}" data-a="speed" data-x="${s}">${s}×</button>`).join('')+`</div><div><button class="chip" data-a="music">musica ${music?'sì':'no'}</button><button class="chip" data-a="mute">suoni ${mute?'no':'sì'}</button></div><div><button class="chip" data-a="help">aiuto ${S.help!==false?'sì':'no'}</button><button class="chip" data-a="open" data-x="save">partita</button></div>`}
 const head=(t,sub)=>`<h2>${t}<button data-a="close">Chiudi</button></h2>${sub?`<p>${sub}</p>`:''}`;
 const ingr=r=>Object.entries(r).map(([k,n])=>`${ic(k)}<b class="${inv(k)>=n?'ok':'no'}">${inv(k)}/${n}</b> ${nm(k).toLowerCase()}`).join(' &nbsp;');
@@ -1405,6 +1405,7 @@ function hint(){const t=now(),F=S.objs.filter(o=>o.t==='field'),ripe=F.find(o=>o
   if(!PERK[S.lv+1]&&(!ng||fl(t/7000)%2)){const nl=S.lv+1+((4-(S.lv+1))%3+3)%3;return{m:w+'Al livello '+nl+' arriva altra terra nuova.',go:'goals',gt:'lv'}}
   return ng?{m:w+'Obiettivo: '+ng[0].toLowerCase()+'.',go:'goals',gt:'cup'}:{m:w||'Il paese è completo. Arredalo come ti piace.',go:'build'}}
 let gtxt='';
+let lastF=null;const emptyF=()=>S.objs.filter(o=>o.t==='field'&&!o.c),allSel=()=>{const e=emptyF();return!!sel&&e.length>1&&sel.size>=e.length&&e.every(o=>sel.has(o))};
 function renderGuide(){if(sel){for(const o of[...sel])if(o.c||!S.objs.includes(o))sel.delete(o);if(!sel.size){sel=null;renderHud()}}H=S.help!==false&&!placing&&!edit&&!sel?hint():null;const h=H?`<button class="guide" data-a="goto"><img alt="" src="${url(SP.icon.face)}"><span>${H.m}</span></button>`:'';
   if(h!==gtxt){gtxt=h;$('guide').innerHTML=h}
   for(const b of document.querySelectorAll('.bar button'))b.classList.toggle('hl',!!H&&!sheet&&H.btn===b.dataset.x)}
@@ -1416,7 +1417,7 @@ function act(o){const b=B[o.t];bump.set(o,performance.now());
   if(b.k==='dig'){digUp(o);save();ui();return}
   if(o.t==='field'){const st=stage(o);
     if(st===4){let n=0;for(const f of S.objs)if(f.t==='field'&&stage(f)===4){S.inv[f.c]=inv(f.c)+YLD();pop_(f.c,f,YLD());f.c=null;n++}stt().harv+=n;addXp(n);blip(SND.pick)}
-    else if(st===0){if(S.lv<2)sel=sel&&sel.has(o)?null:new Set([o]);else{sel=sel||new Set();sel.has(o)?sel.delete(o):sel.add(o);if(!sel.size)sel=null}blip(SND.tap)}
+    else if(st===0){if(S.lv<2)sel=sel&&sel.has(o)?null:new Set([o]);else if(!sel&&S.lv>=3&&S.allN>=3){lastF=o;sel=new Set(emptyF())}else{lastF=o;sel=sel||new Set();sel.has(o)?sel.delete(o):sel.add(o);if(!sel.size)sel=null}blip(SND.tap)}
     else{toast(nm(o.c)+': ancora '+fmt(o.e-now()));return}}
   else if(b.k==='fac'){sheet={k:'fac',x:o.t};blip(SND.tap)}
   else if(o.t==='shop'){sheet={k:'orders'};blip(SND.tap)}
@@ -1445,7 +1446,7 @@ const A={
   otab:x=>{otab=x},evinfo:()=>{if(!S.ev)return false;if(S.ev.k==='rain'){toast('Piove: i campi crescono in metà tempo.');return false}otab='ord';sheet={k:'orders'};placing=null;edit=false;sel=null},
   skip:i=>{S.orders[i]={w:now()+12000/S.speed}},
   open:k=>{sheet={k};placing=null;edit=false;sel=null;blip(SND.tap)},
-  sowsel:k=>{if(!sel)return false;for(const o of sel)if(!o.c)plant(o,k);sel=null;blip(SND.plant)},selall:()=>{if(S.lv<3)return false;sel=new Set(S.objs.filter(o=>o.t==='field'&&!o.c));if(!sel.size)sel=null},selnone:()=>{sel=null},close:()=>{sheet=null},
+  sowsel:k=>{if(!sel)return false;if(S.lv>=3)S.allN=allSel()?Math.min(3,(S.allN||0)+1):0;for(const o of sel)if(!o.c)plant(o,k);sel=null;blip(SND.plant)},selall:()=>{if(S.lv<3)return false;if(allSel()){sel=lastF&&!lastF.c&&S.objs.includes(lastF)?new Set([lastF]):null;return}sel=new Set(emptyF());if(!sel.size)sel=null},selnone:()=>{sel=null},close:()=>{sheet=null},
   chgo:()=>chGo(),
   pick:id=>{if(canBuild(id))return false;placing={id,x:null,y:null};sheet=null;sel=null;blip(SND.tap)},
   cancel:()=>{placing=null},
