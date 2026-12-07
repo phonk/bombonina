@@ -154,7 +154,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.26</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.27</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -233,10 +233,15 @@ footer a{color:#9aa0d0}
 .code{display:block;width:100%;font:16px/1.3 ui-monospace,Menlo,monospace;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:10px;padding:8px;resize:vertical;word-break:break-all}
 .toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-12px);background:var(--ink);color:#fff;border:3px solid #fff;padding:6px 16px;border-radius:18px;opacity:0;transition:.25s;pointer-events:none;z-index:9;width:max-content;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.notes{position:fixed;left:50%;top:178px;transform:translateX(-50%);z-index:9;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.note{display:flex;gap:8px;align-items:center;background:#fffdf4;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:5px 14px 5px 9px;box-shadow:0 3px 0 var(--ink);animation:nin .25s;font-weight:500;line-height:1.2}.note .ne{font-size:26px;line-height:1}.note svg{width:28px;height:28px;flex:none}.note .ic{width:26px;height:26px}
+@keyframes nin{from{opacity:0;transform:translateY(-8px)}}
+.stkrow{display:flex;gap:10px;align-items:center;text-align:left}.stkrow .ne{font-size:34px;line-height:1}
 </style>
 <div class="veil" id="veil" data-a="close"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast"></div>
+<div class="notes" id="notes" aria-live="polite"></div>
 <div class="celeb" id="celeb" role="dialog" aria-modal="true"></div>
 
 <script>
@@ -1013,23 +1018,24 @@ function musicOff(){if(MU.timer){clearInterval(MU.timer);MU.timer=null}try{if(MU
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 function unlocks(l){return[...Object.values(C),...Object.values(G),...Object.values(B)].filter(x=>x.lv===l).map(x=>x.n.toLowerCase()).slice(0,4).join(', ')}
 let celeb=[];
+function note(i,m){const b=$('notes'),d=document.createElement('div');d.className='note';d.innerHTML=i+'<span>'+m+'</span>';b.appendChild(d);while(b.children.length>3)b.firstChild.remove();setTimeout(()=>d.remove(),3600)}
 const TIER=i=>i<7?0:i<14?1:2,TCOL=[['#e89a5c','#b86c34','Coppa di bronzo'],['#d6dcec','#98a2bc','Coppa d\'argento'],['#ffc820','#d09410','Coppa d\'oro']];
 const cup=(tier,size,won=true)=>{const[m,d]=won?TCOL[tier]:[['#f4dcc6','#e6c4a6'],['#eceff6','#d8dde8'],['#fcefb8','#f0dc90']][tier],k=won?'#2b2440':'#b4ac98';return`<svg class="${size>60?'trophy':'cupS'}" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><g stroke="${k}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 12H6c0 12 4 18 12 19" fill="none"/><path d="M50 12h8c0 12-4 18-12 19" fill="none"/><path d="M14 8h36v14c0 12-8 20-18 20S14 34 14 22z" fill="${m}"/><path d="M28 42h8v8h-8z" fill="${d}"/><path d="M20 50h24v8H20z" fill="${m}"/></g>${won?`<path d="M21 13v10c0 6 3 11 7 13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><path d="M32 15l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#fff" stroke="#2b2440" stroke-width="1.6" stroke-linejoin="round"/>`:''}</svg>`};
 const starBig=n=>`<svg class="trophy" viewBox="0 0 64 64" width="132" height="132" aria-hidden="true"><path d="M32 4l8.2 17.2 18.8 2.5-13.8 13 3.5 18.7L32 46.3 15.3 55.4l3.5-18.7L5 23.7l18.8-2.5z" fill="#ffc820" stroke="#2b2440" stroke-width="3" stroke-linejoin="round"/><path d="M32 10l6 12.8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><text x="32" y="41" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2440" font-family="Fredoka,system-ui,sans-serif">${n}</text></svg>`;
 function renderCeleb(){const el=$('celeb'),c=celeb[0];if(!c){el.className='celeb';el.innerHTML='';return}
-  if(c.stk||c.pg!=null){const p=c.pg!=null?ALB[c.pg]:null;el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>`+(p?`<div class="bigs">${p[2].map(x=>`<span>${x[0]}</span>`).join('')}</div><h2>Pagina completa!</h2><p>${p[0]}: le hai trovate tutte. Ecco il premio:</p><div class="prize">${thumb(p[1])}<b>${B[p[1]].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Arredo. In più, 100 monete.</p>`:`<div class="bigs one"><span>${c.stk.e}</span></div><h2>${c.dup?'Un doppione':'Nuova figurina!'}</h2><p>${c.stk.n} · pagina ${ALB[c.stk.pi][0]}</p>${c.dup?`<div class="prize">${ic('coin')}<b>+10</b></div>`:''}`)+`<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`;return}
+  if(c.pg!=null){const p=c.pg!=null?ALB[c.pg]:null;el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>`+(p?`<div class="bigs">${p[2].map(x=>`<span>${x[0]}</span>`).join('')}</div><h2>Pagina completa!</h2><p>${p[0]}: le hai trovate tutte. Ecco il premio:</p><div class="prize">${thumb(p[1])}<b>${B[p[1]].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Arredo. In più, 100 monete.</p>`:`<div class="bigs one"><span>${c.stk.e}</span></div><h2>${c.dup?'Un doppione':'Nuova figurina!'}</h2><p>${c.stk.n} · pagina ${ALB[c.stk.pi][0]}</p>${c.dup?`<div class="prize">${ic('coin')}<b>+10</b></div>`:''}`)+`<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`;return}
   const unl=c.lv?unlAt(c.lv).slice(0,6):[],pk=c.lv&&PERK[c.lv];
-  el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>${c.lv?starBig(c.lv):c.fr?`<div class="bigh"><img alt="" src="${url(SP.peep[c.who].r[0])}">${ic('heart')}</div>`:cup(c.tier,132)}<h2>${c.lv?'Livello '+c.lv+'!':c.fr?c.fr+' ti vuole bene!':c.title}</h2><p>${c.lv?'Il paese cresce. Ecco il tuo premio:':c.fr?'Cuori pieni. Ecco il suo regalo:':TCOL[c.tier][2]+' · obiettivo raggiunto'}</p>${c.fr&&c.gift?`<div class="prize">${thumb(c.gift)}<b>${B[c.gift].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Arredo, e ne metti quante vuoi.</p>`:`<div class="prize">${ic('coin')}<b>+${c.coins}</b></div>`}${pk?`<div class="perk"><b>Nuovo potere: ${pk[0].toLowerCase()}</b><br>${pk[1]}</div>`:''}${c.lv&&isLandLv(c.lv)?`<div class="perk"><b>Terra nuova!</b><br>Il paese si è allargato: c'è più spazio per costruire.</div>`:''}${unl.length?`<p class="unlt">Da adesso puoi avere:</p><div class="unl">${unl.map(([i,n])=>`<span>${i}${n}</span>`).join('')}</div>`:''}<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`}
+  el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>${c.lv?starBig(c.lv):c.fr?`<div class="bigh"><img alt="" src="${url(SP.peep[c.who].r[0])}">${ic('heart')}</div>`:cup(c.tier,132)}<h2>${c.lv?'Livello '+c.lv+'!':c.fr?c.fr+' ti vuole bene!':c.title}</h2><p>${c.lv?'Il paese cresce. Ecco il tuo premio:':c.fr?'Cuori pieni. Ecco il suo regalo:':TCOL[c.tier][2]+' · obiettivo raggiunto'}</p>${c.fr&&c.gift?`<div class="prize">${thumb(c.gift)}<b>${B[c.gift].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Arredo, e ne metti quante vuoi.</p>`:`<div class="prize">${ic('coin')}<b>+${c.coins}</b></div>`}${pk?`<div class="perk"><b>Nuovo potere: ${pk[0].toLowerCase()}</b><br>${pk[1]}</div>`:''}${c.stk?`<div class="perk stkrow"><span class="ne">${c.stk.e}</span><span><b>${c.dup?'Doppione':'Nuova figurina'}: ${c.stk.n}</b>${c.dup?'<br>Vale 10 monete.':''}</span></div>`:''}${c.lv&&isLandLv(c.lv)?`<div class="perk"><b>Terra nuova!</b><br>Il paese si è allargato: c'è più spazio per costruire.</div>`:''}${unl.length?`<p class="unlt">Da adesso puoi avere:</p><div class="unl">${unl.map(([i,n])=>`<span>${i}${n}</span>`).join('')}</div>`:''}<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`}
 function cele(c){celeb.push(c);if(celeb.length===1)renderCeleb()}
-function addXp(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;const coins=15*S.lv;S.coins+=coins;cele({lv:S.lv,coins});giveStk();if(isLandLv(S.lv))growLand();blip(SND.lvl);confetti()}}
+function addXp(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;const coins=15*S.lv;S.coins+=coins;const c={lv:S.lv,coins},pg=giveStk(c);cele(c);if(pg!=null)cele({pg});if(isLandLv(S.lv))growLand();blip(SND.lvl);confetti()}}
 function pool(){return Object.keys(C).filter(k=>C[k].lv<=S.lv).concat(Object.keys(G).filter(k=>G[k].lv<=S.lv&&has(G[k].f)))}
 const favOf=ni=>FAV[ni%FAV.length],frGet=n=>(S.fr||{})[n]||{h:0,l:0},hcap=f=>Math.min(6,3+f.l);
 function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Math.random()-.5),n=big?Math.min(3,p.length):1+rand(Math.min(3,p.length)),items={};let v=0;
   if(!big&&p.includes(fv)&&Math.random()<.55){p.splice(p.indexOf(fv),1);p.unshift(fv)}
   p.slice(0,n).forEach(k=>{const q=(C[k]?2+rand(5):(G[k].v>40?1+rand(2):1+rand(3)))+(big?2:0);items[k]=q;v+=val(k)*q});
   return{items,coins:Math.round(v*(big?3.75:1.25))+3,xp:Math.max(2,Math.round(v/(big?2:4))),who:ni%8,ni}}
-function giveStk(){S.alb=S.alb||{};const miss=STK.filter(x=>!S.alb[x.id]),k=miss.length&&Math.random()<.65?miss[rand(miss.length)]:STK[rand(STK.length)],dup=!!S.alb[k.id];S.alb[k.id]=(S.alb[k.id]||0)+1;if(dup)S.coins+=10;cele({stk:k,dup});
-  if(!dup&&ALB[k.pi][2].every((_,i)=>S.alb[k.pi+'-'+i])){S.gf=S.gf||{};S.gf[ALB[k.pi][1]]=1;S.coins+=100;cele({pg:k.pi});confetti()}blip(SND.lvl)}
+function giveStk(card){S.alb=S.alb||{};const miss=STK.filter(x=>!S.alb[x.id]),k=miss.length&&Math.random()<.65?miss[rand(miss.length)]:STK[rand(STK.length)],dup=!!S.alb[k.id];S.alb[k.id]=(S.alb[k.id]||0)+1;if(dup)S.coins+=10;if(card){card.stk=k;card.dup=dup}else note(`<span class="ne">${k.e}</span>`,dup?'Doppione: '+k.n+', +10 monete':'Nuova figurina: '+k.n);blip(SND.lvl);
+  if(!dup&&ALB[k.pi][2].every((_,i)=>S.alb[k.pi+'-'+i])){S.gf=S.gf||{};S.gf[ALB[k.pi][1]]=1;S.coins+=100;confetti();if(card)return k.pi;cele({pg:k.pi})}return null}
 const boatReady=()=>S.lv>=2&&now()>=(S.boatAt||0);
 function dockPt(){const e=.45,P=[[-e,-e],[MW+e,-e],[MW+e,MH+e],[-e,MH+e]].map(p=>TPc(p[0],p[1])),b=P.reduce((a,p)=>p[1]>a[1]?p:a);return[b[0],Math.min(WH-12,b[1]+22)]}
 function openCrate(){const dk=dockPt(),c=10+5*S.lv;S.boatAt=now()+(240000+rand(240000))/S.speed;S.coins+=c;floats.push({txt:'+'+c,x:dk[0],y:dk[1]-22,t:0});blip(SND.coin);giveStk()}
@@ -1283,8 +1289,8 @@ const GOALS=[['Raccogli il primo grano',1,()=>stt().harv,20],['Sforna 3 pani',3,
   ['Vendi 5 magliette',5,()=>stt().sold.shirt||0,400],["Costruisci l'osservatorio",1,()=>count('observatory'),500],
   ['Riempi i cuori di un amico',1,()=>Object.values(S.fr||{}).filter(f=>f.l>0).length,120],['Sforna 3 pizze',3,()=>stt().made.pizza||0,200],['Riempi i cuori di 5 amici',5,()=>Object.values(S.fr||{}).filter(f=>f.l>0).length,400],
   ['Trova 10 figurine',10,()=>Object.keys(S.alb||{}).length,150],['Completa una pagina dell\'album',1,()=>ALB.filter((p,pi)=>p[2].every((_,i)=>(S.alb||{})[pi+'-'+i])).length,300]];
-function checkGoals(){S.done=S.done||[];let got=null;GOALS.forEach((g,i)=>{if(!S.done.includes(i)&&g[2]()>=g[1]){S.done.push(i);S.coins+=g[3];got=g;cele({title:g[0],coins:g[3],tier:TIER(i)})}});if(!got)return false;
-  blip(SND.lvl);confetti();if(S.done.length===GOALS.length&&!S.fin){S.fin=true;sheet={k:'fin'};placing=null;edit=false}save();return true}
+function checkGoals(){S.done=S.done||[];let got=null;GOALS.forEach((g,i)=>{if(!S.done.includes(i)&&g[2]()>=g[1]){S.done.push(i);S.coins+=g[3];got=g;if(TIER(i)>1){cele({title:g[0],coins:g[3],tier:TIER(i)});confetti()}else note(cup(TIER(i),28,true),'Obiettivo: '+g[0].toLowerCase()+', +'+g[3]+' monete')}});if(!got)return false;
+  blip(SND.lvl);if(S.done.length===GOALS.length&&!S.fin){S.fin=true;sheet={k:'fin'};placing=null;edit=false}save();return true}
 const ART={bakery:'il forno',mill:'il mulino',cows:'la stalla',coop:'il pollaio',dairy:'il caseificio',sugar:'lo zuccherificio',sweets:'la confetteria',textile:'la sartoria'};
 function hint(){const t=now(),F=S.objs.filter(o=>o.t==='field'),ripe=F.find(o=>o.c&&o.e<=t);
   if(ripe)return{m:'Il raccolto è pronto! Tocca un campo che luccica.',o:ripe};
