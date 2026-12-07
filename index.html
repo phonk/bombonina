@@ -162,7 +162,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.62</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.63</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1510,7 +1510,7 @@ const A={
   speed:x=>{S.speed=+x},
   mute:()=>{mute=!mute;try{localStorage.setItem('borgo-mute',mute?'1':'0')}catch(e){}blip(SND.hi)},
   reset:(x,el)=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Tocca ancora per ricominciare';setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent='Ricomincia'}},3000);return false}
-    S=fresh();while(S.orders.length<maxOrders())S.orders.push(gen());placing=null;sheet=null;edit=false;sel=null;walkers=[];applyLand();clearGround();reindex();syncWalkers();resize()}};
+    S=fresh();while(S.orders.length<maxOrders())S.orders.push(gen());placing=null;sheet=null;edit=false;sel=null;walkers=[];celeb=[];renderCeleb();barK='';applyLand();clearGround();reindex();storyInit();syncWalkers();resize();{const[X,Y]=TPc(6.25,9);camX=X-VW/2;camY=Y-VH/2;clampCam()}sheet={k:'hello'}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(A[b.dataset.a](b.dataset.x,b)!==false){save();ui()}});
 document.addEventListener('pointerdown',()=>{if(music&&!MU.timer)musicOn()});document.addEventListener('visibilitychange',()=>{document.hidden?musicOff():(music&&MU.gain&&musicOn());if(document.hidden)cloudPush(1)});addEventListener('pagehide',()=>cloudPush(1));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(sheet||placing||edit)){sheet=null;placing=null;edit=false;ui()}});
