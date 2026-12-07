@@ -130,7 +130,7 @@ footer a{color:#9aa0d0}
 <li><i data-ic="zz"></i> la bottega è ferma, dalle qualcosa da fare.</li>
 <li><i data-ic="excl"></i> sul negozio: c'è un ordine che puoi già consegnare.</li>
 <li><i data-ic="heart"></i> tocca un abitante e ti saluta.</li>
-<li><b>Alberi da frutto.</b> Melo, ciliegio e arancio sono in Costruisci, Fattoria. Quando sopra un albero compare il frutto, toccalo: raccogli in un colpo tutti gli alberi pronti dello stesso tipo. La frutta finisce nel fienile e i clienti lo ordinano come il resto.</li>
+<li><b>Alberi da frutto.</b> Arrivano più avanti: il melo al livello 9, il ciliegio all'11, l'arancio al 13, in Costruisci, Fattoria. Con la frutta fai crostate, marmellata d'arance, gelato alla frutta, macedonia e torta di frutta. Quando sopra un albero compare il frutto, toccalo: raccogli in un colpo tutti gli alberi pronti dello stesso tipo. La frutta finisce nel fienile e i clienti lo ordinano come il resto.</li>
 <li><b>Animali.</b> La cuccia porta un cane e la cesta un gatto. Girano lì intorno: toccali.</li>
 <li>Non ricordi cos'è un edificio? Toccalo: in basso compare il nome e a cosa serve.</li>
 </ul>
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.76</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.77</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -581,6 +581,84 @@ orange:`
 ...ONNNnnO..
 ....OOOOO...
 ............
+............`,
+applepie:`
+............
+...OOOOOO...
+..OBBBBBBO..
+.OBYBYYBYBO.
+.OBBBBBBBBO.
+.OBYBYYBYBO.
+.OBYBYYBYBO.
+.OBBBBBBBBO.
+.OBYBYYBYBO.
+..OBBBBBBO..
+...OOOOOO...
+............`,
+cherrypie:`
+............
+...OOOOOO...
+..OBBBBBBO..
+.OBRBRRBRBO.
+.OBBBBBBBBO.
+.OBRBRRBRBO.
+.OBRBRRBRBO.
+.OBBBBBBBBO.
+.OBRBRRBRBO.
+..OBBBBBBO..
+...OOOOOO...
+............`,
+marmalade:`
+............
+...OOOOOO...
+...OYYYYO...
+..OOOOOOOO..
+..ONNNNNNO..
+..ONWWWWNO..
+..ONWNNWNO..
+..ONWWWWNO..
+..ONNNNNNO..
+..OnNNNNnO..
+...OOOOOO...
+............`,
+fruitice:`
+.....RR.....
+....OOOO....
+...ONNNNO...
+..ONWNNNNO..
+..ONNNNNnO..
+..ONNNNnnO..
+..OOOOOOOO..
+...OBbBBO...
+...OBBbBO...
+....OBBO....
+....OBbO....
+.....OO.....`,
+macedonia:`
+............
+............
+..OOOOOOOO..
+.ORNGRYNGRO.
+.OYRNGRNYGO.
+.OOOOOOOOOO.
+.OWWWWWWWWO.
+..OWWWWWWO..
+..OWWWWWMO..
+...OWWWMO...
+....OOOO....
+............`,
+fruitcake:`
+....OOOO....
+...ORNGRO...
+..OOOOOOOO..
+.OWWWWWWWWO.
+.OWRWNWGWRO.
+.OYYYYYYYYO.
+.OCCCCCCCCO.
+.OYYYYYYYYO.
+.OCCCCCCCCO.
+.OYYYYYYYYO.
+..OOOOOOOO..
 ............`,
 strawberry:`
 ............
@@ -1078,7 +1156,10 @@ const G={
   cookie:{n:'Biscotti',f:'bakery',lv:3,t:70,in:{wheat:2,egg:1},v:30},cheese:{n:'Formaggio',f:'dairy',lv:4,t:90,in:{milk:2},v:44},
   cake:{n:'Torta di carote',f:'bakery',lv:4,t:120,in:{carrot:2,egg:2},v:60},sugar:{n:'Zucchero',f:'sugar',lv:5,t:60,in:{cane:2},v:26},
   candy:{n:'Caramelle',f:'sweets',lv:6,t:150,in:{sugar:2,milk:1},v:80},cloth:{n:'Stoffa',f:'textile',lv:7,t:120,in:{cotton:2},v:34},shirt:{n:'Maglietta',f:'textile',lv:8,t:180,in:{cloth:2},v:85},
-  pizza:{n:'Pizza',f:'bakery',lv:5,t:100,in:{wheat:2,cheese:1},v:75},jam:{n:'Marmellata',f:'sweets',lv:6,t:110,in:{strawberry:3,sugar:1},v:72},icecream:{n:'Gelato',f:'dairy',lv:7,t:140,in:{milk:2,sugar:1,strawberry:1},v:98}};
+  pizza:{n:'Pizza',f:'bakery',lv:5,t:100,in:{wheat:2,cheese:1},v:75},jam:{n:'Marmellata',f:'sweets',lv:6,t:110,in:{strawberry:3,sugar:1},v:72},icecream:{n:'Gelato',f:'dairy',lv:7,t:140,in:{milk:2,sugar:1,strawberry:1},v:98},
+  applepie:{n:'Crostata di mele',f:'bakery',lv:9,t:160,in:{apple:3,wheat:2,egg:1},v:110},cherrypie:{n:'Crostata di ciliegie',f:'bakery',lv:11,t:180,in:{cherry:3,wheat:2,sugar:1},v:140},
+  marmalade:{n:'Marmellata d\'arance',f:'sweets',lv:13,t:170,in:{orange:3,sugar:1},v:150},fruitice:{n:'Gelato alla frutta',f:'dairy',lv:15,t:200,in:{milk:2,sugar:1,cherry:2},v:185},
+  macedonia:{n:'Macedonia',f:'sweets',lv:17,t:150,in:{apple:2,cherry:2,orange:2},v:200},fruitcake:{n:'Torta di frutta',f:'bakery',lv:19,t:240,in:{wheat:2,egg:2,apple:2,orange:2},v:260}};
 const B={
   field:{n:'Campo',k:'land',lv:1},
   cottage:{n:'Casetta',k:'home',lv:1,c:30,pop:6,rent:15},house:{n:'Casa',k:'home',lv:3,c:140,pop:16,rent:40,w:2,h:2},flats:{n:'Palazzina',k:'home',lv:6,c:450,pop:40,rent:110,w:2,h:2},
@@ -1089,7 +1170,7 @@ const B={
   bakery:{n:'Forno',k:'fac',lv:1,c:0,need:0,max:3,w:2,h:2},mill:{n:'Mulino',k:'fac',lv:2,c:60,need:10,max:3,w:2,h:2},cows:{n:'Stalla',k:'fac',lv:2,c:90,need:15,max:3,w:2,h:2},
   coop:{n:'Pollaio',k:'fac',lv:3,c:130,need:20,max:3,w:2,h:2},dairy:{n:'Caseificio',k:'fac',lv:4,c:260,need:35,max:3,w:2,h:2},sugar:{n:'Zuccherificio',k:'fac',lv:5,c:420,need:50,max:3,w:2,h:2},
   sweets:{n:'Confetteria',k:'fac',lv:6,c:620,need:70,max:3,w:2,h:2},textile:{n:'Sartoria',k:'fac',lv:7,c:820,need:90,max:3,w:2,h:2},
-  tree:{n:'Albero',k:'decor',lv:1,c:10,xp:2},pine:{n:'Pino',k:'decor',lv:1,c:10,xp:2},apple:{n:'Melo',k:'decor',lv:1,c:60,xp:2,fruit:'apple'},cherrytree:{n:'Ciliegio',k:'decor',lv:5,c:150,xp:3,fruit:'cherry'},orangetree:{n:'Arancio',k:'decor',lv:8,c:300,xp:4,fruit:'orange'},kennel:{n:'Cuccia con cane',k:'decor',lv:3,c:80,xp:3,pet:'dog'},catbed:{n:'Cesta con gatto',k:'decor',lv:3,c:80,xp:3,pet:'cat'},bush:{n:'Cespuglio',k:'decor',lv:1,c:6,xp:1},rock:{n:'Masso',k:'decor',lv:1,c:5,xp:1},flowers:{n:'Aiuola',k:'decor',lv:1,c:8,xp:2},path:{n:'Strada',k:'decor',lv:1,c:2,xp:0},bench:{n:'Panchina',k:'decor',lv:2,c:15,xp:2},lamp:{n:'Lampione',k:'decor',lv:2,c:20,xp:3},hedge:{n:'Siepe',k:'decor',lv:2,c:6,xp:1},sunflowers:{n:'Girasoli',k:'decor',lv:2,c:12,xp:2},pond:{n:'Laghetto',k:'decor',lv:3,c:30,xp:4},picnic:{n:'Tavolo da picnic',k:'decor',lv:3,c:25,xp:3},swing:{n:'Altalena',k:'decor',lv:4,c:40,xp:5},gazebo:{n:'Gazebo',k:'decor',lv:5,c:60,xp:6},carousel:{n:'Giostra',k:'decor',lv:9,c:150,xp:10},pot:{n:'Vaso di fiori',k:'decor',lv:99,c:0,xp:0,gift:1},birdhouse:{n:'Casetta degli uccelli',k:'decor',lv:99,c:0,xp:0,gift:1},gnome:{n:'Nano da giardino',k:'decor',lv:99,c:0,xp:0,gift:1},balloons:{n:'Palloncini',k:'decor',lv:99,c:0,xp:0,gift:1},snowman:{n:'Pupazzo di neve',k:'decor',lv:99,c:0,xp:0,gift:1},doghouse:{n:'Cuccia',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},arch:{n:'Arco di fiori',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},chest:{n:'Forziere',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},rainbow:{n:'Arcobaleno',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},dig:{n:'Terra smossa',k:'dig',lv:1},market:{n:'Piazza del mercato',k:'decor',lv:99,c:0,xp:0,w:2,h:2,work:1},port:{n:'Porto',k:'decor',lv:99,c:0,xp:0,w:2,h:2,work:1},townhall:{n:'Municipio',k:'decor',lv:99,c:0,xp:0,w:2,h:2,work:1},belltower:{n:'Campanile',k:'mon',lv:99,c:0,xp:0,w:4,h:4},lighthouse:{n:'Faro',k:'decor',lv:10,c:250,xp:15},statue:{n:"Statua d'oro",k:'decor',lv:1,c:0,xp:20,once:1,fin:1},
+  tree:{n:'Albero',k:'decor',lv:1,c:10,xp:2},pine:{n:'Pino',k:'decor',lv:1,c:10,xp:2},apple:{n:'Melo',k:'decor',lv:9,c:300,xp:4,fruit:'apple'},cherrytree:{n:'Ciliegio',k:'decor',lv:11,c:500,xp:5,fruit:'cherry'},orangetree:{n:'Arancio',k:'decor',lv:13,c:800,xp:6,fruit:'orange'},kennel:{n:'Cuccia con cane',k:'decor',lv:3,c:80,xp:3,pet:'dog'},catbed:{n:'Cesta con gatto',k:'decor',lv:3,c:80,xp:3,pet:'cat'},bush:{n:'Cespuglio',k:'decor',lv:1,c:6,xp:1},rock:{n:'Masso',k:'decor',lv:1,c:5,xp:1},flowers:{n:'Aiuola',k:'decor',lv:1,c:8,xp:2},path:{n:'Strada',k:'decor',lv:1,c:2,xp:0},bench:{n:'Panchina',k:'decor',lv:2,c:15,xp:2},lamp:{n:'Lampione',k:'decor',lv:2,c:20,xp:3},hedge:{n:'Siepe',k:'decor',lv:2,c:6,xp:1},sunflowers:{n:'Girasoli',k:'decor',lv:2,c:12,xp:2},pond:{n:'Laghetto',k:'decor',lv:3,c:30,xp:4},picnic:{n:'Tavolo da picnic',k:'decor',lv:3,c:25,xp:3},swing:{n:'Altalena',k:'decor',lv:4,c:40,xp:5},gazebo:{n:'Gazebo',k:'decor',lv:5,c:60,xp:6},carousel:{n:'Giostra',k:'decor',lv:9,c:150,xp:10},pot:{n:'Vaso di fiori',k:'decor',lv:99,c:0,xp:0,gift:1},birdhouse:{n:'Casetta degli uccelli',k:'decor',lv:99,c:0,xp:0,gift:1},gnome:{n:'Nano da giardino',k:'decor',lv:99,c:0,xp:0,gift:1},balloons:{n:'Palloncini',k:'decor',lv:99,c:0,xp:0,gift:1},snowman:{n:'Pupazzo di neve',k:'decor',lv:99,c:0,xp:0,gift:1},doghouse:{n:'Cuccia',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},arch:{n:'Arco di fiori',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},chest:{n:'Forziere',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},rainbow:{n:'Arcobaleno',k:'decor',lv:99,c:0,xp:0,gift:1,alb:1},dig:{n:'Terra smossa',k:'dig',lv:1},market:{n:'Piazza del mercato',k:'decor',lv:99,c:0,xp:0,w:2,h:2,work:1},port:{n:'Porto',k:'decor',lv:99,c:0,xp:0,w:2,h:2,work:1},townhall:{n:'Municipio',k:'decor',lv:99,c:0,xp:0,w:2,h:2,work:1},belltower:{n:'Campanile',k:'mon',lv:99,c:0,xp:0,w:4,h:4},lighthouse:{n:'Faro',k:'decor',lv:10,c:250,xp:15},statue:{n:"Statua d'oro",k:'decor',lv:1,c:0,xp:20,once:1,fin:1},
   barn:{n:'Fienile',k:'fixed',w:2,h:2},shop:{n:'Negozio',k:'fixed',w:2,h:2}};
 const BASEW=[[14,1],[15,1],[16,1],[14,2],[15,2],[16,2],[15,3]],WATER=new Set(BASEW.map(p=>p.join(',')));
 const KEY='borgo-v3',nm=k=>(C[k]||G[k]||F[k]).n,val=k=>(C[k]||G[k]||F[k]).v,need=l=>Math.round(10*l**1.75+2);
@@ -1155,7 +1236,8 @@ function renderCeleb(){const el=$('celeb'),c=celeb[0];if(!c){el.className='celeb
   el.className='celeb on';el.innerHTML=`<div class="ccard"><div class="rays"></div>${c.lv?starBig(c.lv):c.fr?`<div class="bigh"><img alt="" src="${url(SP.peep[c.who].r[0])}">${ic('heart')}</div>`:cup(c.tier,132)}<h2>${c.lv?'Livello '+c.lv+'!':c.fr?c.fr+' ti vuole bene!':c.title}</h2><p>${c.lv?'Il paese cresce. Ecco il tuo premio:':c.fr?'Cuori pieni. Ecco il suo regalo:':TCOL[c.tier][2]+' · obiettivo raggiunto'}</p>${c.fr&&c.gift?`<div class="prize">${thumb(c.gift)}<b>${B[c.gift].n}</b></div><p class="unlt">È tua: la trovi in Costruisci, Servizi, e ne metti quante vuoi.</p>`:`<div class="prize">${ic('coin')}<b>+${c.coins}</b></div>`}${pk?`<div class="perk"><b>Nuovo potere: ${pk[0].toLowerCase()}</b><br>${pk[1]}</div>`:''}${c.stk?`<div class="perk stkrow"><span class="ne">${c.stk.e}</span><span><b>${c.dup?'Doppione':'Nuova figurina'}: ${c.stk.n}</b>${c.dup?'<br>Vale 10 monete.':''}</span></div>`:''}${unl.length?`<p class="unlt">Da adesso puoi avere:</p><div class="unl">${unl.map(([i,n])=>`<span>${i}${n}</span>`).join('')}</div>`:''}<button class="go tog" data-a="cnext">${celeb.length>1?'Avanti':'Evviva!'}</button></div>`}
 function cele(c){celeb.push(c);if(celeb.length===1)renderCeleb()}
 function addXp(n){S.xp+=n;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;const coins=15*S.lv;S.coins+=coins;const c={lv:S.lv,coins},pg=giveStk(c);cele(c);if(pg!=null)cele({pg});blip(SND.lvl);confetti()}}
-function pool(){return Object.keys(C).filter(k=>C[k].lv<=S.lv).concat(Object.keys(G).filter(k=>G[k].lv<=S.lv&&has(G[k].f)),Object.keys(F).filter(k=>S.objs.some(o=>B[o.t].fruit===k)))}
+const hasTree=k=>S.objs.some(o=>B[o.t].fruit===k);
+function pool(){return Object.keys(C).filter(k=>C[k].lv<=S.lv).concat(Object.keys(G).filter(k=>G[k].lv<=S.lv&&has(G[k].f)&&Object.keys(G[k].in).every(a=>!F[a]||hasTree(a))),Object.keys(F).filter(hasTree))}
 const favOf=ni=>FAV[ni%FAV.length],frGet=n=>(S.fr||{})[n]||{h:0,l:0},hcap=f=>Math.min(6,3+f.l);
 function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Math.random()-.5),n=big?Math.min(3,p.length):1+rand(Math.min(3,p.length)),items={};let v=0;
   if(!big&&p.includes(fv)&&Math.random()<.55){p.splice(p.indexOf(fv),1);p.unshift(fv)}
