@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
 <title>Bombonina</title>
 <meta name="description" content="Bombonina: un paesino da coltivare e far crescere, senza niente da comprare.">
 <meta name="theme-color" content="#1b1d3c">
@@ -28,7 +28,7 @@
    LAYOUT: screen on top, three chunky buttons, cream dialog boxes slide up */
 :root{--ink:#3a2a48;--cream:#fff8e0;--tan:#f0deb0;--pink:#ff9cbc;--amber:#ffc46b;--night:#1b1d3c}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--night);color:var(--cream);font:500 18px/1.3 "Fredoka","Nunito",system-ui,sans-serif;overflow-x:clip}
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}#unz{position:absolute;z-index:99999;display:none;background:var(--pink);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font:700 16px/1.2 inherit;box-shadow:0 3px 0 var(--ink);transform-origin:0 0}html,body{margin:0;background:var(--night);color:var(--cream);font:500 18px/1.3 "Fredoka","Nunito",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:var(--ink);background:var(--cream);border:3px solid var(--ink);border-radius:10px;min-height:44px;cursor:pointer;padding:6px 12px;box-shadow:0 4px 0 var(--ink)}
 button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.86</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.87</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1678,7 +1678,14 @@ setInterval(()=>{const t=now();let ch=false;
   if(checkGoals())ch=true;
   if(ch){save();renderHud();if(sheet&&sheet.k!=='seed')renderSheet()}renderGuide();live();cloudPush()},500);
 document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=ic(e.dataset.ic));const mn=$('man');try{if(localStorage.getItem('borgo-man')==='0')mn.open=false}catch(e){}mn.addEventListener('toggle',()=>{try{localStorage.setItem('borgo-man',mn.open?'1':'0')}catch(e){}});
-TH=0;buildSprites();for(const id in B)THUMB[id]=url(sprite({t:id,x:1,y:1},0));setTrig();if(ANG)buildSprites();reindex();syncWalkers();resize();{const[X,Y]=TPc(6.25+(S.off||0),9+(S.off||0));camX=X-VW/2;camY=Y-VH/2}clampCam();{const n0=storyInit();if(isNew)sheet={k:'hello'};else if(n0)sheet={k:'chback',x:n0};else{const bk=backRows();if(bk)sheet={k:'back',x:bk}}}syncWalkers();ui();$('biO').innerHTML=thumb('shop');$('biB').innerHTML=thumb('barn');$('biG').innerHTML=cup(2,34);requestAnimationFrame(loop);cloudInit();webInit();document.addEventListener('visibilitychange',()=>{if(!document.hidden)webPoll()});
+TH=0;buildSprites();for(const id in B)THUMB[id]=url(sprite({t:id,x:1,y:1},0));setTrig();if(ANG)buildSprites();reindex();syncWalkers();resize();{const[X,Y]=TPc(6.25+(S.off||0),9+(S.off||0));camX=X-VW/2;camY=Y-VH/2}clampCam();{const n0=storyInit();if(isNew)sheet={k:'hello'};else if(n0)sheet={k:'chback',x:n0};else{const bk=backRows();if(bk)sheet={k:'back',x:bk}}}syncWalkers();ui();$('biO').innerHTML=thumb('shop');$('biB').innerHTML=thumb('barn');$('biG').innerHTML=cup(2,34);{// niente zoom della pagina: la mappa ha il suo. Se lo schermo resta ingrandito lo stesso, un tasto lo riporta normale.
+  for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+  document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.target!==cv)e.preventDefault()},{passive:false});
+  const vv=window.visualViewport,vp=document.getElementById('vp'),bt=document.createElement('button');bt.id='unz';bt.type='button';bt.textContent='Schermo ingrandito: tocca qui';document.body.appendChild(bt);
+  const fix=()=>{const c='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no';vp.setAttribute('content','width=device-width, initial-scale=1.001, minimum-scale=1.001, maximum-scale=1.001');setTimeout(()=>vp.setAttribute('content',c),60);window.scrollTo(0,window.scrollY)};
+  const chk=()=>{if(!vv)return;const z=vv.scale>1.03;bt.style.display=z?'block':'none';if(z){bt.style.left=(vv.pageLeft+8/vv.scale)+'px';bt.style.top=(vv.pageTop+8/vv.scale)+'px';bt.style.transform='scale('+1/vv.scale+')'}};
+  if(vv){vv.addEventListener('resize',chk);vv.addEventListener('scroll',chk)}bt.addEventListener('click',()=>{fix();setTimeout(chk,300)})}
+requestAnimationFrame(loop);cloudInit();webInit();document.addEventListener('visibilitychange',()=>{if(!document.hidden)webPoll()});
 {const hm=/^#s=([zj][\w-]+)$/.exec(location.hash);if(hm){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}unpack(hm[1]).then(o=>{if(okSave(o)){LINKSAVE=o;sheet={k:'link'};ui()}else toast('Il link non contiene una partita valida')}).catch(()=>toast('Il link non contiene una partita valida'))}}
 }
 </script>
