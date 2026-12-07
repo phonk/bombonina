@@ -162,7 +162,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.61</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.62</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1054,7 +1054,7 @@ function fresh(){const objs=[],add=(t,x,y,e)=>objs.push({t,x,y,...e});
   [[2,8],[3,8],[4,8],[2,9],[3,9],[4,9]].forEach(([x,y])=>add('field',x,y,{c:null}));
   [[0,0],[1,0],[2,1],[5,0],[8,1],[12,0],[17,0],[17,5],[0,11],[17,10],[16,14],[1,14],[13,10],[6,13],[0,3],[10,0]].forEach(([x,y])=>add('tree',x,y));
   [[13,3],[1,5],[7,9]].forEach(([x,y])=>add('flowers',x,y));
-  const paths=[];for(let x=0;x<MW;x++)paths.push(x+',6');for(let y=7;y<MH;y++)paths.push('9,'+y);
+  const paths=[];for(let x=0;x<18;x++)paths.push(x+',6');for(let y=7;y<16;y++)paths.push('9,'+y);
   return{v:3,coins:50,xp:0,lv:1,speed:1,sowAll:false,m1:1,m2:1,objs,paths,inv:{},fac:{bakery:[]},rentAt:now(),orders:[]}}
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const AWAY=S&&S.seen?now()-S.seen:0,SEEN0=S&&S.seen||0;
@@ -1166,7 +1166,10 @@ const OY=150,landN=()=>S.land||0,LNAME={school:'la scuola',police:'la polizia',f
 function shiftAll(d){if(!d)return;for(const o of S.objs){o.x+=d;o.y+=d}S.paths=S.paths.map(k=>{const[x,y]=k.split(',').map(Number);return(x+d)+','+(y+d)})}
 function landMig(){if(S.m5)return;S.m5=1;let need=0;for(const o of S.objs){if(o.t==='dig')continue;const b=B[o.t];need=Math.max(need,o.x+(b.w||1)-18,o.y+(b.h||1)-16)}for(const k of S.paths){const[x,y]=k.split(',').map(Number);need=Math.max(need,x-17,y-15)}
   let r=0;while(r<60){const q=landReq(r+1);if(pop()>=q.pop&&(!q.has||has(q.has)))r++;else break}const E=Math.max(need,2*r),sh=fl((E-need)/2);S.land=r;S.ext=E;S.off=sh;S.objs=S.objs.filter(o=>o.t!=='dig'||(o.x<18+need&&o.y<16+need));shiftAll(sh)}
-function applyLand(){landMig();const n=S.ext||0,off=S.off||0;WATER.clear();for(const[x,y]of BASEW)WATER.add((x+off)+','+(y+off));MW=18+n;MH=16+n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+110;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
+function landFix(){if(S.m8)return;S.m8=1;const r=S.land||0;let mn=1e9,mxx=0,mxy=0;for(const o of S.objs){if(o.t==='dig')continue;const b=B[o.t];mn=Math.min(mn,o.x,o.y);mxx=Math.max(mxx,o.x+(b.w||1));mxy=Math.max(mxy,o.y+(b.h||1))}if(mn>1e8)mn=0;
+  const d=Math.max(r-(S.off||0),-mn);shiftAll(d);S.off=(S.off||0)+d;const E=Math.max(2*r,mxx+d-18,mxy+d-16,0),W=18+E,H=16+E,n0=S.paths.length,inb2=(x,y)=>x>=0&&y>=0&&x<W&&y<H;S.ext=E;
+  S.paths=S.paths.filter(k=>{const[x,y]=k.split(',').map(Number);return inb2(x,y)});S.coins+=(n0-S.paths.length)*2;S.objs=S.objs.filter(o=>o.t!=='dig'||inb2(o.x,o.y))}
+function applyLand(){landMig();landFix();const n=S.ext||0,off=S.off||0;WATER.clear();for(const[x,y]of BASEW)WATER.add((x+off)+','+(y+off));MW=18+n;MH=16+n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+110;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
 function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u0,v0]=Mp((ca+cb)/2,(cb-ca)/2),u=u0+1,v=v0+1;S.land=landN()+1;S.off=(S.off||0)+1;S.ext=(S.ext||0)+2;shiftAll(1);applyLand();clearGround();reindex();walkers=[];syncWalkers();for(let i=0;i<3;i++)[()=>addDig(0,0,MW,1),()=>addDig(0,MH-1,MW,MH),()=>addDig(0,0,1,MH),()=>addDig(MW-1,0,MW,MH)][rand(4)]();resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
 function setTrig(){const r=ANG*Math.PI/180;RC=Math.cos(r);RS=Math.sin(r);TH=r}
 const Vp=(u,v)=>{const du=u-CU,dv=v-CV;return[CC+du*RC-dv*RS,CC+du*RS+dv*RC]},Mp=(a,b)=>{const da=a-CC,db=b-CC;return[CU+da*RC+db*RS,CV-da*RS+db*RC]};
