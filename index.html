@@ -149,7 +149,7 @@ footer a{color:#9aa0d0}
 <li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e una figurina.</li>
 <li><b>Scavare.</b> Dove vedi la terra smossa con una X rossa, tocca e scava: trovi una figurina o delle monete. Ne spunta di nuova col tempo, e sempre sulla terra appena arrivata.</li>
 <li><b>L'album.</b> In Traguardi, alla voce Album, ci sono 24 figurine in quattro pagine. Ne arriva una anche a ogni nuovo livello. Ogni pagina completa regala una decorazione che non si trova altrove. I doppioni valgono 10 monete.</li>
-<li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: contano gli abitanti, e per alcuni allargamenti servono anche la scuola, la polizia, i vigili del fuoco e l'ospedale. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Compare prato in più su due lati, e quello che hai costruito resta dov'è.</li>
+<li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: contano gli abitanti, e per alcuni allargamenti servono anche la scuola, la polizia, i vigili del fuoco e l'ospedale. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Compare una striscia di prato in più su due lati, e quello che hai costruito resta dov'è.</li>
 <li><b>Bentornato.</b> Quando riapri il gioco dopo un po', un biglietto ti dice cosa è successo mentre eri via.</li>
 </ul>
 <h3>Altre cose utili</h3>
@@ -161,7 +161,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.50</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.51</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1156,8 +1156,8 @@ function canBuild(id){const b=B[id];if(b.k==='mon')return has(id)?'Già fatto':S
 /* ================= world ================= */
 let ANG=0;try{const a=localStorage.getItem('bomb-ang');ANG=a!=null?(+a||0):((+localStorage.getItem('bomb-rot')||0)%4)*90}catch(e){}
 const OY=150,landN=()=>{if(S.land==null)S.land=S.lv<4?0:fl((S.lv-4)/3)+1;return S.land},LNAME={school:'la scuola',police:'la polizia',firehouse:'i vigili del fuoco',hospital:"l'ospedale"},landReq=n=>({pop:n<=6?[30,70,120,200,300,400][n-1]:400+(n-6)*150,has:{1:'school',2:'police',3:'firehouse',6:'hospital'}[n]}),landTxt=()=>{const r=landReq(landN()+1);return r.pop+' abitanti'+(r.has?' e '+LNAME[r.has]:'')},landReady=()=>{const r=landReq(landN()+1);return pop()>=r.pop&&(!r.has||has(r.has))};let OX,WW,WH,CU,CV,CC,RC=1,RS=0;
-function applyLand(){const n=landN();MW=18+4*n;MH=16+4*n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+110;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
-function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);applyLand();clearGround();reindex();for(let i=0;i<3;i++)rand(2)?addDig(MW-4,0,MW,MH):addDig(0,MH-4,MW,MH);resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
+const landExt=()=>{if(S.ext==null)S.ext=4*landN();return S.ext};function applyLand(){const n=landExt();MW=18+n;MH=16+n;WW=(MW+MH)*16+56;OX=WW/2;WH=OY+(MW+MH)*8+110;CU=MW/2;CV=MH/2;CC=(MW+MH)/4}applyLand();
+function growLand(){const ca=(camX+VW/2-OX)/16,cb=(camY+VH/2-OY)/8,[u,v]=Mp((ca+cb)/2,(cb-ca)/2);applyLand();clearGround();reindex();for(let i=0;i<3;i++)rand(2)?addDig(MW-1,0,MW,MH):addDig(0,MH-1,MW,MH);resize();const[X,Y]=TPc(u,v);camX=X-VW/2;camY=Y-VH/2;clampCam()}
 function setTrig(){const r=ANG*Math.PI/180;RC=Math.cos(r);RS=Math.sin(r);TH=r}
 const Vp=(u,v)=>{const du=u-CU,dv=v-CV;return[CC+du*RC-dv*RS,CC+du*RS+dv*RC]},Mp=(a,b)=>{const da=a-CC,db=b-CC;return[CU+da*RC+db*RS,CV-da*RS+db*RC]};
 const TPc=(u,v)=>{const[a,b]=Vp(u,v);return[(a-b)*16+OX,(a+b)*8+OY]};
@@ -1522,7 +1522,7 @@ setInterval(()=>{const t=now();let ch=false;
   if(evTick(t))ch=true;
   {const nk=nightK()>.5;if(wasNight&&!nk)for(const w of walkers)if(w.ni!=null){const h=homeOf(w.ni);if(h){const[x,y]=spot(h);w.x=w.tx=x;w.y=w.ty=y;w.wait=Math.random()*3}}wasNight=nk}
   if((S.lv>=3||S.digAt!=null)&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
-  if(landReady()&&!celeb.length&&!sheet&&!placing&&!edit){S.land=landN()+1;growLand();cele({land:1});blip(SND.lvl);ch=true}
+  if(landReady()&&!celeb.length&&!sheet&&!placing&&!edit){S.ext=landExt()+1;S.land=landN()+1;growLand();cele({land:1});blip(SND.lvl);ch=true}
   {const c=CH[S.ch];if(!S.end&&c&&c.work&&S.lv>=c.lv&&!(S.wA||{})[c.work]&&!celeb.length&&!sheet&&!placing&&!edit){S.wA=S.wA||{};S.wA[c.work]=1;cele({workNew:c.work});blip(SND.lvl);ch=true}}
   if(opusWait()&&!S.opusA&&!celeb.length&&!sheet&&!placing&&!edit){S.opusA=1;cele({opusNew:1});blip(SND.lvl);confetti();ch=true}
   if(seasonNow()!==SEASON){SEASON=seasonNow();LEAF=LEAFS[SEASON];buildSprites();reindex();toast(SEAT[SEASON])}
