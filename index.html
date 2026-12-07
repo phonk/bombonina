@@ -160,7 +160,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.41</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.42</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1000,7 +1000,7 @@ const CH=[
   {ni:16,lv:8,it:{shirt:5},has:'cinema',stk:3,c:400,ask:'Zio Ale torna solo se c\'è il cinema. E servono cinque magliette per la squadra.',say:'Finalmente un cinema! Queste figurine le ho tenute da parte per voi.'},
   {ni:0,ni2:1,lv:10,it:{icecream:3},has:'library',stk:2,c:600,ask:'Gina e Beppe, i vicini di sempre, tornano per la biblioteca. E per tre gelati.',say:'Un libro, un gelato e i vicini di una volta.'},
   {all:[2,3,5,6,7,8,9],ni:2,lv:12,pop:150,has:'pool',stk:3,c:1000,ask:'Gli altri tornano tutti insieme, quando il paese avrà 150 abitanti e una piscina.',say:'Siamo tornati tutti. Manca una cosa sola, la più grande.'},
-  {bell:1,lv:13}];
+  {bell:1,lv:20}];
 const OPUS=[{b:'Campanile',n:'Il campanile',art:'il campanile',ask:'Il campanile. Quando suoneranno le campane, Bombonina sarà di nuovo un paese.',parts:['le fondamenta','la torre','la cella delle campane','le campane'],end:'Suonano le campane!',it:[{bread:20,cheese:10},{pizza:12,cake:12,shirt:6},{candy:12,jam:12,icecream:8},{shirt:16,icecream:16,pizza:20}]},
   {b:'Torre dell\'orologio',n:'La torre dell\'orologio',art:'la torre dell\'orologio',ask:'La torre dell\'orologio. Quando batterà la prima ora, Bombonina sarà di nuovo un paese.',parts:['le fondamenta','la torre','il quadrante','il tetto e le lancette'],end:'L\'orologio batte la prima ora!',it:[{bread:16,egg:16},{cheese:14,cloth:12},{candy:14,cookie:16},{shirt:18,cake:16,jam:14}]},
   {b:'Grande faro',n:'Il grande faro',art:'il grande faro',ask:'Il grande faro. Quando si accenderà, tutti sapranno che a Bombonina c\'è di nuovo qualcuno.',parts:['le fondamenta','la torre','la lanterna','la luce'],end:'Il faro si accende!',it:[{bread:16,milk:20},{pizza:14,sugar:16},{icecream:12,shirt:8},{candy:16,icecream:16,cheese:20}]},
@@ -1099,7 +1099,7 @@ function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Mat
 const chName=c=>c.bell?opus().n:c.all?'Tutti gli altri':c.ni2!=null?NAMES[c.ni]+' e '+NAMES[c.ni2]:NAMES[c.ni],chFaces=c=>c.bell?[]:c.all?c.all:c.ni2!=null?[c.ni,c.ni2]:[c.ni],face=ni=>`<img alt="" src="${url(SP.peep[ni%PN].r[0])}">`;
 const chItems=()=>{const c=CH[S.ch];return!c?{}:c.bell?Object.fromEntries(Object.entries(opus().it[S.bell||0]||{}).map(([k,n])=>[k,S.helpers?Math.ceil(n/2):n])):c.it||{}};
 const opusWait=()=>!S.end&&!!CH[S.ch]&&!!CH[S.ch].bell&&S.lv>=CH[S.ch].lv&&!has('belltower');
-function chReady(){const c=CH[S.ch];if(!c||S.end||S.lv<c.lv)return false;if(c.bell&&!has('belltower'))return false;if((c.has&&!has(c.has))||(c.pop&&pop()<c.pop))return false;return Object.entries(chItems()).every(([k,n])=>inv(k)>=n)}
+function chReady(){const c=CH[S.ch];if(!c||S.end||(S.lv<c.lv&&!(c.bell&&has('belltower'))))return false;if(c.bell&&!has('belltower'))return false;if((c.has&&!has(c.has))||(c.pop&&pop()<c.pop))return false;return Object.entries(chItems()).every(([k,n])=>inv(k)>=n)}
 function chPrize(c,quiet){S.coins+=c.c||0;if(c.gift){S.gf=S.gf||{};S.gf[c.gift]=1}if(c.boat)S.boatRich=1;if(c.dig){S.digAt=0;if(!quiet)for(let i=0;i<2;i++)addDig(0,0,MW,MH)}if(c.stk&&!quiet)for(let i=0;i<c.stk;i++)giveStk()}
 function chGo(){if(!chReady())return false;const c=CH[S.ch];Object.entries(chItems()).forEach(([k,n])=>S.inv[k]-=n);blip(SND.lvl);confetti();
   if(c.bell){S.bell=(S.bell||0)+1;bump.set(S.objs.find(o=>o.t==='belltower'),performance.now());if(S.bell>=BELL.length){S.end=1;S.ch=CH.length;S.coins+=2000;try{localStorage.setItem('bomb-opus',S.opus||0)}catch(e){}cele({end:1})}else{if(S.bell===2&&!S.helpers){S.helpers=1;cele({helpers:1});syncWalkers()}else note(ic('star'),opus().b+': pezzo '+S.bell+' di '+BELL.length+' finito. Ora tocca a: '+opus().parts[S.bell]+'.')}return}
@@ -1135,7 +1135,7 @@ function backRows(){const t=now();if(isNew||AWAY<600000)return null;const rows=[
   const nd=S.orders.filter(o=>o.items&&Object.entries(o.items).every(([k,n])=>inv(k)+(made[k]||0)>=n)).length;if(nd)rows.push([ic('excl'),nd===1?'Un cliente che puoi servire subito':nd+' clienti che puoi servire subito']);
   if(!rows.length)return null;const m=Math.round(AWAY/60000),d=m<60?m+' minuti':m<90?'un\'ora':m<2880?Math.round(m/60)+' ore':Math.round(m/1440)+' giorni';return{d,rows}}
 while(S.orders.length<maxOrders())S.orders.push(gen());
-function canBuild(id){const b=B[id];if(b.k==='mon')return has(id)?'Già fatto':S.ch>=CH.length-1?'':'Arriva con la storia';if(b.gift)return(S.gf||{})[id]?'':b.alb?'Premio dell\'album':'Regalo di un amico';if(b.fin&&!S.fin)return'Premio finale';
+function canBuild(id){const b=B[id];if(b.k==='mon')return has(id)?'Già fatto':S.ch>=CH.length-1?(S.lv<CH[CH.length-1].lv?'Arriva al livello '+CH[CH.length-1].lv:''):'Arriva con la storia';if(b.gift)return(S.gf||{})[id]?'':b.alb?'Premio dell\'album':'Regalo di un amico';if(b.fin&&!S.fin)return'Premio finale';
   if(b.once&&has(id))return'Già fatto';if(b.max&&has(id)&&count(id)>=(S.lv>=30?3:S.lv>=15?2:1))return count(id)>=3?'Ne hai già '+count(id):count(id)>1||S.lv>=15?'Il terzo al livello 30':'Il secondo al livello 15';if(S.lv<b.lv)return'Livello '+b.lv;
   if(b.k==='home'&&pop()+b.pop>cap())return'Paese pieno, servono Servizi';
   if(b.k==='fac'&&pop()<b.need)return'Servono '+b.need+' abitanti';
