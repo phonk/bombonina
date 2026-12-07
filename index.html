@@ -133,7 +133,7 @@ footer a{color:#9aa0d0}
 <h3>La storia</h3>
 <ul>
 <li>Bombonina era piena di gente, poi sono andati via tutti. In Obiettivi, alla voce Storia, c'è sempre qualcuno che aspetta: ti dice cosa gli serve per tornare. Quando ce l'hai nel fienile, premi Consegna.</li>
-<li>Chi torna lo vedi passeggiare in paese con il suo nome sopra la testa, e ti lascia un regalo.</li>
+<li>Chi torna prende casa: quando ingrandisci vedi il suo nome sotto una delle tue case e sopra la sua testa mentre passeggia. Ogni mattina esce di lì. E ti lascia un regalo.</li>
 <li>L'ultimo capitolo è una grande opera, diversa da una partita all'altra: può essere il campanile, la torre dell'orologio, il grande faro o il mulino a vento. Scegli dove metterla (è enorme: occupa 4 caselle per 4) e la costruisci in quattro pezzi. A metà arriva una barca piena di gente che dà una mano, e da lì serve la metà. Quando è finita la storia si chiude, e puoi continuare a giocare o ricominciare con un'opera diversa.</li>
 </ul>
 <h3>Amici, eventi e stagioni</h3>
@@ -141,7 +141,7 @@ footer a{color:#9aa0d0}
 <li><b>Amici.</b> Ogni cliente ha i suoi cuori e una cosa che adora. Ogni consegna riempie un cuore, due se nell'ordine c'è la sua cosa preferita. A cuori pieni ti fa un regalo: una decorazione che non si compra, oppure monete. Nel negozio, alla voce Amici, li vedi tutti.</li>
 <li><b>Eventi.</b> Ogni tanto succede qualcosa, e in alto compare un'etichetta col tempo che resta. Con la pioggia i campi crescono in metà tempo. Al mercato un prodotto vale il doppio. L'ordine speciale è grosso, paga il triplo e scade.</li>
 <li><b>Giorno e notte.</b> Il sole tramonta ogni pochi minuti: si accendono le finestre e i lampioni, e gli abitanti vanno a dormire. Cambiano anche le stagioni, con i loro colori: d'inverno nevica.</li>
-<li><b>Da un dispositivo all'altro.</b> Se giochi dentro Claude con il tuo account, la partita ti segue da sola: la ritrovi su ogni dispositivo dove apri Bombonina con lo stesso account. Altrove, in Partita c'è «Crea il link»: lo apri sull'altro dispositivo e la partita arriva lì. Resta anche il codice da copiare e incollare.</li>
+<li><b>Da un dispositivo all'altro.</b> Se giochi dentro Claude con il tuo account, la partita ti segue da sola: la ritrovi su ogni dispositivo dove apri Bombonina con lo stesso account. Sul sito, in Partita c'è «Salvataggio online»: il gioco ti dà un codice del paese, lo scrivi una volta sull'altro dispositivo e da lì si allineano da soli. In alternativa c'è «Crea il link»: lo apri sull'altro dispositivo e la partita arriva lì. Resta anche il codice da copiare e incollare.</li>
 <li><b>Strade.</b> Le strade servono per costruire: case, servizi e botteghe si possono mettere solo accanto a una strada. Campi e decorazioni vanno dove vuoi. Una strada costa 2 monete a casella: la trovi in Costruisci, Arredo. Quello che hai già costruito lontano dalle strade resta e funziona.</li>
 <li><b>Servizi nuovi.</b> Dal livello 10 al 35 arrivano dieci servizi nuovi, sempre più grandi: biblioteca, piscina, teatro, stadio, ospedale, museo, stazione, luna park, università, castello.</li>
 <li><b>Doppioni.</b> I servizi li puoi costruire più volte: un secondo pozzo o una seconda scuola fanno altro posto, così il paese non resta mai bloccato. Anche le botteghe: dal livello 15 ne puoi avere due per tipo, dal livello 30 tre. Lavorano insieme e fanno più cose nello stesso tempo. Ogni doppione costa più del precedente.</li>
@@ -160,7 +160,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.30</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.31</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -229,6 +229,7 @@ footer a{color:#9aa0d0}
 .say{font-size:18px;font-style:italic;position:relative}
 .chap{border:3px solid var(--ink);border-radius:12px;background:#fff3c4;padding:8px 10px;margin-top:8px;text-align:center}.chap h3{margin:2px 0 4px;font-size:20px}.chap .goals{text-align:left}.chap .bk b{margin-left:auto}.bk.ok{background:#e4f6d8}
 .backs{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 6px}.backs span{display:flex;flex-direction:column;align-items:center;width:58px}.backs img{height:38px;width:auto}.backs small{font-size:12px;line-height:1.1;text-align:center}
+.wcode{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.04em;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:2px 8px;white-space:nowrap}
 .shelf{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px 0;justify-items:center;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 6px;margin-bottom:10px}.shelf svg{width:100%;max-width:30px;height:auto}
 .celeb{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:#1b1d3cb8;padding:16px}.celeb.on{display:flex}
 .ccard{position:relative;overflow:hidden;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);padding:16px 18px 18px;width:100%;max-width:350px;text-align:center;animation:cpop .5s cubic-bezier(.2,1.5,.4,1)}
@@ -931,9 +932,9 @@ SP.pond=iso(1,1,6,g=>{const[a,b]=g.P(.5,.5);g.el(a,b,12,6,'#b8bcd0');g.el(a,b-.6
     stage((g,st)=>{if(st>=2){g.cyl(1,1,11,6,42,'#ffffff','#d8dce8','#eceef6');for(const z of[13,24,35])g.cyl(1,1,11.2,z,z+5.5,'#f05848','#c43838','#f05848')}
       if(st>=3){g.cyl(1,1,14,42,45,'#aeb2c8','#8088a4','#c8ccdc');g.cyl(1,1,7,45,56,st>=4?'#fff6b0':'#e4e8f4',st>=4?'#ffd84a':'#c0c6dc','#eceef6')}
       if(st>=4){g.cone(1,1,9.5,56,70,'#f05848','#c43838');const l=g.P(1,1,51);g.P(1,1,99);g.el(l[0],l[1],17*F,6*F,'rgba(255,236,130,.45)',0);const t=g.P(1,1,70);g.dot(t[0],t[1]-2,3,'#ffd020',.8)}}),
-    stage((g,st)=>{if(st>=2){g.cyl(1,1,13,6,38,'#f8eed4','#dcc8a0','#ece0c4');const d=g.P(1,1.42,6);g.P(1,1,60);g.r(d[0]-2.4*F,d[1]-9*F,4.8*F,9*F,DOOR);const w=g.P(1,1.4,26);g.el(w[0]-3,w[1],4,5.5,WIND,.8)}
-      if(st>=3)g.cone(1,1,15,38,58,'#a86438','#7c4420');
-      if(st>=4){const h=g.P(1.3,1.3,40);g.P(1,1,99);for(let i=0;i<4;i++){const an=Math.PI/4+i*Math.PI/2,L=26*F,x=h[0]+Math.cos(an)*L,y=h[1]+Math.sin(an)*L,px=-Math.sin(an)*4*F,py=Math.cos(an)*4*F,x0=h[0]+Math.cos(an)*6*F,y0=h[1]+Math.sin(an)*6*F;g.poly([[x0,y0],[x,y],[x+px,y+py],[x0+px,y0+py]],'#ffffff',1);g.line(h,[x,y],INK,2)}g.dot(h[0],h[1],4.4,'#ffd020',1)}})]}
+    stage((g,st)=>{if(st>=2){g.cyl(1,1,13,6,52,'#f8eed4','#dcc8a0','#ece0c4');const d=g.P(1,1.42,6);g.P(1,1,60);g.r(d[0]-2.4*F,d[1]-9*F,4.8*F,9*F,DOOR);for(const z of[24,38]){const w=g.P(1,1.4,z);g.el(w[0]-3,w[1],4,5.5,WIND,.8)}}
+      if(st>=3)g.cone(1,1,15,52,74,'#a86438','#7c4420');
+      if(st>=4){const h=g.P(1.3,1.3,54);g.P(1,1,99);for(let i=0;i<4;i++){const an=Math.PI/4+i*Math.PI/2,L=26*F,x=h[0]+Math.cos(an)*L,y=h[1]+Math.sin(an)*L,px=-Math.sin(an)*4*F,py=Math.cos(an)*4*F,x0=h[0]+Math.cos(an)*6*F,y0=h[1]+Math.sin(an)*6*F;g.poly([[x0,y0],[x,y],[x+px,y+py],[x0+px,y0+py]],'#ffffff',1);g.line(h,[x,y],INK,2)}g.dot(h[0],h[1],4.4,'#ffd020',1)}})]}
 SP.library=iso(2,2,44,g=>{lot(g);hut(g,.25,.25,1.75,1.55,17,8,'cream','teal',{hip:1});g.box(.3,1.55,1.7,1.85,0,1.5,'#f6f8ff','#e4e8f4','#c8d0e4');for(const u of[.45,.8,1.2,1.55])g.cyl(u,1.72,2,1.5,15,'#ffffff','#d8dce8','#eceef6');g.box(.3,1.55,1.7,1.85,15,17,'#f6f8ff','#e4e8f4','#c8d0e4')});
 SP.pool=iso(2,2,30,g=>{lot(g,'#f0e8d4');g.box(.25,.25,1.75,1.75,0,2,'#e8f4fc','#c8d8e8','#a8bcd0');g.top(.42,.42,1.58,1.58,2.1,'#58c8f8',.7);for(let i=0;i<4;i++){const p=g.P(.62+i*.26,.75+(i%2)*.45,2.2);g.line([p[0]-2.2,p[1]],[p[0]+2.2,p[1]],'#d8f4ff',.7)}g.box(.28,.28,.62,.5,2,10,'#ff9838','#ffe878','#e8c040');g.cyl(1.6,.42,1.2,2,13,'#ffffff','#d8dce8','#f05848');g.box(1.36,.36,1.64,.48,12,13,'#58b0f8','#3c90e8','#2868c0')});
 SP.theatre=iso(2,2,50,g=>{lot(g);const[wl,wr]=WALLS.red;g.box(.25,.3,1.75,1.65,0,20,'#b83030',wl,wr);g.wl(.85,1.15,1.65,0,10,DOOR);g.wl(.45,.65,1.65,6,13,'#ffe878',.5);g.wl(1.35,1.55,1.65,6,13,'#ffe878',.5);g.wr(.5,.8,1.75,6,13,WIND);g.wr(1.15,1.45,1.75,6,13,WIND);g.gable(.2,.25,1.8,1.7,20,30,'#ffdc60','#f8c020','#fff0c0','#d09810');for(const u of[.4,1.6])g.cyl(u,1.8,1.8,0,18,'#ffffff','#d8dce8','#eceef6')});
@@ -991,12 +992,12 @@ const CH=[
   {ni:0,ni2:1,lv:10,it:{icecream:3},has:'library',stk:2,c:600,ask:'Gina e Beppe, i vicini di sempre, tornano per la biblioteca. E per tre gelati.',say:'Un libro, un gelato e i vicini di una volta.'},
   {all:[2,3,5,6,7,8,9],ni:2,lv:12,pop:150,has:'pool',stk:3,c:1000,ask:'Gli altri tornano tutti insieme, quando il paese avrà 150 abitanti e una piscina.',say:'Siamo tornati tutti. Manca una cosa sola, la più grande.'},
   {bell:1,lv:13}];
-const OPUS=[{b:'Campanile',n:'Il campanile',art:'il campanile',ask:'Il campanile. Quando suoneranno le campane, Bombonina sarà di nuovo un paese.',parts:['le fondamenta','la torre','la cella delle campane','le campane'],end:'Suonano le campane!'},
-  {b:'Torre dell\'orologio',n:'La torre dell\'orologio',art:'la torre dell\'orologio',ask:'La torre dell\'orologio. Quando batterà la prima ora, Bombonina sarà di nuovo un paese.',parts:['le fondamenta','la torre','il quadrante','il tetto e le lancette'],end:'L\'orologio batte la prima ora!'},
-  {b:'Grande faro',n:'Il grande faro',art:'il grande faro',ask:'Il grande faro. Quando si accenderà, tutti sapranno che a Bombonina c\'è di nuovo qualcuno.',parts:['le fondamenta','la torre','la lanterna','la luce'],end:'Il faro si accende!'},
-  {b:'Mulino a vento',n:'Il grande mulino a vento',art:'il grande mulino a vento',ask:'Il grande mulino a vento. Quando gireranno le pale, Bombonina sarà di nuovo un paese.',parts:['le fondamenta','la torre','il tetto','le pale'],end:'Le pale girano!'}];
+const OPUS=[{b:'Campanile',n:'Il campanile',art:'il campanile',ask:'Il campanile. Quando suoneranno le campane, Bombonina sarà di nuovo un paese.',parts:['le fondamenta','la torre','la cella delle campane','le campane'],end:'Suonano le campane!',it:[{bread:20,cheese:10},{pizza:12,cake:12,shirt:6},{candy:12,jam:12,icecream:8},{shirt:16,icecream:16,pizza:20}]},
+  {b:'Torre dell\'orologio',n:'La torre dell\'orologio',art:'la torre dell\'orologio',ask:'La torre dell\'orologio. Quando batterà la prima ora, Bombonina sarà di nuovo un paese.',parts:['le fondamenta','la torre','il quadrante','il tetto e le lancette'],end:'L\'orologio batte la prima ora!',it:[{bread:16,egg:16},{cheese:14,cloth:12},{candy:14,cookie:16},{shirt:18,cake:16,jam:14}]},
+  {b:'Grande faro',n:'Il grande faro',art:'il grande faro',ask:'Il grande faro. Quando si accenderà, tutti sapranno che a Bombonina c\'è di nuovo qualcuno.',parts:['le fondamenta','la torre','la lanterna','la luce'],end:'Il faro si accende!',it:[{bread:16,milk:20},{pizza:14,sugar:16},{icecream:12,shirt:8},{candy:16,icecream:16,cheese:20}]},
+  {b:'Mulino a vento',n:'Il grande mulino a vento',art:'il grande mulino a vento',ask:'Il grande mulino a vento. Quando gireranno le pale, Bombonina sarà di nuovo un paese.',parts:['le fondamenta','la torre','il tetto','le pale'],end:'Le pale girano!',it:[{bread:24,feed:20},{cake:14,cheese:12},{cloth:14,jam:12},{pizza:20,cookie:20,shirt:14}]}];
 const opus=()=>OPUS[S.opus||0];
-const BELL=[{bread:20,cheese:10},{pizza:12,cake:12,shirt:6},{candy:12,jam:12,icecream:8},{shirt:16,icecream:16,pizza:20}];
+const BELL={length:4};
 const ALB=[['Animali','doghouse',[['🐱','Gatto'],['🐶','Cane'],['🦆','Papera'],['🐰','Coniglio'],['🦔','Riccio'],['🦊','Volpe']]],['Fiori','arch',[['🌼','Margherita'],['🌷','Tulipano'],['🌻','Girasole'],['🌹','Rosa'],['🌸','Fiore di pesco'],['🌺','Ibisco']]],
   ['Tesori','chest',[['🐚','Conchiglia'],['🔑','Chiave antica'],['💎','Diamante'],['👑','Corona'],['🍾','Bottiglia del pirata'],['🧭','Bussola']]],['Cielo','rainbow',[['☀️','Sole'],['🌙','Luna'],['⭐','Stella'],['🌈','Arcobaleno'],['☁️','Nuvola'],['☄️','Cometa']]]];
 const STK=ALB.flatMap((p,pi)=>p[2].map((x,si)=>({id:pi+'-'+si,e:x[0],n:x[1],pi})));
@@ -1086,13 +1087,16 @@ function gen(big){const ni=rand(NAMES.length),fv=favOf(ni),p=pool().sort(()=>Mat
   p.slice(0,n).forEach(k=>{const q=(C[k]?2+rand(5):(G[k].v>40?1+rand(2):1+rand(3)))+(big?2:0);items[k]=q;v+=val(k)*q});
   return{items,coins:Math.round(v*(big?3.75:1.25))+3,xp:Math.max(2,Math.round(v/(big?2:4))),who:ni%8,ni}}
 const chName=c=>c.bell?opus().n:c.all?'Tutti gli altri':c.ni2!=null?NAMES[c.ni]+' e '+NAMES[c.ni2]:NAMES[c.ni],chFaces=c=>c.bell?[]:c.all?c.all:c.ni2!=null?[c.ni,c.ni2]:[c.ni],face=ni=>`<img alt="" src="${url(SP.peep[ni%8].r[0])}">`;
-const chItems=()=>{const c=CH[S.ch];return!c?{}:c.bell?Object.fromEntries(Object.entries(BELL[S.bell||0]||{}).map(([k,n])=>[k,S.helpers?Math.ceil(n/2):n])):c.it||{}};
+const chItems=()=>{const c=CH[S.ch];return!c?{}:c.bell?Object.fromEntries(Object.entries(opus().it[S.bell||0]||{}).map(([k,n])=>[k,S.helpers?Math.ceil(n/2):n])):c.it||{}};
 function chReady(){const c=CH[S.ch];if(!c||S.end||S.lv<c.lv)return false;if(c.bell&&!has('belltower'))return false;if((c.has&&!has(c.has))||(c.pop&&pop()<c.pop))return false;return Object.entries(chItems()).every(([k,n])=>inv(k)>=n)}
 function chPrize(c,quiet){S.coins+=c.c||0;if(c.gift){S.gf=S.gf||{};S.gf[c.gift]=1}if(c.boat)S.boatRich=1;if(c.dig){S.digAt=0;if(!quiet)for(let i=0;i<2;i++)addDig(0,0,MW,MH)}if(c.stk&&!quiet)for(let i=0;i<c.stk;i++)giveStk()}
 function chGo(){if(!chReady())return false;const c=CH[S.ch];Object.entries(chItems()).forEach(([k,n])=>S.inv[k]-=n);blip(SND.lvl);confetti();
   if(c.bell){S.bell=(S.bell||0)+1;bump.set(S.objs.find(o=>o.t==='belltower'),performance.now());if(S.bell>=BELL.length){S.end=1;S.ch=CH.length;S.coins+=2000;try{localStorage.setItem('bomb-opus',S.opus||0)}catch(e){}cele({end:1})}else{if(S.bell===2&&!S.helpers){S.helpers=1;cele({helpers:1});syncWalkers()}else note(ic('star'),opus().b+': pezzo '+S.bell+' di '+BELL.length+' finito. Ora tocca a: '+opus().parts[S.bell]+'.')}return}
   chPrize(c);S.ch++;cele({ch:S.ch-1});syncWalkers()}
 function storyInit(){if(S.opus==null){if(S.bell||has('belltower'))S.opus=0;else{let last=-1;try{const v=localStorage.getItem('bomb-opus');if(v!=null)last=+v}catch(e){}do S.opus=rand(OPUS.length);while(S.opus===last)}}B.belltower.n=opus().b;{const bt=S.objs.find(o=>o.t==='belltower');if(bt&&!room('belltower',bt.x,bt.y,bt)){S.objs.splice(S.objs.indexOf(bt),1);reindex();setTimeout(()=>toast('La grande opera ora è più grande: scegli di nuovo dove metterla'),1500)}}if(S.ch!=null)return 0;S.ch=0;let n=0;if(!isNew)while(S.ch<CH.length-1){const c=CH[S.ch];if(S.lv<c.lv||(c.has&&!has(c.has))||(c.pop&&pop()<c.pop)||Object.entries(c.it).some(([k,q])=>((stt().sold||{})[k]||0)<q))break;chPrize(c,true);S.ch++;n++}return n}
+const homeOf=ni=>{const h=S.objs.filter(o=>B[o.t].k==='home'),i=backNi().indexOf(ni);return h.length&&i>=0?h[i%h.length]:null};
+function nameTag(n,X,Y){ctx.font='600 4.2px system-ui,sans-serif';const tw=ctx.measureText(n).width+4;ctx.fillStyle='rgba(255,253,244,.92)';ctx.strokeStyle=INK;ctx.lineWidth=.5;ctx.beginPath();ctx.roundRect(X-tw/2,Y-3,tw,6,2);ctx.fill();ctx.stroke();ctx.fillStyle=INK;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,X,Y+.2)}
+let wasNight=false;
 const backNi=()=>CH.slice(0,Math.min(S.ch||0,CH.length)).flatMap(chFaces);
 function giveStk(card){S.alb=S.alb||{};const miss=STK.filter(x=>!S.alb[x.id]),k=miss.length&&Math.random()<.65?miss[rand(miss.length)]:STK[rand(STK.length)],dup=!!S.alb[k.id];S.alb[k.id]=(S.alb[k.id]||0)+1;if(dup)S.coins+=10;if(card){card.stk=k;card.dup=dup}else note(`<span class="ne">${k.e}</span>`,dup?'Doppione: '+k.n+', +10 monete':'Nuova figurina: '+k.n);blip(SND.lvl);
   if(!dup&&ALB[k.pi][2].every((_,i)=>S.alb[k.pi+'-'+i])){S.gf=S.gf||{};S.gf[ALB[k.pi][1]]=1;S.coins+=100;confetti();if(card)return k.pi;cele({pg:k.pi})}return null}
@@ -1181,7 +1185,7 @@ const rect=(o,f=0)=>{const b=B[o.t],w=b.w||1,h=b.h||1,s=sprite(o,f),[va,vb]=Vp(o
 let walkers=[],floats=[];
 function spot(home){for(let i=0;i<300;i++){const x=home?home.x+rand(6)-2:rand(MW),y=home?home.y+1+rand(4):rand(MH);if(free(x,y))return[x,y]}return[9,6]}
 function mk(k,home){const[x,y]=spot(home);return{k,x,y,tx:x,ty:y,dir:'d',ph:0,wait:Math.random()*2,skin:rand(8),hop:0,home:home?{x:home.x,y:home.y}:null}}
-function syncWalkers(){const want=Math.min(14,3+fl(pop()/6))+(S.helpers?8:0);walkers=walkers.filter(w=>w.ni==null||backNi().includes(w.ni));for(const ni of backNi())if(!walkers.some(w=>w.ni===ni)){const w=mk('v');w.ni=ni;w.skin=ni%8;walkers.push(w)}while(walkers.filter(w=>w.k==='v'&&w.ni==null).length<want)walkers.push(mk('v'));
+function syncWalkers(){const want=Math.min(14,3+fl(pop()/6))+(S.helpers?8:0);walkers=walkers.filter(w=>w.ni==null||backNi().includes(w.ni));for(const ni of backNi())if(!walkers.some(w=>w.ni===ni)){const w=mk('v',homeOf(ni));w.ni=ni;w.skin=ni%8;walkers.push(w)}while(walkers.filter(w=>w.k==='v'&&w.ni==null).length<want)walkers.push(mk('v'));
   for(const[fac,kind,n]of[['cows','cow',2],['coop','hen',3]]){const o=S.objs.find(o=>o.t===fac);if(o&&!walkers.some(w=>w.k===kind))for(let i=0;i<n;i++)walkers.push(mk(kind,o))}
   if(!has('cows'))walkers=walkers.filter(w=>w.k!=='cow');if(!has('coop'))walkers=walkers.filter(w=>w.k!=='hen')}
 function stepWalker(w,dt){if(w.hop>0)w.hop-=dt;const at=w.x===w.tx&&w.y===w.ty;
@@ -1233,15 +1237,17 @@ function draw(t){const NK=nightK(),f=fl(t/450),cx=Math.round(camX*scale)/scale,c
     for(let i=0;i<(b.w||1);i++)for(let j=0;j<(b.h||1);j++){const[X,Y]=TPc(placing.x+i+.5,placing.y+j+.5),hs=ok?SP.hiOk:SP.hiNo;D(hs,X-hs.ax-cx,Y-hs.ay-cy)}
     if(placing.id!=='path'){const o=Object.assign({},placing.mv||{t:placing.id},{x:placing.x,y:placing.y});const r=rect(o,f);list.push({k:r.k+.01,o,r,ghost:1})}}
   list.sort((a,b)=>a.k-b.k);
+  let RES=null;if(RR>1.6&&S.ch>0){RES=new Map();const h=S.objs.filter(o=>B[o.t].k==='home');if(h.length)backNi().forEach((ni,i)=>{const o=h[i%h.length];RES.has(o)?RES.get(o).push(ni):RES.set(o,[ni])})}
   for(const e of list){
     if(e.w&&e.w.k==='v'&&NK>.9)continue;
     if(e.w){const w=e.w,X=(e.c[0]-e.c[1])*16+OX-cx,Y=(e.c[0]+e.c[1])*8+OY-cy,mv=w.x!==w.tx||w.y!==w.ty,hop=w.hop>0?Math.sin((.4-w.hop)/.4*Math.PI)*5:0,left=isLeft(w.dir);
       ctx.fillStyle='rgba(20,50,20,.25)';ctx.beginPath();ctx.ellipse(X,Y+.5,4,1.8,0,0,7);ctx.fill();
-      if(w.k==='v'){D(SP.peep[w.skin][left?'l':'r'][mv?fl(w.ph)%2:0],X-6,Y-15-hop-(mv?Math.abs(Math.sin(w.ph*1.6))*.8:0));if(w.ni!=null&&RR>1.6){const n=NAMES[w.ni];ctx.font='600 4.2px system-ui,sans-serif';const tw=ctx.measureText(n).width+4;ctx.fillStyle='rgba(255,253,244,.92)';ctx.strokeStyle=INK;ctx.lineWidth=.5;ctx.beginPath();ctx.roundRect(X-tw/2,Y-23-hop,tw,6,2);ctx.fill();ctx.stroke();ctx.fillStyle=INK;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,X,Y-19.8-hop)}}
+      if(w.k==='v'){D(SP.peep[w.skin][left?'l':'r'][mv?fl(w.ph)%2:0],X-6,Y-15-hop-(mv?Math.abs(Math.sin(w.ph*1.6))*.8:0));if(w.ni!=null&&RR>1.6)nameTag(NAMES[w.ni],X,Y-20-hop)}
       else{const s=SP[w.k][left?'l':'r'];D(s,X-s.lw/2,Y-s.lh+1.5-hop-(mv?fl(w.ph)%2:0))}continue}
     const{o,r}=e;if(e.ghost){ctx.globalAlpha=.7;D(r.s,r.px-cx,r.py-cy);ctx.globalAlpha=1}else{if(o.t==='mill'&&busy('mill')&&!r.s.hubF)blades(r.px-cx+r.s.hub[0],r.py-cy+r.s.hub[1],t/650);drawObj(r,o,cx,cy,t)}
     if(sel&&sel.has(o)){ctx.globalAlpha=.55+Math.sin(t/200)*.25;D(SP.hiOk,r.px+r.s.ax-SP.hiOk.ax-cx,r.py+r.s.ay-SP.hiOk.ay-cy);ctx.globalAlpha=1}
     if(o.t==='mill'&&busy('mill')&&!e.ghost&&r.s.hubF)blades(r.px-cx+r.s.hub[0],r.py-cy+r.s.hub[1],t/650);
+    if(RES&&!e.ghost&&RES.has(o)){const L=RES.get(o);nameTag(NAMES[L[0]]+(L.length>1?' +'+(L.length-1):''),r.px-cx+r.s.ax,r.py-cy+r.s.ay+7)}
     if(o.t==='dig'&&!e.ghost){const ph=(t/1100+hsh(o.x,o.y,5))%1;star4(r.px+r.s.ax-cx+5,r.py+r.s.ay-cy-5,Math.sin(ph*Math.PI)*2.6)}
     if(o.t==='field'&&!e.ghost){const st=stage(o);if(st){const cs=st===4?SP.crop[o.c+4]:SP.crop['s'+(st===1?1:2)];D(cs,r.px+r.s.ax-cs.ax-cx,r.py+r.s.ay-cs.ay-cy);
       if(st===4){const ph=(t/900+hsh(o.x,o.y,3))%1,k=fl(t/900+hsh(o.x,o.y,3));star4(r.px+r.s.ax-cx-8+hsh(o.x,o.y,k)*16,r.py+r.s.ay-cy-10+hsh(o.y,o.x,k)*8,Math.sin(ph*Math.PI)*2.4)}}}}
@@ -1286,13 +1292,21 @@ const DEV=Math.random().toString(36).slice(2,10),INART=!!(window.claude&&typeof 
 function okSave(o){if(!o||o.v!==3||!Array.isArray(o.objs)||!Array.isArray(o.paths))return false;const lv=+o.lv||1,n=lv<4?0:fl((lv-4)/3)+1,w=18+2*n,h=16+2*n;return o.objs.every(x=>x&&B[x.t]&&x.x>=0&&x.y>=0&&x.x<w&&x.y<h)}
 function adopt(o,msg){o.inv=o.inv||{};o.fac=o.fac||{};o.orders=Array.isArray(o.orders)?o.orders:[];for(const x of o.objs)if(B[x.t].k==='fac'&&!Array.isArray(o.fac[x.t]))o.fac[x.t]=[];o.m1=o.m2=1;
   S=o;placing=null;sheet=null;edit=false;sel=null;celeb=[];renderCeleb();walkers=[];applyLand();clearGround();while(S.orders.length<maxOrders())S.orders.push(gen());S.done=S.done||GOALS.map((g,i)=>g[2]()>=g[1]?i:-1).filter(i=>i>=0);reindex();storyInit();syncWalkers();resize();toast(msg);blip(SND.lvl)}
+const WEBAPI=!INART&&/(^|\.)alessandrobonino\.com$|^phonk\.github\.io$/.test(location.hostname)?'https://alessandrobonino.com/bombonina/sync.php':'';let wcode='',webOk=null,webTake=false,webTimer=0;try{wcode=localStorage.getItem('bomb-code')||''}catch(e){}
+const webRef=code=>({get:async()=>{const r=await fetch(WEBAPI+'?c='+code,{cache:'no-store'});if(r.status===404)return{exists:false,data:()=>undefined};if(!r.ok)throw{code:'unavailable'};const d=await r.json();return{exists:true,data:()=>d}},
+  set:async d=>{const r=await fetch(WEBAPI+'?c='+code,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw{code:r.status===429||r.status>=500?'unavailable':'invalid_argument'}}});
+async function webPoll(){if(!clRef||!wcode||document.hidden)return;try{cloudSnap(await clRef.get())}catch(e){if(clSt==='wait'){clSt='slow';reSave()}}}
+function webStart(code,take){wcode=code;try{localStorage.setItem('bomb-code',code)}catch(e){}clRef=webRef(code);clSt='wait';clFirst=true;clT=0;webTake=!!take;clearInterval(webTimer);webTimer=setInterval(webPoll,30000);webPoll()}
+function webStop(){clearInterval(webTimer);clRef=null;clSt='off';wcode='';try{localStorage.removeItem('bomb-code')}catch(e){}}
+const newCode=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789',b=new Uint8Array(12);crypto.getRandomValues(b);return[...b].map((x,i)=>(i&&i%4===0?'-':'')+A[x%A.length]).join('')};
+function webInit(){if(!WEBAPI)return;fetch(WEBAPI+'?ping=1',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{webOk=!!(d&&d.ok);if(webOk&&wcode)webStart(wcode);reSave()}).catch(()=>{webOk=false;reSave()})}
 function reSave(){if(!sheet||sheet.k!=='save')return;const v=($('impt')||{}).value||'';$('sheet').dataset.k='';renderSheet();if($('impt'))$('impt').value=v}
 const prog=o=>(+o.lv||1)*1e9+(+o.xp||0)*1e3+(o.objs?o.objs.length:0);
 function cloudSnap(sn){if(sn.metadata&&(sn.metadata.fromCache||sn.metadata.hasPendingWrites))return;const d=sn.exists?sn.data():null;let o=null;if(d&&typeof d.j==='string')try{o=JSON.parse(d.j)}catch(e){}
   const first=clFirst;clFirst=false;if(clSt==='wait'||clSt==='slow')clSt='on';const rs=()=>{reSave()};
-  if(!o||!okSave(o)){if(first)clDirty=true;rs();return}
+  if(!o||!okSave(o)){if(first){if(webTake){webTake=false;webStop();toast('Codice non trovato: controlla di averlo scritto giusto');blip(SND.no)}else clDirty=true}rs();return}
   if(first){let synced=false;try{synced=!!localStorage.getItem('bomb-cl');localStorage.setItem('bomb-cl','1')}catch(e){}
-    if(isNew||(synced?d.t>SEEN0:prog(o)>prog(S))){clT=d.t;isNew=false;adopt(o,'Ho ripreso la partita dal tuo account');save();ui();clDirty=false}else clDirty=true;rs();return}
+    if(isNew||webTake||(synced?d.t>SEEN0:prog(o)>prog(S))){webTake=false;clT=d.t;isNew=false;adopt(o,'Ho ripreso la partita dal tuo account');save();ui();clDirty=false}else clDirty=true;rs();return}
   if(d.dev!==DEV&&d.t>clT){clT=d.t;adopt(o,'Partita aggiornata da un altro dispositivo');save();ui();clDirty=false}}
 async function cloudPush(force){if(clSt!=='on'||!clRef||clBusy||!clDirty)return;if(!force&&(document.hidden||Date.now()-clLast<20000))return;clBusy=true;clDirty=false;clLast=Date.now();const t=S.seen=now();
   try{await clRef.set({j:JSON.stringify(S),t,dev:DEV,lv:S.lv});clT=t}catch(e){const c=e&&e.code;if(c==='invalid_argument'||c==='not_granted'||c==='quota_exceeded')clSt='ro';else clDirty=true}clBusy=false;reSave()}
@@ -1323,9 +1337,10 @@ const SH={
     return head('Costruisci','Scegli, poi tocca la mappa.')+`<div class="tabs">`+[['home','Case'],['farm','Fattoria'],['comm','Servizi'],['decor','Arredo']].map(([k,n])=>`<button class="${btab===k?'on':''}" data-a="btab" data-x="${k}">${n}</button>`).join('')+`</div><div class="list">`+
       list.map(([id,b])=>{const r=canBuild(id);return`<button data-a="pick" data-x="${id}" ${r?'disabled':''}>${thumb(id)}<span><b>${b.n}</b>${(b.k==='fac'||b.k==='comm')&&has(id)?' <small>· ne hai '+count(id)+'</small>':''}<br><small>${desc(id,b)}</small></span><em>${r||(cost(id)?ic('coin')+' '+cost(id):'gratis')}</em></button>`}).join('')+`</div><button class="tog" data-a="edit">Sposta o togli quello che c'è già</button>`},
   save:()=>{const hm=clT?' Ultimo invio alle '+new Date(clT).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'.':'',
-    cl=clSt==='on'?`<p class="evb"><b>Salvataggio nel tuo account Claude: attivo.</b> Apri Bombonina da un altro dispositivo, con lo stesso account Claude, e ritrovi la partita com'è adesso.${hm}</p>`:clSt==='wait'?`<p class="evb">Sto cercando la partita nel tuo account Claude…</p>`:clSt==='slow'?`<p class="evb">Il salvataggio nell'account Claude non risponde ancora. Intanto la partita resta su questo dispositivo.</p>`:clSt==='ro'?`<p class="evb">Qui il salvataggio nell'account Claude non è disponibile per te. La partita resta su questo dispositivo: per spostarla usa il codice qui sotto.</p>`:clSt==='none'?`<p class="evb">Se entri nel tuo account Claude, la partita ti segue da sola su tutti i dispositivi. Intanto resta su questo.</p>`:'',
+    cl=!INART?'':clSt==='on'?`<p class="evb"><b>Salvataggio nel tuo account Claude: attivo.</b> Apri Bombonina da un altro dispositivo, con lo stesso account Claude, e ritrovi la partita com'è adesso.${hm}</p>`:clSt==='wait'?`<p class="evb">Sto cercando la partita nel tuo account Claude…</p>`:clSt==='slow'?`<p class="evb">Il salvataggio nell'account Claude non risponde ancora. Intanto la partita resta su questo dispositivo.</p>`:clSt==='ro'?`<p class="evb">Qui il salvataggio nell'account Claude non è disponibile per te. La partita resta su questo dispositivo: per spostarla usa il codice qui sotto.</p>`:clSt==='none'?`<p class="evb">Se entri nel tuo account Claude, la partita ti segue da sola su tutti i dispositivi. Intanto resta su questo.</p>`:'',
+    wb=!WEBAPI||webOk!==true?'':wcode?`<h3>Salvataggio online</h3><p class="evb">${clSt==='on'?'<b>Attivo.</b> La partita si salva da sola anche online.'+hm:clSt==='slow'?'Il salvataggio online non risponde adesso. Riprovo da solo.':clSt==='ro'?'Il salvataggio online ha rifiutato la partita. Per ora resta su questo dispositivo.':'Mi sto collegando…'}</p><p>Il codice del tuo paese: <b class="wcode">${wcode}</b></p><p>Sull'altro dispositivo apri Bombonina, vai in Partita e scrivilo sotto «Ho già un codice». Chi conosce il codice può aprire questa partita: tienilo per te.</p><div class="acts"><button class="tog go" data-a="webcopy">Copia il codice</button><button class="tog" data-a="weboff">Scollega</button></div>`:`<h3>Salvataggio online</h3><p>Così ritrovi la partita su tutti i tuoi dispositivi: il gioco ti dà un codice del paese, e lo scrivi una volta sola sugli altri.</p><button class="tog go" data-a="webon">Attiva e dammi il codice</button><p style="margin-top:10px"><b>Ho già un codice</b></p><input id="wct" class="code" placeholder="abcd-efgh-jkmn" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%"><button class="tog" data-a="weblink" style="margin-top:6px">Collega questo dispositivo</button><p style="font-size:14px">Collegando, la partita che c'è qui viene sostituita da quella del codice.</p>`,
     lk=INART?'':`<h3>Continua su un altro dispositivo</h3><p>Crea un link con dentro la partita e aprilo sull'altro dispositivo: mandalo con AirDrop, Messaggi o come preferisci.</p>`+(LINK?`<textarea id="lnkt" class="code" readonly rows="3">${LINK}</textarea><div class="acts"><button class="tog go" data-a="lnkcopy">Copia il link</button>${navigator.share?'<button class="tog" data-a="lnkshare">Condividi</button>':''}</div>`:`<button class="tog go" data-a="mklink">Crea il link</button>`);
-    return head('Partita','La partita si salva da sola mentre giochi.')+cl+lk+`<h3>Esporta con un codice</h3><p>Copia questo codice e incollalo nell'altra Bombonina, sempre qui in Partita, sotto Importa.</p><textarea id="expt" class="code" readonly rows="4">${saveCode()}</textarea><button class="tog go" data-a="expcopy">Copia il codice</button>
+    return head('Partita','La partita si salva da sola mentre giochi.')+cl+wb+lk+`<h3>Esporta con un codice</h3><p>Copia questo codice e incollalo nell'altra Bombonina, sempre qui in Partita, sotto Importa.</p><textarea id="expt" class="code" readonly rows="4">${saveCode()}</textarea><button class="tog go" data-a="expcopy">Copia il codice</button>
     <h3>Importa</h3><p>Incolla qui un codice. La partita che c'è adesso su questo dispositivo viene sostituita.</p><textarea id="impt" class="code" rows="4" placeholder="BOMB1..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="tog" data-a="imp">Carica questa partita</button>
     <h3>Da capo</h3><p>Cancella tutto e riparte dal primo campo.</p><button class="tog" data-a="reset">Ricomincia</button>`},
   chback:n=>`<h2>C'è una storia</h2><p>Bombonina una volta era piena di gente, poi sono andati via tutti. Mentre costruivi, qualcuno è già tornato:</p><div class="backs">${backNi().map(ni=>`<span>${face(ni)}<small>${NAMES[ni]}</small></span>`).join('')}</div>${CH[S.ch]?`<p>Adesso aspetta: <b>${chName(CH[S.ch])}</b>. Trovi tutto in Obiettivi, alla voce Storia.</p>`:''}<button class="tog go" data-a="close" style="margin-top:10px">Andiamo avanti</button>`,
@@ -1430,6 +1445,10 @@ const A={
   expcopy:()=>{const t=$('expt');t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Codice copiato'),()=>toast('Seleziona il codice e copialo a mano'))}catch(e){toast('Seleziona il codice e copialo a mano')}return false},
   imp:()=>{let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob(($('impt').value||'').replace(/\s+/g,'').replace(/^BOMB1\./,'')))))}catch(e){}
     if(!okSave(o)){toast('Questo codice non è valido');blip(SND.no);return false}adopt(o,'Partita caricata')},
+  webon:()=>{if(!webOk)return false;webStart(newCode());clDirty=true;reSave();return false},
+  weblink:()=>{const v=(($('wct')||{}).value||'').trim().toLowerCase().replace(/\s+/g,'');if(!/^[a-z0-9]{4}(-[a-z0-9]{4}){2,3}$/.test(v)){toast('Il codice è fatto così: abcd-efgh-jkmn');blip(SND.no);return false}webStart(v,true);reSave();return false},
+  weboff:()=>{webStop();reSave();return false},
+  webcopy:()=>{try{navigator.clipboard.writeText(wcode).then(()=>toast('Codice copiato'),()=>toast('Copialo a mano: '+wcode))}catch(e){toast('Copialo a mano: '+wcode)}return false},
   mklink:()=>{pack().then(z=>{LINK=location.href.split('#')[0]+'#s='+z;reSave()});return false},
   lnkcopy:()=>{const t=$('lnkt');if(!t)return false;t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Link copiato'),()=>toast('Seleziona il link e copialo a mano'))}catch(e){toast('Seleziona il link e copialo a mano')}return false},
   lnkshare:()=>{try{navigator.share({title:'Bombonina',text:'La mia partita di Bombonina',url:LINK}).catch(()=>{})}catch(e){}return false},
@@ -1473,12 +1492,13 @@ setInterval(()=>{const t=now();let ch=false;
   while(S.orders.length<maxOrders()){S.orders.push(gen());ch=true}
   const sg=nDel()+'|'+S.lv;if(sg!==sig){sig=sg;ch=true}
   if(evTick(t))ch=true;
+  {const nk=nightK()>.5;if(wasNight&&!nk)for(const w of walkers)if(w.ni!=null){const h=homeOf(w.ni);if(h){const[x,y]=spot(h);w.x=w.tx=x;w.y=w.ty=y;w.wait=Math.random()*3}}wasNight=nk}
   if(S.lv>=3&&t>=(S.digAt||0)){if(S.objs.filter(o=>o.t==='dig').length<3)addDig(0,0,MW,MH);S.digAt=t+(480000+rand(240000))/S.speed;ch=true}
   if(seasonNow()!==SEASON){SEASON=seasonNow();LEAF=LEAFS[SEASON];buildSprites();reindex();toast(SEAT[SEASON])}
   if(checkGoals())ch=true;
   if(ch){save();renderHud();if(sheet&&sheet.k!=='seed')renderSheet()}renderGuide();live();cloudPush()},500);
 document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=ic(e.dataset.ic));const mn=$('man');try{if(localStorage.getItem('borgo-man')==='0')mn.open=false}catch(e){}mn.addEventListener('toggle',()=>{try{localStorage.setItem('borgo-man',mn.open?'1':'0')}catch(e){}});
-TH=0;buildSprites();for(const id in B)THUMB[id]=url(sprite({t:id,x:1,y:1},0));setTrig();if(ANG)buildSprites();reindex();syncWalkers();resize();{const[X,Y]=TPc(6.25,9);camX=X-VW/2;camY=Y-VH/2}clampCam();{const n0=storyInit();if(isNew)sheet={k:'hello'};else if(n0)sheet={k:'chback',x:n0};else{const bk=backRows();if(bk)sheet={k:'back',x:bk}}}syncWalkers();ui();requestAnimationFrame(loop);cloudInit();
+TH=0;buildSprites();for(const id in B)THUMB[id]=url(sprite({t:id,x:1,y:1},0));setTrig();if(ANG)buildSprites();reindex();syncWalkers();resize();{const[X,Y]=TPc(6.25,9);camX=X-VW/2;camY=Y-VH/2}clampCam();{const n0=storyInit();if(isNew)sheet={k:'hello'};else if(n0)sheet={k:'chback',x:n0};else{const bk=backRows();if(bk)sheet={k:'back',x:bk}}}syncWalkers();ui();requestAnimationFrame(loop);cloudInit();webInit();document.addEventListener('visibilitychange',()=>{if(!document.hidden)webPoll()});
 {const hm=/^#s=([zj][\w-]+)$/.exec(location.hash);if(hm){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}unpack(hm[1]).then(o=>{if(okSave(o)){LINKSAVE=o;sheet={k:'link'};ui()}else toast('Il link non contiene una partita valida')}).catch(()=>toast('Il link non contiene una partita valida'))}}
 }
 </script>
