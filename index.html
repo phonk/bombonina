@@ -149,8 +149,8 @@ footer a{color:#9aa0d0}
 <li><b>Strade.</b> Le strade servono per costruire: case, servizi e botteghe si possono mettere solo accanto a una strada. Campi, decorazioni, pozzo, fontana, stalla e pollaio vanno dove vuoi. Una strada costa 2 monete a casella: la trovi in Costruisci, Servizi. Quello che hai già costruito lontano dalle strade resta e funziona.</li>
 <li><b>Servizi nuovi.</b> Dal livello 10 al 35 arrivano dieci servizi nuovi, sempre più grandi: biblioteca, piscina, teatro, stadio, ospedale, museo, stazione, luna park, università, castello.</li>
 <li><b>Doppioni.</b> I servizi li puoi costruire più volte: un secondo pozzo o una seconda scuola fanno altro posto, così il paese non resta mai bloccato. Anche le botteghe: con la piazza del mercato (livello 14, nella Storia) ne puoi avere due per tipo, con il municipio (livello 18) tre. Lavorano insieme e fanno più cose nello stesso tempo. Ogni doppione costa più del precedente.</li>
-<li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e una figurina.</li>
-<li><b>Scavare.</b> Dove vedi la terra smossa con una X rossa, tocca e scava: trovi una figurina o delle monete. Ne spunta di nuova col tempo, e sempre sulla terra appena arrivata.</li>
+<li><b>La barca.</b> Ogni tanto la barchetta si ferma sotto il paese con un pacco sopra: toccala e apri la cassa. Dentro ci sono monete e, non sempre, una figurina.</li>
+<li><b>Scavare.</b> Dove vedi la terra smossa con una X rossa, tocca e scava: trovi monete oppure una figurina. All'inizio escono soprattutto monete, le figurine diventano più frequenti salendo di livello. Ne spunta di nuova col tempo, e sempre sulla terra appena arrivata.</li>
 <li><b>L'album.</b> In Traguardi, alla voce Album, ci sono 24 figurine in quattro pagine. Ne arriva una anche a ogni nuovo livello. Ogni pagina completa regala una decorazione che non si trova altrove. I doppioni valgono 10 monete.</li>
 <li><b>Terra nuova.</b> Il paese si allarga da solo quando cresce: il primo arriva a 200 abitanti, il secondo a 500 con i vigili del fuoco, il terzo a 800 con l'ospedale, poi uno ogni 400 abitanti in più. I servizi arrivano nell'ordine in cui arrivano in un paese vero: prima scuola e farmacia, poi biblioteca, polizia, cinema e stazione, e solo quando il paese è una città l'ospedale e l'università. Cosa manca per il prossimo lo leggi in Traguardi, Livelli. Il prato cresce di due caselle su tutti i lati, partendo dal centro, e quello che hai costruito resta dov'è.</li>
 <li><b>Bentornato.</b> Quando riapri il gioco dopo un po', un biglietto ti dice cosa è successo mentre eri via.</li>
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.89</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.90</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1259,13 +1259,13 @@ const homeOf=ni=>{const h=S.objs.filter(o=>B[o.t].k==='home'),i=backNi().indexOf
 function nameTag(n,X,Y){ctx.font='600 4.2px system-ui,sans-serif';const tw=ctx.measureText(n).width+4;ctx.fillStyle='rgba(255,253,244,.92)';ctx.strokeStyle=INK;ctx.lineWidth=.5;ctx.beginPath();ctx.roundRect(X-tw/2,Y-3,tw,6,2);ctx.fill();ctx.stroke();ctx.fillStyle=INK;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,X,Y+.2)}
 let wasNight=false;
 const backNi=()=>CH.slice(0,Math.min(S.ch||0,CH.length)).flatMap(chFaces);
-function giveStk(card){S.alb=S.alb||{};const miss=STK.filter(x=>!S.alb[x.id]),k=miss.length&&Math.random()<.65?miss[rand(miss.length)]:STK[rand(STK.length)],dup=!!S.alb[k.id];S.alb[k.id]=(S.alb[k.id]||0)+1;if(dup)S.coins+=10;if(card){card.stk=k;card.dup=dup}else note(`<span class="ne">${k.e}</span>`,dup?'Doppione: '+k.n+', +10 monete':'Nuova figurina: '+k.n);blip(SND.lvl);
+function giveStk(card){S.alb=S.alb||{};const miss=STK.filter(x=>!S.alb[x.id]),k=miss.length&&Math.random()<(S.lv<10?.4:.65)?miss[rand(miss.length)]:STK[rand(STK.length)],dup=!!S.alb[k.id];S.alb[k.id]=(S.alb[k.id]||0)+1;if(dup)S.coins+=10;if(card){card.stk=k;card.dup=dup}else note(`<span class="ne">${k.e}</span>`,dup?'Doppione: '+k.n+', +10 monete':'Nuova figurina: '+k.n);blip(SND.lvl);
   if(!dup&&ALB[k.pi][2].every((_,i)=>S.alb[k.pi+'-'+i])){S.gf=S.gf||{};S.gf[ALB[k.pi][1]]=1;S.coins+=100;confetti();if(card)return k.pi;cele({pg:k.pi})}return null}
 const boatReady=()=>S.lv>=2&&now()>=(S.boatAt||0);
 function dockPt(){const e=.45,P=[[-e,-e],[MW+e,-e],[MW+e,MH+e],[-e,MH+e]].map(p=>TPc(p[0],p[1])),b=P.reduce((a,p)=>p[1]>a[1]?p:a);return[b[0],Math.min(WH-12,b[1]+22)]}
-function openCrate(){const dk=dockPt(),c=(10+5*S.lv)*(S.boatRich?3:1);S.boatAt=now()+(240000+rand(240000))*(S.port?.5:1)/S.speed;S.coins+=c;floats.push({txt:'+'+c,x:dk[0],y:dk[1]-22,t:0});blip(SND.coin);giveStk()}
+function openCrate(){const dk=dockPt(),c=(10+5*S.lv)*(S.boatRich?3:1);S.boatAt=now()+(240000+rand(240000))*(S.port?.5:1)/S.speed;S.coins+=c;floats.push({txt:'+'+c,x:dk[0],y:dk[1]-22,t:0});blip(SND.coin);if(Math.random()<Math.min(1,.25+S.lv*.05))giveStk()}
 function addDig(x0,y0,x1,y1){if(S.digAt==null&&!(S.ch>1))return;for(let i=0;i<300;i++){const x=x0+rand(x1-x0),y=y0+rand(y1-y0);if(free(x,y)&&!PATH.has(x+','+y)){const o={t:'dig',x,y};S.objs.push(o);OCC[x+','+y]=o;return o}}}
-function digUp(o){S.objs.splice(S.objs.indexOf(o),1);reindex();const[X,Y]=TPc(o.x+.5,o.y+.5);puff(X,Y);blip(SND.pick);if(Math.random()<.6)giveStk();else{const c=15+rand(6)*5+S.lv*3;S.coins+=c;floats.push({txt:'+'+c,x:X,y:Y-8,t:0});toast('Scavando hai trovato '+c+' monete!')}addXp(2)}
+function digUp(o){S.objs.splice(S.objs.indexOf(o),1);reindex();const[X,Y]=TPc(o.x+.5,o.y+.5);puff(X,Y);blip(SND.pick);if(Math.random()<(S.lv<5?.15:S.lv<10?.3:S.lv<15?.45:.6))giveStk();else{const c=30+rand(6)*5+S.lv*3;S.coins+=c;floats.push({txt:'+'+c,x:X,y:Y-8,t:0});toast('Scavando hai trovato '+c+' monete!')}addXp(2)}
 function befriend(ni,n){const name=NAMES[ni%NAMES.length];S.fr=S.fr||{};const f=S.fr[name]||(S.fr[name]={h:0,l:0});f.h+=n;if(f.h<hcap(f))return;f.h=0;f.l++;S.gf=S.gf||{};let g=null;
   for(let j=0;j<GIFTS.length;j++){const c=GIFTS[(ni+j)%GIFTS.length];if(!S.gf[c]){g=c;break}}const coins=g?0:40+20*f.l;if(g)S.gf[g]=1;S.coins+=coins;cele({fr:name,who:ni%PN,gift:g,coins});blip(SND.lvl);confetti()}
 const onMkt=o=>!!(S.ev&&S.ev.k==='market'&&o.items&&o.items[S.ev.it]),payOf=o=>o.coins*(onMkt(o)?2:1),EVGAP=()=>(300000+rand(300000))/S.speed;
