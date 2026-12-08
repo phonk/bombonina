@@ -108,7 +108,7 @@ footer a{color:#9aa0d0}
 </ol>
 <h3>Far crescere il paese</h3>
 <ul>
-<li>Le case portano abitanti e affitto. Quando sopra una casa vedi <i data-ic="coin"></i>, toccala per riscuotere. L'affitto arriva tutto insieme ogni 5 minuti, e se non passi si accumula fino a un'ora. Le prime case rendono per intero; quando il paese è grande, ogni casa in più aggiunge meno affitto.</li>
+<li>Le case portano abitanti e affitto. Quando sopra una casa vedi <i data-ic="coin"></i>, toccala per riscuotere. L'affitto arriva tutto insieme ogni 5 minuti e se non passi si accumula fino a un'ora. Le prime case rendono per intero; quando il paese è grande, ogni casa in più aggiunge meno affitto.</li>
 <li>Il paese ha un numero massimo di abitanti: lo vedi in alto, e diventa rosa quando è pieno. Pozzo, fontana, scuola e gli altri Servizi lo alzano. Il suggerimento te lo dice quando serve.</li>
 <li>Le botteghe nuove arrivano quando hai abbastanza abitanti. Con le stelle sali di livello e sblocchi piante e prodotti.</li>
 </ul>
@@ -164,7 +164,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.92</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.93</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1191,7 +1191,7 @@ let mute=false;try{mute=localStorage.getItem('borgo-mute')==='1'}catch(e){}
 const revUp=()=>{S.rev=(S.rev||0)+1;clDirty=true},save=()=>{S.seen=now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const count=id=>S.objs.filter(o=>o.t===id).length,has=id=>count(id)>0;
 const sum=k=>S.objs.reduce((a,o)=>a+(B[o.t][k]||0),0),pop=()=>sum('pop'),cap=()=>20+sum('cap'),rate=()=>{const r=sum('rent');return r<=200?r:r<=600?200+(r-200)*.5:400+(r-600)*.25};
-const RENT_MS=300000,rcyc=()=>Math.min(12,fl((now()-S.rentAt)*S.speed/RENT_MS)),pending=()=>Math.round(rate()*(S.lv>=8?1.25:1))*rcyc(),rentLeft=()=>(RENT_MS-((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;
+const RENT_MS=300000,rcyc=()=>Math.min(12,fl((now()-S.rentAt)*S.speed/RENT_MS)),pending=()=>Math.round(rate()*(S.lv>=8?1.25:Math.max(1,2-(S.lv-1)*.15)))*rcyc(),rentLeft=()=>(RENT_MS-((now()-S.rentAt)*S.speed)%RENT_MS)/S.speed;
 const cost=id=>{const b=B[id];return id==='field'?25*Math.max(1,count('field')-5):(b.k==='comm'||b.k==='fac')&&has(id)?Math.round((b.c||80)*1.8**count(id)/10)*10:b.c},facN=f=>Math.max(1,count(f));
 const maxOrders=()=>S.lv>=7?5:S.lv>=4?4:3,inv=k=>S.inv[k]||0;
 const stage=o=>!o.c?0:o.e<=now()?4:1+Math.min(2,fl((1-(o.e-now())/o.d)*3));
