@@ -38,6 +38,30 @@ button:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
+<style>
+/* SPLASH: la copertina del gioco. Cielo del mattino, un'isola che galleggia con il paese sopra, il nome grande che saltella. */
+.splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:linear-gradient(#4fb8f6,#9adcff 46%,#ffe0c0 78%,#ffbfd6);color:var(--ink);transition:opacity .45s,transform .45s;padding:max(env(safe-area-inset-top),14px) 16px max(env(safe-area-inset-bottom),18px)}
+.splash.off{opacity:0;transform:scale(1.06);pointer-events:none}
+.splash canvas{position:absolute;inset:0;width:100%;height:100%;cursor:default;touch-action:auto}
+.splash .top{position:relative;text-align:center;margin-top:clamp(6px,4vh,40px)}
+.splash .hi{display:inline-block;background:var(--cream);border:3px solid var(--ink);border-radius:999px;padding:1px 16px;font-size:clamp(15px,3.6vw,19px);font-weight:700;box-shadow:0 3px 0 var(--ink);transform:rotate(-3deg)}
+.logo{margin:4px 0 0;font-size:clamp(54px,16vw,112px);line-height:1;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.logo span{display:inline-block;animation:lhop 2.6s ease-in-out infinite;text-shadow:-4px -4px 0 var(--ink),4px -4px 0 var(--ink),-4px 4px 0 var(--ink),4px 4px 0 var(--ink),0 -5px 0 var(--ink),0 5px 0 var(--ink),-5px 0 0 var(--ink),5px 0 0 var(--ink),0 10px 0 var(--ink)}
+@keyframes lhop{0%,60%,100%{transform:none}30%{transform:translateY(-.13em) rotate(-4deg)}}
+.splash .tag{margin:12px auto 0;max-width:22em;font-size:clamp(16px,4vw,20px);font-weight:600;background:#fff8e0d8;border:3px solid var(--ink);border-radius:14px;padding:4px 14px;box-shadow:0 3px 0 var(--ink)}
+.splash .bot{position:relative;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,340px)}
+.splash .play{width:100%;min-height:68px;font-size:30px;font-weight:700;background:var(--pink);border:4px solid var(--ink);border-radius:20px;box-shadow:0 7px 0 var(--ink);animation:pbreath 1.8s ease-in-out infinite}
+.splash .play:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink);animation:none}
+@keyframes pbreath{50%{transform:scale(1.04)}}
+.splash .play small{display:block;font-size:15px;font-weight:600;margin-top:-4px}
+.splash .alt{width:100%;font-size:17px;font-weight:600;box-shadow:0 4px 0 var(--ink)}
+.splash .fine{font-size:14px;font-weight:600;color:#3a2a48b0}
+</style>
+<div class="splash" id="splash" role="dialog" aria-label="Bombonina">
+  <canvas id="spc" aria-hidden="true"></canvas>
+  <div class="top"><span class="hi">benvenuti a</span><h1 class="logo" aria-label="Bombonina"><span aria-hidden="true" style="color:#ff9cbc;animation-delay:0.00s">B</span><span aria-hidden="true" style="color:#ffc46b;animation-delay:0.12s">o</span><span aria-hidden="true" style="color:#fff8e0;animation-delay:0.24s">m</span><span aria-hidden="true" style="color:#98e0a0;animation-delay:0.36s">b</span><span aria-hidden="true" style="color:#98e0f8;animation-delay:0.48s">o</span><span aria-hidden="true" style="color:#d4b8ff;animation-delay:0.60s">n</span><span aria-hidden="true" style="color:#ff9cbc;animation-delay:0.72s">i</span><span aria-hidden="true" style="color:#ffc46b;animation-delay:0.84s">n</span><span aria-hidden="true" style="color:#fff8e0;animation-delay:0.96s">a</span></h1><p class="tag" id="sptag">Riaccendi il forno e riporta a casa la gente.</p></div>
+  <div class="bot"><button class="play" id="spgo" data-a="spgo">Gioca!</button><span id="spalt"></span><span class="fine">Niente da comprare. Mai.</span></div>
+</div>
 
 <style>
 .wrap{display:flex;flex-direction:column;align-items:center;padding:8px 8px 0}
@@ -164,7 +188,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.93</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.94</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -263,6 +287,7 @@ footer a{color:#9aa0d0}
 {
 const $=s=>document.getElementById(s),now=()=>Date.now(),rand=n=>Math.floor(Math.random()*n),fl=Math.floor;
 const TS=16;let MW=18,MH=16;
+const SPL={on:true,raf:0};
 /* ================= pixel toolkit ================= */
 const PAL={O:'#3a2a48',W:'#ffffff',K:'#4a4458',Y:'#f8d048',y:'#d89820',R:'#f06078',r:'#c04058',G:'#68c048',g:'#3a8a38',B:'#c88850',b:'#8a5830',N:'#f89838',n:'#d06818',P:'#f8a8c8',p:'#e06898',L:'#98e0f8',l:'#58a8e8',C:'#fff0d0',c:'#e8c8a0',S:'#ffd8b0',V:'#b088e8',v:'#7850b8',T:'#48c8a8',t:'#289078',M:'#c0c0d0',m:'#8888a0',E:'#3a2a48',F:'#f89898'};
 const cvs=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -1516,7 +1541,6 @@ const SH={
     <h3>Da capo</h3><p>Cancella tutto e riparte dal primo campo.</p><button class="tog" data-a="reset">Ricomincia</button>`},
   chback:n=>`<h2>C'è una storia</h2><p>Bombonina una volta era piena di gente, poi sono andati via tutti. Mentre costruivi, qualcuno è già tornato:</p><div class="backs">${backNi().map(ni=>`<span>${face(ni)}<small>${NAMES[ni]}</small></span>`).join('')}</div>${CH[S.ch]?`<p>Adesso aspetta: <b>${chName(CH[S.ch])}</b>. Trovi tutto nel tasto Storia.</p>`:''}<button class="tog go" data-a="close" style="margin-top:10px">Andiamo avanti</button>`,
   link:()=>`<h2>Una partita in arrivo</h2><p>Questo link porta una partita al livello ${+LINKSAVE.lv||1}, con ${+LINKSAVE.coins||0} monete.</p><p>Se la carichi, prende il posto di quella che c'è su questo dispositivo.</p><button class="tog go" data-a="linkok">Carica questa partita</button><button class="tog" data-a="close" style="margin-top:8px">No, tengo la mia</button>`,
-  hello:()=>`<h2>Come si gioca</h2><p>Semini, raccogli, sforni, vendi al negozio e con le monete fai crescere il paese. In basso c'è sempre un suggerimento con la prossima mossa, e la freccia rossa ti indica dove toccare.</p><p>Con due dita, o con i tasti + e −, ingrandisci e rimpicciolisci la mappa. Le frecce tonde la girano.</p><button class="tog go" data-a="intro">Si comincia</button>${WEBAPI?'<button class="tog" data-a="open" data-x="save" style="margin-top:8px">Ho già un paese: scrivo il codice</button>':''}`,
   goals:()=>{const d=S.done||[],al=S.alb||{},an=STK.filter(x=>al[x.id]).length,tabs=`<div class="tabs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="${gtab==='lv'?'on':''}" data-a="gtab" data-x="lv">Livelli</button><button class="${gtab==='cup'?'on':''}" data-a="gtab" data-x="cup">Coppe ${d.length}/${GOALS.length}</button><button class="${gtab==='alb'?'on':''}" data-a="gtab" data-x="alb">Album ${an}/${STK.length}</button></div>`;
     if(gtab==='st'){const c=CH[S.ch],its=Object.entries(chItems()),row=(ok,t)=>`<div class="bk ${ok?'ok':''}">${ok?ic('star'):ic('excl')}<span>${t}</span></div>`,bk=backNi();
       return head('La storia','Capitolo '+Math.min(S.ch+1,CH.length)+' di '+CH.length+'. Bombonina era piena di gente, poi sono andati via tutti. Uno alla volta, li riporti a casa.')+(bk.length?`<p style="margin:0 0 4px"><b>Sono tornati:</b></p><div class="backs">${bk.map(ni=>`<span>${face(ni)}<small>${NAMES[ni]}</small></span>`).join('')}</div>`:'')+
@@ -1574,7 +1598,7 @@ let lastF=null;const emptyF=()=>S.objs.filter(o=>o.t==='field'&&!o.c),allSel=()=
 function renderGuide(){if(sel){for(const o of[...sel])if(o.c||!S.objs.includes(o))sel.delete(o);if(!sel.size){sel=null;renderHud()}}H=S.help!==false&&!placing&&!edit&&!sel?hint():null;const h=H?`<button class="guide" data-a="goto"><img alt="" src="${url(SP.icon.face)}"><span>${H.m}</span></button>`:'';
   if(h!==gtxt){gtxt=h;$('guide').innerHTML=h}
   for(const b of document.querySelectorAll('.bar button'))b.classList.toggle('hl',!!H&&!sheet&&H.btn===b.dataset.x)}
-const ui=()=>{checkGoals();renderHud();renderSheet();renderGuide()};
+const ui=()=>{if(SPL.on)splashText();checkGoals();renderHud();renderSheet();renderGuide()};
 
 /* ================= actions ================= */
 function plant(o,k){const c=C[k];if(!c||c.lv>S.lv)return;o.c=k;o.d=c.t*1000/S.speed/(S.ev&&S.ev.k==='rain'?2:1);o.e=now()+o.d}
@@ -1614,6 +1638,7 @@ const A={
   open:k=>{if(k==='goals'&&(opusWait()||(CH[S.ch]&&CH[S.ch].work&&chReady())))gtab='st';sheet={k};placing=null;edit=false;sel=null;blip(SND.tap)},
   sowsel:k=>{if(!sel)return false;if(S.lv>=3)S.allN=allSel()?Math.min(3,(S.allN||0)+1):0;for(const o of sel)if(!o.c)plant(o,k);sel=null;blip(SND.plant)},selall:()=>{if(S.lv<3)return false;if(allSel()){sel=lastF&&!lastF.c&&S.objs.includes(lastF)?new Set([lastF]):null;return}sel=new Set(emptyF());if(!sel.size)sel=null},selnone:()=>{sel=null},close:()=>{sheet=null},
   story:()=>{gtab='st';sheet={k:'goals'};placing=null;edit=false;sel=null;blip(SND.tap)},trag:()=>{if(gtab==='st')gtab='cup';sheet={k:'goals'};placing=null;edit=false;sel=null;blip(SND.tap)},
+  spgo:()=>{splashOff();if(isNew)A.intro();else blip(SND.tap)},spcode:()=>{splashOff();sheet={k:'save'};blip(SND.tap)},
   intro:()=>{sheet=null;celeb=celeb.filter(c=>!c.intro);celeb.unshift({intro:1});renderCeleb();blip(SND.lvl)},
   chgo:()=>chGo(),wksee:()=>{celeb.shift();renderCeleb();gtab='st';sheet={k:'goals'};placing=null;blip(SND.tap)},wkgo:id=>{celeb.shift();renderCeleb();if(canBuild(id))return;placing={id,x:null,y:null};sheet=null;sel=null;blip(SND.tap)},opgo:()=>{celeb.shift();renderCeleb();gtab='st';if(canBuild('belltower')){sheet={k:'goals'};return}placing={id:'belltower',x:null,y:null};sheet=null;sel=null;blip(SND.tap)},
   pick:id=>{if(canBuild(id))return false;placing={id,x:null,y:null};sheet=null;sel=null;blip(SND.tap)},
@@ -1646,7 +1671,7 @@ const A={
   speed:x=>{S.speed=+x},
   mute:()=>{mute=!mute;try{localStorage.setItem('borgo-mute',mute?'1':'0')}catch(e){}blip(SND.hi)},
   reset:(x,el)=>{if(!el.dataset.sure){el.dataset.sure=1;el.textContent='Tocca ancora per ricominciare';setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent='Ricomincia'}},3000);return false}
-    {const ep=(S.ep||0)+1;S=fresh();S.ep=ep;clDirty=true}while(S.orders.length<maxOrders())S.orders.push(gen());placing=null;sheet=null;edit=false;sel=null;walkers=[];celeb=[];renderCeleb();barK='';applyLand();clearGround();reindex();storyInit();syncWalkers();resize();{const[X,Y]=TPc(6.25,9);camX=X-VW/2;camY=Y-VH/2;clampCam()}sheet={k:'hello'}}};
+    {const ep=(S.ep||0)+1;S=fresh();S.ep=ep;clDirty=true}while(S.orders.length<maxOrders())S.orders.push(gen());placing=null;sheet=null;edit=false;sel=null;walkers=[];celeb=[];renderCeleb();barK='';applyLand();clearGround();reindex();storyInit();syncWalkers();resize();{const[X,Y]=TPc(6.25,9);camX=X-VW/2;camY=Y-VH/2;clampCam()}celeb=[{intro:1}];renderCeleb();blip(SND.lvl)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(A[b.dataset.a](b.dataset.x,b)!==false){revUp();save();ui()}});
 document.addEventListener('pointerdown',()=>{if(music&&!MU.timer)musicOn()});document.addEventListener('visibilitychange',()=>{document.hidden?musicOff():(music&&MU.gain&&musicOn());if(document.hidden)cloudPush(1)});addEventListener('pagehide',()=>cloudPush(1));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(sheet||placing||edit)){sheet=null;placing=null;edit=false;ui()}});
@@ -1679,7 +1704,65 @@ setInterval(()=>{const t=now();let ch=false;
   if(checkGoals())ch=true;
   if(ch){save();renderHud();if(sheet&&sheet.k!=='seed')renderSheet()}renderGuide();live();cloudPush()},500);
 document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=ic(e.dataset.ic));const mn=$('man');try{if(localStorage.getItem('borgo-man')==='0')mn.open=false}catch(e){}mn.addEventListener('toggle',()=>{try{localStorage.setItem('borgo-man',mn.open?'1':'0')}catch(e){}});
-TH=0;buildSprites();for(const id in B)THUMB[id]=url(sprite({t:id,x:1,y:1},0));setTrig();if(ANG)buildSprites();reindex();syncWalkers();resize();{const[X,Y]=TPc(6.25+(S.off||0),9+(S.off||0));camX=X-VW/2;camY=Y-VH/2}clampCam();{const n0=storyInit();if(isNew)sheet={k:'hello'};else if(n0)sheet={k:'chback',x:n0};else{const bk=backRows();if(bk)sheet={k:'back',x:bk}}}syncWalkers();ui();$('biO').innerHTML=thumb('shop');$('biB').innerHTML=thumb('barn');$('biG').innerHTML=cup(2,34);{// niente zoom della pagina: la mappa ha il suo. Se lo schermo resta ingrandito lo stesso, un tasto lo riporta normale.
+/* ================= splash: la copertina ================= */
+function splashScene(){/* chiamata subito dopo il primo buildSprites, con la mappa non ruotata */
+  const N=8,T=[],put=(s,x,y,w=1,h=1)=>T.push({s,x,y,w,h}),roads=new Set();
+  for(let i=0;i<N;i++){roads.add(i+',4');roads.add('4,'+i)}
+  put(SP.opus[0][4],0,0,4,4);put(SP.mill[1],5,0,2,2);put(SP.bakery,5,2,2,2);put(SP.tree[0],7,0);put(SP.tree[1],7,1);put(SP.tree[2],7,2);put(SP.flowers,7,3);
+  put(SP.house[0],0,5,2,2);put(SP.cottage[0],2,5);put(SP.cottage[3],3,5);put(SP.cottage[1],3,6);put(SP.tree[2],2,6);
+  for(let i=0;i<4;i++)put(i%2?SP.crop.carrot4:SP.crop.wheat4,i,7);
+  put(SP.shop,5,5,2,2);put(SP.lamp,7,5);put(SP.sunflowers,7,6);put(SP.tree[0],7,7);put(SP.flowers,5,7);put(SP.bench,6,7);
+  const P=(u,v,z=0)=>[(u-v)*16,(u+v)*8-z],BOT=152;let TOP=0;
+  for(const o of T){const[,Y]=P(o.x+o.w/2,o.y+o.h/2);TOP=Math.min(TOP,Y-o.s.ay+(o.s===SP.opus[0][4]?30:0))}
+  SPL.box=()=>{const a=document.querySelector('.splash .top').getBoundingClientRect(),b=document.querySelector('.splash .bot').getBoundingClientRect();return[a.bottom+8,b.top-26]};
+  /* terreno: prato a scacchi, strade, e sotto la zolla di terra dell'isola */
+  const G=cvs(N*32*2+8,N*16*2+60),g=G.getContext('2d'),ox=N*32+4,oy=4;g.scale(2,2);g.translate(ox/2,oy/2);g.lineJoin='round';
+  const quad=(pts,f,lw=0)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=f;g.fill();if(lw){g.lineWidth=lw;g.strokeStyle=INK;g.stroke()}};
+  const S0=SEAS[SEASON],D=24;
+  quad([P(N,0),P(N,N),[0,P(N,N)[1]+D],[P(N,0)[0],P(N,0)[1]+D]],'#b5753c',1.6);quad([P(0,N),P(N,N),[0,P(N,N)[1]+D],[P(0,N)[0],P(0,N)[1]+D]],'#d08c50',1.6);
+  for(let k=1;k<4;k++){g.beginPath();g.moveTo(P(0,N)[0],P(0,N)[1]+k*6);g.lineTo(0,P(N,N)[1]+k*6);g.lineTo(P(N,0)[0],P(N,0)[1]+k*6);g.lineWidth=.8;g.strokeStyle='#8a5428';g.setLineDash([5,4]);g.stroke()}g.setLineDash([]);
+  for(let u=0;u<N;u++)for(let v=0;v<N;v++)quad([P(u,v),P(u+1,v),P(u+1,v+1),P(u,v+1)],roads.has(u+','+v)?'#c8ccd8':(u+v)%2?S0[0]:S0[1]);
+  for(const k of roads){const[u,v]=k.split(',').map(Number);if(u===4&&v===4)continue;const a=u===4?P(4.5,v+.3):P(u+.3,4.5),b=u===4?P(4.5,v+.7):P(u+.7,4.5);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineWidth=.9;g.strokeStyle='#fff8e0';g.stroke()}
+  quad([P(0,0),P(N,0),P(N,N),P(0,N)],'rgba(0,0,0,0)',1.8);
+  /* chi passeggia */
+  const W=[0,4,17,14,10,13].map((ni,i)=>({s:SP.peep[ni],k:i%2,p:i/6,sp:.018+i*.003}));
+  const an=[{s:SP.dog,u:6.2,v:3.9,a:1.2},{s:SP.cat,u:2.5,v:4.1,a:.9}];
+  const mill=SP.mill[1],hub=mill.hub,clouds=[0,1,2,3].map(i=>({x:Math.random(),y:.08+i*.11,s:.7+Math.random()*.6,v:.006+Math.random()*.008}));
+  const cv2=$('spc'),x=cv2.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const smoke=[];let last=0,sw=0,sh=0,dpr=1;
+  const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);sw=cv2.clientWidth;sh=cv2.clientHeight;cv2.width=Math.round(sw*dpr);cv2.height=Math.round(sh*dpr)};
+  addEventListener('resize',fit);fit();
+  const spr=(s,X,Y)=>x.drawImage(s,X-s.ax,Y-s.ay,s.lw,s.lh);
+  function frame(ms){if(!SPL.on)return;const t=ms/1000,dt=Math.min(.05,t-(last||t));last=t;
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,sw,sh);
+    /* sole */
+    const sx=sw*.9,sy=sh*.07,sr=Math.min(sw,sh)*.08;x.save();x.translate(sx,sy);x.rotate(RM?0:t*.15);x.fillStyle='rgba(255,240,170,.45)';for(let i=0;i<12;i++){x.rotate(Math.PI/6);x.beginPath();x.moveTo(0,0);x.lineTo(sr*3.2,-sr*.5);x.lineTo(sr*3.2,sr*.5);x.closePath();x.fill()}x.restore();
+    x.beginPath();x.arc(sx,sy,sr,0,7);x.fillStyle='#ffd84a';x.fill();x.lineWidth=3;x.strokeStyle=INK;x.stroke();
+    /* nuvole */
+    for(const c of clouds){if(!RM)c.x+=c.v*dt;if(c.x>1.15)c.x=-.2;x.drawImage(SP.cloud,c.x*sw,c.y*sh,40*c.s*2,18*c.s*2)}
+    /* isola */
+    const r0=SPL.box(),s=Math.min(sw*.94/264,(r0[1]-r0[0])/(BOT-TOP)),bob=RM?0:Math.sin(t*1.1)*4,oy0=(r0[0]+r0[1])/2-(TOP+BOT)/2*s;
+    x.fillStyle='rgba(43,36,64,.13)';x.beginPath();x.ellipse(sw/2,oy0+(BOT+26)*s,(110-bob)*s,12*s,0,0,7);x.fill();
+    x.save();x.translate(sw/2,oy0+bob);x.scale(s,s);
+    x.drawImage(G,-ox/2,-oy/2,G.width/2,G.height/2);
+    const L=T.map(o=>{const[X,Y]=P(o.x+o.w/2,o.y+o.h/2);return{d:o.x+o.y+o.w/2+o.h/2,f:()=>spr(o.s,X,Y)}});
+    for(const w of W){if(!RM)w.p=(w.p+w.sp*dt)%1;const q=w.p<.5?w.p*2:2-w.p*2,back=w.p>=.5,u=w.k?4.5:.3+q*7.4,v=w.k?.3+q*7.4:4.5,[X,Y]=P(u,v),fr=fl(t*5+w.sp*99)%2,dir=w.k?(back?'r':'l'):(back?'l':'r'),im=w.s[dir][fr];
+      L.push({d:u+v+.2,f:()=>x.drawImage(im,X-6,Y-16,12,17)})}
+    for(const a of an){const[X,Y]=P(a.u,a.v),hop=RM?0:Math.max(0,Math.sin(t*3*a.a))*2,im=a.s[Math.sin(t*.5*a.a)>0?'r':'l'];L.push({d:a.u+a.v,f:()=>x.drawImage(im,X-im.lw/2,Y-im.lh+1-hop,im.lw,im.lh)})}
+    {const[X,Y]=P(6,1);L.push({d:6.01+1.01,f:()=>{spr(mill,X,Y);const hx=X-mill.ax+hub[0],hy=Y-mill.ay+hub[1];x.save();x.translate(hx,hy);x.rotate(RM?0:t*1.4);for(let i=0;i<4;i++){x.rotate(Math.PI/2);x.beginPath();x.moveTo(0,0);x.lineTo(15,0);x.lineWidth=1.1;x.strokeStyle='#8a5428';x.stroke();x.beginPath();x.rect(5,.7,10,2.9);x.fillStyle='#fff';x.fill();x.lineWidth=.5;x.strokeStyle=INK;x.stroke()}x.restore();x.beginPath();x.arc(hx,hy,1.6,0,7);x.fillStyle='#f8c020';x.fill();x.lineWidth=.6;x.strokeStyle=INK;x.stroke()}})}
+    L.sort((a,b)=>a.d-b.d).forEach(e=>e.f());
+    /* fumo dal forno: il forno è acceso */
+    if(!RM&&Math.random()<dt*3){const[X,Y]=P(6.33,2.68,30);smoke.push({x:X,y:Y,t:0})}
+    for(const p of smoke){p.t+=dt;p.y-=dt*9;p.x+=dt*4}while(smoke.length&&smoke[0].t>2.4)smoke.shift();
+    for(const p of smoke){x.globalAlpha=Math.max(0,.85-p.t/2.8);x.beginPath();x.arc(p.x,p.y,1.6+p.t*1.6,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=.5;x.strokeStyle='rgba(43,36,64,.4)';x.stroke()}x.globalAlpha=1;
+    x.restore();
+    if(!RM)SPL.raf=requestAnimationFrame(frame)}
+  SPL.raf=requestAnimationFrame(frame)}
+function splashText(){const go=$('spgo');if(!go)return;
+  if(isNew){go.textContent='Gioca!';$('sptag').textContent='Riaccendi il forno e riporta a casa la gente.';$('spalt').innerHTML=WEBAPI?'<button class="alt" data-a="spcode">Ho già un paese: scrivo il codice</button>':''}
+  else{go.innerHTML=`Continua<small>livello ${S.lv} · ${pop()} abitanti</small>`;$('sptag').textContent='Il tuo paese ti aspetta. Bentornato!';$('spalt').innerHTML=''}}
+function splashOff(){const el=$('splash');if(!el||!SPL.on)return;SPL.on=false;cancelAnimationFrame(SPL.raf);el.classList.add('off');setTimeout(()=>el.remove(),500)}
+TH=0;buildSprites();try{splashScene()}catch(e){console.error(e)}for(const id in B)THUMB[id]=url(sprite({t:id,x:1,y:1},0));setTrig();if(ANG)buildSprites();reindex();syncWalkers();resize();{const[X,Y]=TPc(6.25+(S.off||0),9+(S.off||0));camX=X-VW/2;camY=Y-VH/2}clampCam();{const n0=storyInit();if(isNew){}else if(n0)sheet={k:'chback',x:n0};else{const bk=backRows();if(bk)sheet={k:'back',x:bk}}}syncWalkers();ui();$('biO').innerHTML=thumb('shop');$('biB').innerHTML=thumb('barn');$('biG').innerHTML=cup(2,34);{// niente zoom della pagina: la mappa ha il suo. Se lo schermo resta ingrandito lo stesso, un tasto lo riporta normale.
   for(const ev of['gesturestart','gesturechange','gestureend'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
   document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.target!==cv)e.preventDefault()},{passive:false});
   const vv=window.visualViewport,vp=document.getElementById('vp'),bt=document.createElement('button');bt.id='unz';bt.type='button';bt.textContent='Schermo ingrandito: tocca qui';document.body.appendChild(bt);
