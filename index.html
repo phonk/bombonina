@@ -145,7 +145,7 @@ footer a{color:#9aa0d0}
 </ul>
 <h3>Arredare</h3>
 <ul>
-<li>In Costruisci, tra le decorazioni, trovi alberi, siepi, laghetti, altalene, gazebo e altro. Le siepi messe una accanto all'altra si uniscono da sole, anche negli angoli e negli incroci.</li>
+<li>In Costruisci, tra le decorazioni, trovi alberi, siepi, laghetti, altalene, gazebo e altro. Le siepi messe una accanto all'altra si uniscono da sole, anche negli angoli e negli incroci. Panchine, tavoli da picnic, altalene, aiuole, cucce, forzieri, piazza, porto e municipio si girano col tasto Gira mentre li metti o li sposti.</li>
 <li>Per spostare qualcosa: il tasto con la mano, vicino allo zoom. Tocca la cosa, tocca il posto nuovo e premi Metti. Si sposta tutto, anche case e botteghe.</li>
 <li>Decorazioni e strade si possono anche togliere: ti torna metà del prezzo.</li>
 </ul>
@@ -189,7 +189,7 @@ footer a{color:#9aa0d0}
 <li>Per portarla altrove: in fondo alla pagina, Partita. Da lì copi un codice con tutti i tuoi progressi e lo incolli nell'altra Bombonina. Sempre lì c'è Ricomincia.</li>
 </ul>
 </div></details></section>
-<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.98</span></div></footer>
+<footer><div id="opts"></div><div><a href="https://phonk.github.io">phonk</a><a href="https://alessandrobonino.com">alessandro bonino</a><a href="https://github.com/phonk/bombonina">github</a><span>Bombonina v0.99</span></div></footer>
 
 <style>
 .veil{position:fixed;inset:0;background:#1b1d3c99;z-index:5;opacity:0;pointer-events:none;transition:.2s}
@@ -1038,7 +1038,9 @@ let TH=0;
 const TOFF=+(new URLSearchParams(location.search).get('clock')||0),CLK=()=>Date.now()+TOFF,DAYMS=360000,nightK=()=>{const p=(CLK()%DAYMS)/DAYMS;return p<.64?0:p<.72?(p-.64)/.08:p<.92?1:(1-p)/.08},seasonNow=()=>fl(CLK()/DAYMS/3)%4;
 const SEAS=[['#80d050','#74c648','#4ea83a'],['#7ccc48','#70c040','#4aa236'],['#8ccc4c','#80c044','#62a634'],['#86d470','#7ac864','#e8f2fa']],LEAFS=[['#4cb04a','#78d466','#48b058','#389848'],['#3fa844','#6cc85c','#48b058','#389848'],['#e88a30','#ffbe58','#48b058','#389848'],['#d4e2ee','#ffffff','#8fc0a8','#6aa48c']],SEAT=['È arrivata la primavera.','È arrivata l\'estate.','È arrivato l\'autunno.','È arrivato l\'inverno: nevica!'];
 let SEASON=seasonNow(),LEAF=LEAFS[SEASON];
-const iso=(w,h,H,fn)=>{const Wc=(w+h)*16+28,ax=Wc/2,ay=H+(w+h)*4,g=isoc(Wc,ay+(w+h)*4+10,ax,ay,[w/2,h/2,TH]);g.c.ax=ax;g.c.ay=ay;fn(g);g.flush();return g.c};
+const iso=(w,h,H,fn)=>{const Wc=(w+h)*16+28,ax=Wc/2,ay=H+(w+h)*4,g=isoc(Wc,ay+(w+h)*4+10,ax,ay,[w/2,h/2,TH]);g.c.ax=ax;g.c.ay=ay;g.c.__f=[w,h,H,fn];fn(g);g.flush();return g.c};
+// lo stesso disegno girato di r quarti di giro sul suo lotto (panchine, cucce...): si ricostruisce con l'angolo cambiato e si tiene da parte.
+const rotSpr=(s,r)=>{r=(r|0)%4;if(!r||!s||!s.__f)return s;const C=s.__r||(s.__r=[]);if(!C[r]){const T=TH;TH=T+r*Math.PI/2;try{C[r]=iso(...s.__f)}finally{TH=T}}return C[r]};
 function hut(g,u0,v0,u1,v1,h,rh,wall,roof,o={}){const[wl,wr]=WALLS[wall],[rf,rb,rd]=ROOFS[roof],du=u1-u0,dv=v1-v0,e=.07;
   g.top(u0-.07,v0-.07,u1+.07,v1+.07,0,'rgba(40,30,70,.16)',0);g.box(u0,v0,u1,v1,0,h,rd,wl,wr);
   if(!o.plain){const z=h<12?3:5;g.wl(u0+du*.42,u0+du*.6,v1,0,Math.min(9,h-2),DOOR);
@@ -1281,10 +1283,10 @@ const CH=[
   {ni:17,lv:2,it:{feed:3},has:'mill',dig:1,c:80,ask:'Antonio, il papà, vuole rimettere in moto il mulino.',say:'Il mulino gira di nuovo. E guardate per terra: dove c\'è una X, lì sotto c\'è qualcosa.'},
   {ni:14,lv:3,it:{bread:5,egg:4},gift:'birdhouse',c:100,ask:'Nonna Titti torna se in paese ci sono pane fresco e uova.',say:'Con queste uova faccio una torta che ve la sognate.'},
   {ni:15,lv:3,it:{corn:6},has:'bench',boat:1,c:100,ask:'Nonno Tonino, il marinaio, torna con la sua barca. Vuole una panchina per guardare il mare e un po\' di mais per le galline.',say:'Da oggi la barca la carico io. Vedrete che casse.'},
-  {ni:10,lv:3,it:{milk:4,cookie:4},gift:'balloons',c:120,ask:'Mattia torna per latte e biscotti.',say:'Latte e biscotti! Io resto.'},
+  {ni:11,lv:3,it:{milk:4,cookie:4},gift:'balloons',c:120,ask:'Ale torna per latte e biscotti.',say:'Latte e biscotti! Io resto.'},
   {ni:13,lv:4,it:{cake:3},has:'swing',gift:'gnome',c:200,ask:'Betta torna se c\'è un\'altalena per la ricreazione. E vuole tre torte per la festa del primo giorno di scuola.',say:'L\'altalena c\'è, le torte pure. Si comincia!'},
   {ni:12,lv:5,it:{pizza:4,strawberry:6},gift:'snowman',c:250,ask:'Vale torna per la pizza e un cesto di fragole.',say:'Pizza e fragole. Qui si sta bene.'},
-  {ni:11,lv:6,it:{jam:3,candy:3},has:'pond',stk:2,c:300,ask:'Ale vuole un laghetto dove far navigare le barchette, più marmellata e caramelle.',say:'Il laghetto è perfetto. Le caramelle le tengo io.'},
+  {ni:10,lv:6,it:{jam:3,candy:3},has:'pond',stk:2,c:300,ask:'Mattia vuole un laghetto dove far navigare le barchette, più marmellata e caramelle.',say:'Il laghetto è perfetto. Le caramelle le tengo io.'},
   {ni:19,lv:7,it:{jam:3},cnt:{flowers:4,sunflowers:2},gift:'arch',c:300,ask:'Giulia torna solo in un paese pieno di fiori: vuole vedere quattro aiuole e due girasoli. E tre vasetti di marmellata.',say:'Quanti fiori! Vi ho portato un arco fiorito, mettetelo dove passano tutti.'},
   {ni:16,lv:8,it:{shirt:5},has:'cinema',stk:3,c:400,ask:'Zio Ale torna solo se c\'è il cinema. E servono cinque magliette per la squadra.',say:'Finalmente un cinema! Queste figurine le ho tenute da parte per voi.'},
   {ni:18,lv:9,it:{strawberry:6,carrot:6,corn:6,candy:4},gift:'rainbow',c:350,ask:'Vicky vuole l\'arcobaleno sopra Bombonina. Per farlo servono cose di tutti i colori: fragole rosse, carote arancioni, mais giallo e caramelle.',say:'Eccolo, l\'arcobaleno! Adesso sì che resto.'},
@@ -1319,6 +1321,8 @@ const G={
   applepie:{n:'Crostata di mele',f:'bakery',lv:9,t:160,in:{apple:3,wheat:2,egg:1},v:110},cherrypie:{n:'Crostata di ciliegie',f:'bakery',lv:11,t:180,in:{cherry:3,wheat:2,sugar:1},v:140},
   marmalade:{n:'Marmellata d\'arance',f:'sweets',lv:13,t:170,in:{orange:3,sugar:1},v:150},fruitice:{n:'Gelato alla frutta',f:'dairy',lv:15,t:200,in:{milk:2,sugar:1,cherry:2},v:185},
   macedonia:{n:'Macedonia',f:'sweets',lv:17,t:150,in:{apple:2,cherry:2,orange:2},v:200},fruitcake:{n:'Torta di frutta',f:'bakery',lv:19,t:240,in:{wheat:2,egg:2,apple:2,orange:2},v:260}};
+// oggetti che si girano con «Gira»: quanti versi diversi hanno (tavolo e altalena sono uguali davanti e dietro)
+const ROT={bench:4,picnic:2,swing:2,sunflowers:4,flowers:4,doghouse:4,chest:4,market:4,port:4,townhall:4};
 const B={
   field:{n:'Campo',k:'land',lv:1},
   cottage:{n:'Casetta',k:'home',lv:1,c:30,pop:6,rent:15},house:{n:'Casa',k:'home',lv:3,c:140,pop:16,rent:40,w:2,h:2},flats:{n:'Palazzina',k:'home',lv:6,c:450,pop:40,rent:110,w:2,h:2},tower:{n:'Grattacielo',k:'home',lv:12,c:2600,pop:120,rent:330,w:2,h:2},
@@ -1506,7 +1510,7 @@ function reindex(){for(const o of S.objs)if((o.t==='flats'||o.t==='tower')&&o.v=
 
 const busy=t=>S.fac[t]&&S.fac[t].length>0;
 function sprite(o,f){switch(o.t){case'field':return SP.soil;case'tree':return SP.tree[vOf(o)%3];case'cottage':return SP.cottage[vOf(o)%4];case'house':return SP.house[vOf(o)%3];
-  case'mill':return SP.mill[busy('mill')?1:0];case'park':return SP.park[f%2];case'belltower':return SP.opus[S.opus||0][Math.min(4,S.bell||0)];case'opera':return SP.opus[o.op||0][Math.min(4,o.st||0)];case'flats':case'tower':return varSpr(o.t,vOf(o));case'cinema':return SP.cinema[f%2];case'hedge':return hedgeSpr(hedgeM(o));default:return SP[o.t]}}
+  case'mill':return SP.mill[busy('mill')?1:0];case'park':return SP.park[f%2];case'belltower':return SP.opus[S.opus||0][Math.min(4,S.bell||0)];case'opera':return SP.opus[o.op||0][Math.min(4,o.st||0)];case'flats':case'tower':return varSpr(o.t,vOf(o));case'cinema':return SP.cinema[f%2];case'hedge':return hedgeSpr(hedgeM(o));default:return o.r&&ROT[o.t]?rotSpr(SP[o.t],o.r%ROT[o.t]):SP[o.t]}}
 function meta(s){if(!s.__m){const d=s.getContext('2d').getImageData(0,0,s.width,s.height).data;let top=0;o:for(;top<s.height;top++)for(let i=0;i<s.width;i++)if(d[(top*s.width+i)*4+3]>40)break o;s.__m={d,top:top/K}}return s.__m}
 const hit=(s,X,Y)=>{const m=meta(s),i=fl(X*K),j=fl(Y*K);return i>=0&&j>=0&&i<s.width&&j<s.height&&m.d[(j*s.width+i)*4+3]>40};
 const rect=(o,f=0)=>{const b=B[o.t],w=b.w||1,h=b.h||1,s=sprite(o,f),[va,vb]=Vp(o.x+w/2,o.y+h/2),px=(va-vb)*16+OX-s.ax,py=(va+vb)*8+OY-s.ay;return{s,px,py,top:py+meta(s).top,w:s.lw,h:s.lh,k:va+vb+(w+h)*.2}};
@@ -1624,7 +1628,7 @@ function renderHud(){$('edb').classList.toggle('on',!!edit);
   $('hud').innerHTML=`<div>${ic('coin')}${S.coins}</div><div class="lvp" data-a="lvl" role="button" aria-label="Livelli e premi">${ic('star')}Liv ${S.lv}<span class="xp"><i style="width:${S.xp/need(S.lv)*100}%"></i></span></div><div class="${pop()+6>cap()?'full':''}">${ic('face')}${pop()}/${cap()}</div>${S.ev?`<div class="evp" data-a="evinfo" role="button" aria-label="Evento in corso">${ic(S.ev.k==='rain'?'rain':S.ev.k==='market'?S.ev.it:'gift')}<span data-e="${S.ev.until}"></span></div>`:''}`;live();
   const n=nDel(),ob=$('ob');ob.hidden=!n;ob.textContent=n;
   const ok=placing&&placing.x!=null&&fitsP(),mvg=placing&&(placing.mv||placing.mp);{$('gbd').textContent=(S.done||[]).length+'/'+GOALS.length;$('sbd').hidden=!(opusWait()||chReady()||xReady());const c=S.end?null:CH[S.ch],k=!c?'end':c.bell?'bell'+(S.opus||0):c.work||'f'+chFaces(c)[0];if(k!==barK){barK=k;$('biS').innerHTML=!c?ic('star'):c.bell?`<img alt="" src="${url(SP.opus[S.opus||0][4])}">`:c.work?thumb(c.work):face(chFaces(c)[0])}}
-  $('banner').innerHTML=placing?`<div class="banner"><span>${mvg?B[placing.id].n+': '+(ok?'tocca il posto nuovo, poi Metti':placing.x==null?'tocca il posto nuovo':whyNot().toLowerCase()):placing.x==null?'Tocca dove va: '+B[placing.id].n.toLowerCase()+(needRoad(placing.id)?', accanto a una strada':''):ok?'Qui?':whyNot()}</span><span>${placing.id==='hedge'?'<button data-a="turn">Gira</button> ':''}<button class="go" data-a="place" ${ok?'':'disabled'}>Metti</button>${mvg&&(placing.mp||B[placing.id].k==='decor')?' <button data-a="remove">Togli</button>':''} <button data-a="cancel">${mvg?'Annulla':'Fine'}</button></span></div>`:sel&&sel.size?`<div class="banner"><span>${S.lv<2?'Scegli il seme per questo campo. Dal livello 2 ne semini più d\'uno insieme.':(sel.size===1?'1 campo scelto':sel.size+' campi scelti')+'. Tocca altri campi vuoti, poi scegli il seme.'}</span><span class="seedrow">${Object.entries(C).filter(([,c])=>c.lv<=S.lv).map(([k,c])=>`<button class="go" data-a="sowsel" data-x="${k}" aria-label="${c.n}">${ic(k)}<small>${fmt(c.t*1000/S.speed)}</small></button>`).join('')}${S.lv>=3?`<button data-a="selall" class="${allSel()?'on':''}" aria-pressed="${allSel()}">Tutti</button>`:''}<button data-a="selnone">Annulla</button></span></div>`:edit?`<div class="banner"><span>Tocca una cosa da spostare</span><span><button data-a="done">Fine</button></span></div>`:'';
+  $('banner').innerHTML=placing?`<div class="banner"><span>${mvg?B[placing.id].n+': '+(ok?'tocca il posto nuovo, poi Metti':placing.x==null?'tocca il posto nuovo':whyNot().toLowerCase()):placing.x==null?'Tocca dove va: '+B[placing.id].n.toLowerCase()+(needRoad(placing.id)?', accanto a una strada':''):ok?'Qui?':whyNot()}</span><span>${placing.id==='hedge'||ROT[placing.id]?'<button data-a="turn">Gira</button> ':''}<button class="go" data-a="place" ${ok?'':'disabled'}>Metti</button>${mvg&&(placing.mp||B[placing.id].k==='decor')?' <button data-a="remove">Togli</button>':''} <button data-a="cancel">${mvg?'Annulla':'Fine'}</button></span></div>`:sel&&sel.size?`<div class="banner"><span>${S.lv<2?'Scegli il seme per questo campo. Dal livello 2 ne semini più d\'uno insieme.':(sel.size===1?'1 campo scelto':sel.size+' campi scelti')+'. Tocca altri campi vuoti, poi scegli il seme.'}</span><span class="seedrow">${Object.entries(C).filter(([,c])=>c.lv<=S.lv).map(([k,c])=>`<button class="go" data-a="sowsel" data-x="${k}" aria-label="${c.n}">${ic(k)}<small>${fmt(c.t*1000/S.speed)}</small></button>`).join('')}${S.lv>=3?`<button data-a="selall" class="${allSel()?'on':''}" aria-pressed="${allSel()}">Tutti</button>`:''}<button data-a="selnone">Annulla</button></span></div>`:edit?`<div class="banner"><span>Tocca una cosa da spostare</span><span><button data-a="done">Fine</button></span></div>`:'';
   $('opts').innerHTML='<div>ritmo'+[1,2,5].map(s=>`<button class="chip ${S.speed===s?'on':''}" data-a="speed" data-x="${s}">${s}×</button>`).join('')+`</div><div><button class="chip" data-a="music">musica ${music?'sì':'no'}</button><button class="chip" data-a="mute">suoni ${mute?'no':'sì'}</button></div><div><button class="chip" data-a="help">aiuto ${S.help!==false?'sì':'no'}</button><button class="chip" data-a="open" data-x="save">partita</button></div>`}
 const head=(t,sub)=>`<h2>${t}<button data-a="close">Chiudi</button></h2>${sub?`<p>${sub}</p>`:''}`;
 const ingr=r=>Object.entries(r).map(([k,n])=>`${ic(k)}<b class="${inv(k)>=n?'ok':'no'}">${inv(k)}/${n}</b> ${nm(k).toLowerCase()}`).join(' &nbsp;');
@@ -1796,7 +1800,7 @@ const A={
   chgo:()=>chGo(),wksee:()=>{celeb.shift();renderCeleb();gtab='st';sheet={k:'goals'};placing=null;blip(SND.tap)},wkgo:id=>{celeb.shift();renderCeleb();if(canBuild(id))return;placing={id,x:null,y:null};sheet=null;sel=null;blip(SND.tap)},opgo:()=>{celeb.shift();renderCeleb();gtab='st';if(canBuild('belltower')){sheet={k:'goals'};return}placing={id:'belltower',x:null,y:null};sheet=null;sel=null;blip(SND.tap)},
   xpick:i=>{if(canBuild('opera'))return false;placing={id:'opera',op:+i,x:null,y:null};sheet=null;sel=null;edit=false;blip(SND.tap)},xgo:()=>xGo(),
   pick:id=>{if(canBuild(id))return false;placing={id,x:null,y:null};sheet=null;sel=null;blip(SND.tap)},
-  cancel:()=>{placing=null},turn:()=>{const p=placing;if(!p)return false;if(p.mv)p.mv.r=p.mv.r?0:1;else placeR=placeR?0:1;blip(SND.tap)},
+  cancel:()=>{placing=null},turn:()=>{const p=placing;if(!p)return false;const n=r=>p.id==='hedge'?(r?0:1):((r|0)+1)%(ROT[p.id]||1);if(p.mv)p.mv.r=n(p.mv.r);else placeR=n(placeR);blip(SND.tap)},
   expcopy:()=>{const t=$('expt');t.focus();t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Codice copiato'),()=>toast('Seleziona il codice e copialo a mano'))}catch(e){toast('Seleziona il codice e copialo a mano')}return false},
   imp:()=>{let o=null;try{o=JSON.parse(decodeURIComponent(escape(atob(($('impt').value||'').replace(/\s+/g,'').replace(/^BOMB1\./,'')))))}catch(e){}
     if(!okSave(o)){toast('Questo codice non è valido');blip(SND.no);return false}{const ep=Math.max(S.ep||0,+o.ep||0)+1;adopt(o,'Partita caricata');S.ep=ep;clDirty=true}},
@@ -1819,7 +1823,7 @@ const A={
   goto:()=>{if(!H)return false;blip(SND.tap);if(H.o){const r=rect(H.o);camT={x:cl(r.px+r.w/2-VW/2,WW-VW),y:cl(r.py+r.h/2-VH/2,WH-VH)};return false}if(H.pt){camT={x:cl(H.pt[0]-VW/2,WW-VW),y:cl(H.pt[1]-VH*.6,WH-VH)};return false}if(H.tab)btab=H.tab;if(H.gt)gtab=H.gt;sheet={k:H.btn||H.go}},
   place:()=>{const p=placing;if(p&&(p.mv||p.mp)){if(!fitsP()){blip(SND.no);return false}if(p.mv){p.mv.x=p.x;p.mv.y=p.y;born.set(p.mv,performance.now());const bb=B[p.id],[X,Y]=TPc(p.x+(bb.w||1)/2,p.y+(bb.h||1)/2);puff(X,Y)}else S.paths[S.paths.indexOf(p.mp)]=p.x+','+p.y;placing=null;reindex();blip(SND.build);return}
     if(!p||p.x==null||!fits(p.id,p.x,p.y)||canBuild(p.id)){blip(SND.no);return false}const b=B[p.id],c=cost(p.id);S.coins-=c;
-    if(p.id==='path')S.paths.push(p.x+','+p.y);else{{const no=p.id==='field'?{t:'field',x:p.x,y:p.y,c:null}:p.id==='tree'?{t:'tree',x:p.x,y:p.y,v:0}:{t:p.id,x:p.x,y:p.y};if(p.id==='hedge'&&placeR)no.r=1;if(p.op!=null){no.op=p.op;no.st=0}if(p.id==='flats'||p.id==='tower')no.v=freeV(p.id);S.objs.push(no);born.set(no,performance.now());const[X,Y]=TPc(p.x+(b.w||1)/2,p.y+(b.h||1)/2);puff(X,Y)}if(b.k==='fac')S.fac[p.id]=S.fac[p.id]||[];if(b.k==='decor')stt().dec=(stt().dec||0)+1}
+    if(p.id==='path')S.paths.push(p.x+','+p.y);else{{const no=p.id==='field'?{t:'field',x:p.x,y:p.y,c:null}:p.id==='tree'?{t:'tree',x:p.x,y:p.y,v:0}:{t:p.id,x:p.x,y:p.y};if(p.id==='hedge'&&placeR)no.r=1;if(ROT[p.id]&&placeR%ROT[p.id])no.r=placeR%ROT[p.id];if(p.op!=null){no.op=p.op;no.st=0}if(p.id==='flats'||p.id==='tower')no.v=freeV(p.id);S.objs.push(no);born.set(no,performance.now());const[X,Y]=TPc(p.x+(b.w||1)/2,p.y+(b.h||1)/2);puff(X,Y)}if(b.k==='fac')S.fac[p.id]=S.fac[p.id]||[];if(b.k==='decor')stt().dec=(stt().dec||0)+1}
     addXp(b.xp!=null?b.xp:Math.max(1,Math.round(c/10)));reindex();syncWalkers();blip(SND.build);
     if(b.once||canBuild(p.id)){placing=null;toast((p.op!=null?OPUS[p.op].b:b.n)+': al suo posto!')}else{p.x=null;p.y=null}},
   speed:x=>{S.speed=+x},
