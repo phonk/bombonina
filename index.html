@@ -1036,7 +1036,7 @@ function order(L){const n=L.length;if(n<2)return L;for(const e of L){if(e.h&&e.h
   return out}
 let TH=0;
 const TOFF=+(new URLSearchParams(location.search).get('clock')||0),CLK=()=>Date.now()+TOFF,DAYMS=360000,nightK=()=>{const p=(CLK()%DAYMS)/DAYMS;return p<.64?0:p<.72?(p-.64)/.08:p<.92?1:(1-p)/.08},seasonNow=()=>fl(CLK()/DAYMS/3)%4;
-const SEAS=[['#80d050','#74c648','#4ea83a'],['#98d048','#8ac43e','#5ea832'],['#cfc458','#c2b24a','#a08c34'],['#eef4fa','#dde8f2','#b4c6da']],LEAFS=[['#4cb04a','#78d466','#48b058','#389848'],['#3fa844','#6cc85c','#48b058','#389848'],['#e88a30','#ffbe58','#48b058','#389848'],['#d4e2ee','#ffffff','#8fc0a8','#6aa48c']],SEAT=['È arrivata la primavera.','È arrivata l\'estate.','È arrivato l\'autunno.','È arrivato l\'inverno: nevica!'];
+const SEAS=[['#80d050','#74c648','#4ea83a'],['#7ccc48','#70c040','#4aa236'],['#8ccc4c','#80c044','#62a634'],['#86d470','#7ac864','#e8f2fa']],LEAFS=[['#4cb04a','#78d466','#48b058','#389848'],['#3fa844','#6cc85c','#48b058','#389848'],['#e88a30','#ffbe58','#48b058','#389848'],['#d4e2ee','#ffffff','#8fc0a8','#6aa48c']],SEAT=['È arrivata la primavera.','È arrivata l\'estate.','È arrivato l\'autunno.','È arrivato l\'inverno: nevica!'];
 let SEASON=seasonNow(),LEAF=LEAFS[SEASON];
 const iso=(w,h,H,fn)=>{const Wc=(w+h)*16+28,ax=Wc/2,ay=H+(w+h)*4,g=isoc(Wc,ay+(w+h)*4+10,ax,ay,[w/2,h/2,TH]);g.c.ax=ax;g.c.ay=ay;fn(g);g.flush();return g.c};
 function hut(g,u0,v0,u1,v1,h,rh,wall,roof,o={}){const[wl,wr]=WALLS[wall],[rf,rb,rd]=ROOFS[roof],du=u1-u0,dv=v1-v0,e=.07;
